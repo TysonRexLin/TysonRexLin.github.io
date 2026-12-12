@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>聖誕六案決策看板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2ee; --surface:#ffffff; --surface2:#e3ebe3; --ink:#17251c; --muted:#5a6b5f;
+    --line:#cfdacf; --pine:#175c3a; --pine-ink:#ffffff; --red:#b3372e; --red-bg:#fbeae8;
+    --gold:#9a6b12; --gold-bg:#f7ecd2; --ok:#175c3a; --ok-bg:#e0efe4;
+    --bar:#2e7d52; --shadow:0 10px 28px rgba(23,60,40,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101711; --surface:#1a241c; --surface2:#232f26; --ink:#e8f0e9; --muted:#a7b8ab;
+      --line:#33453a; --pine:#2e7d52; --red:#f0928a; --red-bg:#3a2321;
+      --gold:#e3bc6b; --gold-bg:#38301c; --ok:#8fd3a8; --ok-bg:#1e3628;
+      --bar:#57b47e; --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+  button{font:inherit;cursor:pointer;min-height:40px}
+
+  /* ---------- header ---------- */
+  .status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+    background:var(--pine);color:var(--pine-ink);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+  .status .dot{width:10px;height:10px;border-radius:50%;background:#ffd166;flex:none}
+  .status strong{font-size:1.05rem;letter-spacing:.02em}
+  .status span{opacity:.88;font-size:.9rem}
+  h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.7rem,5vw,2.6rem);
+    margin:22px 0 6px;line-height:1.25}
+  .sub{color:var(--muted);margin:0 0 4px;font-size:.98rem}
+  .sub b{color:var(--ink)}
+
+  /* ---------- quick picks ---------- */
+  .picks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+  .pick{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .pick small{display:block;color:var(--muted);font-size:.8rem;margin-bottom:2px}
+  .pick b{font-size:1.02rem}
+  .pick em{font-style:normal;color:var(--pine);font-weight:700}
+  @media (prefers-color-scheme: dark){.pick em{color:var(--ok)}}
+  @media (max-width:760px){.picks{grid-template-columns:1fr 1fr}}
+
+  /* ---------- controls ---------- */
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 14px}
+  .controls .label{color:var(--muted);font-size:.88rem;margin-right:2px}
+  .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:8px 16px;font-weight:500}
+  .chip[aria-pressed="true"]{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}
+  .controls .spacer{flex:1}
+  select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:999px;
+    background:var(--surface);color:var(--ink);padding:8px 14px}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+  .card[hidden]{display:none}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .place{font-family:"Noto Serif TC",serif;font-size:1.55rem;font-weight:900;line-height:1.2}
+  .tag{flex:none;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;
+    background:var(--surface2);color:var(--muted)}
+  .hotel{color:var(--muted);font-size:.92rem;margin-top:-6px}
+  .hotel .rating{color:var(--gold);font-weight:900}
+  .price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .price{font-size:1.9rem;font-weight:900;letter-spacing:-.01em}
+  .price small{font-size:.85rem;font-weight:500;color:var(--muted)}
+  .delta{font-size:.82rem;font-weight:700;border-radius:999px;padding:2px 9px}
+  .delta.up{background:var(--red-bg);color:var(--red)}
+  .delta.down{background:var(--ok-bg);color:var(--ok)}
+  .bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--bar);border-radius:99px;transition:width .35s ease}
+  .breakdown{font-size:.9rem;color:var(--muted);margin:0}
+  .breakdown b{color:var(--ink);font-weight:700}
+  dl{margin:2px 0 0;display:grid;gap:8px}
+  .row{display:grid;grid-template-columns:86px 1fr;gap:10px;font-size:.92rem;
+    border-top:1px dashed var(--line);padding-top:8px}
+  dt{color:var(--muted);font-weight:500}
+  dd{margin:0}
+  .ok{color:var(--ok);font-weight:700}
+  .warn{color:var(--red);font-weight:700}
+  .note{font-size:.88rem;border-radius:10px;padding:9px 12px;margin-top:auto}
+  .note.red{background:var(--red-bg);color:var(--red)}
+  .note.gold{background:var(--gold-bg);color:var(--gold)}
+  .note.plain{background:var(--surface2);color:var(--muted)}
+  .toggle{display:flex;background:var(--surface2);border-radius:999px;padding:3px;gap:3px}
+  .toggle button{flex:1;border:0;background:transparent;color:var(--muted);
+    border-radius:999px;padding:7px 6px;font-size:.88rem;font-weight:700;min-height:38px}
+  .toggle button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.15)}
+
+  /* ---------- checklist ---------- */
+  section.block{margin-top:34px}
+  h2{font-family:"Noto Serif TC",serif;font-size:1.35rem;font-weight:900;margin:0 0 4px}
+  .block .hint{color:var(--muted);margin:0 0 14px;font-size:.93rem}
+  .check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:700px){.check{grid-template-columns:1fr}}
+  .check li{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:13px 15px 13px 44px;position:relative;font-size:.94rem}
+  .check li::before{content:"";position:absolute;left:15px;top:16px;width:16px;height:16px;
+    border:2px solid var(--pine);border-radius:5px}
+  @media (prefers-color-scheme: dark){.check li::before{border-color:var(--ok)}}
+  .check b{display:block;margin-bottom:2px}
+  .check span{color:var(--muted);font-size:.88rem}
+  footer{margin-top:32px;color:var(--muted);font-size:.87rem;border-top:1px solid var(--line);padding-top:14px}
+  footer p{margin:0 0 6px}
+  @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="status" role="status">
+    <span class="dot" aria-hidden="true"></span>
+    <strong>尚未決定 · 尚未訂房</strong>
+    <span>六案都還保留著，選定前不會訂房或付款。</span>
+  </div>
+
+  <h1>聖誕六案決策看板</h1>
+  <p class="sub"><b>2026-12-24（四）至 12-26（六）</b> · 2 晚 · 2 位大人 · 1 間房 · 從台中出發</p>
+  <p class="sub">全部價格都是 <b>2 人總價</b>（含稅），<b>2026-12-12</b> 於 Agoda 查核；海外案為機票＋住宿合計。</p>
+
+  <div class="picks" aria-label="快速結論">
+    <div class="pick"><small>最省錢</small><b>日月潭</b> <em>8,993 元</em></div>
+    <div class="pick"><small>住宿評價最高</small><b>花蓮</b> <em>9.2 分</em></div>
+    <div class="pick"><small>離台中最近</small><b>日月潭</b> <em>開車約 1.5 小時</em></div>
+    <div class="pick"><small>海外最低總價</small><b>沖繩</b> <em>22,390 元起</em></div>
+  </div>
+
+  <div class="controls">
+    <span class="label">篩選</span>
+    <button class="chip" data-filter="all" aria-pressed="true">全部六案</button>
+    <button class="chip" data-filter="domestic" aria-pressed="false">國內</button>
+    <button class="chip" data-filter="overseas" aria-pressed="false">海外</button>
+    <button class="chip" data-filter="freecancel" aria-pressed="false">住宿可免費取消</button>
+    <span class="spacer"></span>
+    <label class="label" for="sort">排序</label>
+    <select id="sort">
+      <option value="default">預設順序</option>
+      <option value="price">總價低 → 高</option>
+      <option value="rating">評價高 → 低</option>
+    </select>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <!-- 日月潭 -->
+    <article class="card" data-kind="domestic" data-freecancel="1" data-price="8993" data-rating="8.3" data-order="1">
+      <div class="card-head"><div class="place">日月潭</div><span class="tag">國內 · 開車</span></div>
+      <p class="hotel">The Crystal Sun Moon Lake · 評價 <span class="rating">8.3</span></p>
+      <div class="price-row"><span class="price">8,993 <small>元 / 2 人</small></span></div>
+      <div class="bar" aria-hidden="true"><i style="width:30%"></i></div>
+      <p class="breakdown">住宿 2 晚 <b>8,993 元</b>（無機票）</p>
+      <dl>
+        <div class="row"><dt>台中出發</dt><dd>開車約 <b>1.5 小時</b>，六案中最近</dd></div>
+        <div class="row"><dt>免費取消</dt><dd><span class="ok">可免費取消</span>，截止日於訂房頁確認</dd></div>
+        <div class="row"><dt>早餐</dt><dd>未標示，訂房頁確認</dd></div>
+      </dl>
+      <p class="note plain">不用趕飛機、不用早起，兩天都是完整假期；總價也是六案最低。</p>
+    </article>
+
+    <!-- 台南 -->
+    <article class="card" data-kind="domestic" data-freecancel="1" data-price="10285" data-rating="8.4" data-order="2">
+      <div class="card-head"><div class="place">台南</div><span class="tag">國內 · 開車</span></div>
+      <p class="hotel">Bo Chuan Hotel · 評價 <span class="rating">8.4</span></p>
+      <div class="price-row"><span class="price">10,285 <small>元 / 2 人</small></span>
+        <span class="delta up">較 12/11 漲 1,105 元</span></div>
+      <div class="bar" aria-hidden="true"><i style="width:34%"></i></div>
+      <p class="breakdown">住宿 2 晚 <b>10,285 元</b>（12/11 為 9,180 元）</p>
+      <dl>
+        <div class="row"><dt>台中出發</dt><dd>開車約 <b>2 小時</b></dd></div>
+        <div class="row"><dt>免費取消</dt><dd><span class="ok">可免費取消</span>，截止日於訂房頁確認</dd></div>
+        <div class="row"><dt>早餐</dt><dd>未標示，訂房頁確認</dd></div>
+      </dl>
+      <p class="note gold">一天之內漲了 1,105 元，是國內三案中漲幅最明顯的，決定要快。</p>
+    </article>
+
+    <!-- 花蓮 -->
+    <article class="card" data-kind="domestic" data-freecancel="1" data-price="9152" data-rating="9.2" data-order="3">
+      <div class="card-head"><div class="place">花蓮</div><span class="tag">國內 · 開車／火車</span></div>
+      <p class="hotel">Kindness Hotel Hualien · 評價 <span class="rating">9.2</span></p>
+      <div class="price-row"><span class="price">9,152 <small>元 / 2 人</small></span></div>
+      <div class="bar" aria-hidden="true"><i style="width:30%"></i></div>
+      <p class="breakdown">住宿 2 晚 <b>9,152 元</b>，<b>含早餐</b></p>
+      <dl>
+        <div class="row"><dt>台中出發</dt><dd>開車北繞約 <b>4.5 小時</b>；火車約 <b>4 小時</b></dd></div>
+        <div class="row"><dt>免費取消</dt><dd><span class="ok">可免費取消至 2026-12-22</span></dd></div>
+        <div class="row"><dt>早餐</dt><dd><span class="ok">已包含</span></dd></div>
+      </dl>
+      <p class="note plain">評價六案最高、含早餐、取消期限最明確；代價是移動時間最長，火車可免開長途。</p>
+    </article>
+
+    <!-- 沖繩 -->
+    <article class="card" data-kind="overseas" data-freecancel="1" data-price="22390" data-rating="8.8" data-order="4" id="okinawa">
+      <div class="card-head"><div class="place">沖繩</div><span class="tag">海外 · 虎航</span></div>
+      <p class="hotel">Daiwa Roynet Hotel 那霸國際通 · 評價 <span class="rating">8.8</span></p>
+      <div class="price-row"><span class="price" id="oki-price">22,390 <small>元 / 2 人</small></span>
+        <span class="delta up">機票較 12/11 漲 1,096 元</span></div>
+      <div class="bar" aria-hidden="true"><i id="oki-bar" style="width:74%"></i></div>
+      <p class="breakdown">機票 <b id="oki-ticket">17,930 元</b> ＋ 住宿 2 晚 <b>4,460 元</b></p>
+      <div class="toggle" role="group" aria-label="沖繩回程時間">
+        <button id="oki-early" aria-pressed="true">12/26 09:45 回</button>
+        <button id="oki-late" aria-pressed="false">12/26 19:30 回（+1,530）</button>
+      </div>
+      <dl>
+        <div class="row"><dt>航班</dt><dd>12/24 <b>18:20</b> 出發；回程 <b id="oki-return">12/26 09:45</b></dd></div>
+        <div class="row"><dt>台中出發</dt><dd>先到桃園機場，飛行約 <b>1 小時 20 分</b></dd></div>
+        <div class="row"><dt>免費取消</dt><dd>住宿<span class="ok">可免費取消</span>，截止日於訂房頁確認；機票取消條件另確認</dd></div>
+      </dl>
+      <p class="note plain" id="oki-note">早回版只有 12/25 是完整一天；改晚回多 1,530 元，換回 12/26 白天。</p>
+    </article>
+
+    <!-- 香港 -->
+    <article class="card" data-kind="overseas" data-freecancel="0" data-price="23227" data-rating="8.3" data-order="5">
+      <div class="card-head"><div class="place">香港</div><span class="tag">海外 · 香港快運</span></div>
+      <p class="hotel">Regala Skycity Hotel · 評價 <span class="rating">8.3</span></p>
+      <div class="price-row"><span class="price">23,227 <small>元 / 2 人</small></span>
+        <span class="delta down">機票較 12/11 便宜 606 元</span></div>
+      <div class="bar" aria-hidden="true"><i style="width:77%"></i></div>
+      <p class="breakdown">機票 <b>13,146 元</b>（12/11 為 13,752 元）＋ 住宿 2 晚 <b>10,081 元</b></p>
+      <dl>
+        <div class="row"><dt>航班</dt><dd>12/24 <b>17:40</b> 出發；12/26 <b>15:00</b> 回</dd></div>
+        <div class="row"><dt>台中出發</dt><dd>先到桃園機場，飛行約 <b>2 小時 5 分</b></dd></div>
+        <div class="row"><dt>免費取消</dt><dd><span class="warn">住宿不可退款</span>，訂了就不能退</dd></div>
+      </dl>
+      <p class="note red">六案中唯一不可退款的住宿；時間安排最完整，但下訂前要確定能成行。</p>
+    </article>
+
+    <!-- 廈門 -->
+    <article class="card" data-kind="overseas" data-freecancel="1" data-price="30077" data-rating="8.7" data-order="6">
+      <div class="card-head"><div class="place">廈門</div><span class="tag">海外 · 華信</span></div>
+      <p class="hotel">Millennium Harbourview Hotel Xiamen · 評價 <span class="rating">8.7</span></p>
+      <div class="price-row"><span class="price">30,077 <small>元 / 2 人</small></span>
+        <span class="delta up">機票較 12/11 漲 2,496 元</span></div>
+      <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
+      <p class="breakdown">機票 <b>25,410 元</b>（12/11 為 22,914 元）＋ 住宿 2 晚 <b>4,667 元</b></p>
+      <dl>
+        <div class="row"><dt>航班</dt><dd>12/24 <b>08:30</b> 出發；12/26 <b>11:35</b> 回</dd></div>
+        <div class="row"><dt>台中出發</dt><dd>約 <b>04:30</b> 就要出發去桃園機場，飛行約 <b>1 小時 55 分</b></dd></div>
+        <div class="row"><dt>免費取消</dt><dd>住宿<span class="ok">可免費取消</span>，截止日於訂房頁確認；機票取消條件另確認</dd></div>
+        <div class="row"><dt>證件</dt><dd><span class="warn">需有效台胞證</span></dd></div>
+      </dl>
+      <p class="note red">總價最高、機票漲最多，還要凌晨 04:30 從台中出發；需先確認台胞證有效。</p>
+    </article>
+  </div>
+
+  <section class="block" aria-labelledby="check-h">
+    <h2 id="check-h">訂房前檢查清單</h2>
+    <p class="hint">選定目的地後，付款前逐項確認；目前尚未訂房，不需先做。</p>
+    <ul class="check">
+      <li><b>護照／台胞證有效期</b><span>沖繩、香港查護照效期；廈門需有效台胞證，過期要先辦，來不及就排除廈門。</span></li>
+      <li><b>免費取消截止日</b><span>花蓮 Kindness 已知可取消至 2026-12-22；其餘可免費取消者，下訂前在訂房頁確認確切截止日與時間。香港住宿不可退款。</span></li>
+      <li><b>早餐是否包含</b><span>花蓮已含早餐；其餘五案未標示，訂房頁確認是否加購。</span></li>
+      <li><b>停車</b><span>日月潭、台南、花蓮若開車，確認飯店停車位與費用；花蓮也可改搭火車免停車煩惱。</span></li>
+      <li><b>機票行李</b><span>虎航、香港快運、華信確認票價是否含托運行李，廉航加購行李會再加價。</span></li>
+      <li><b>台中到桃園機場交通</b><span>海外三案都要先到桃園；廈門 08:30 起飛約 04:30 出發，沖繩、香港傍晚起飛可下午再走。先查好高鐵／客運／接送時間與費用。</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>價格為 2026-12-12 於 Agoda 查核的含稅 2 人總價，與 12/11 相比的變動已標在各卡片上；機票與房價隨時可能再變，選定後下訂前會再確認一次。</p>
+    <p>目的地保持開放，直到你明確選定為止。</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var grid = document.getElementById('grid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  var sortSel = document.getElementById('sort');
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var show = f === 'all'
+          || card.getAttribute('data-kind') === f
+          || (f === 'freecancel' && card.getAttribute('data-freecancel') === '1');
+        card.hidden = !show;
+      });
+    });
+  });
+
+  sortSel.addEventListener('change', function(){
+    var mode = sortSel.value;
+    var sorted = cards.slice().sort(function(a,b){
+      if(mode === 'price')  return (+a.dataset.price)  - (+b.dataset.price);
+      if(mode === 'rating') return (+b.dataset.rating) - (+a.dataset.rating);
+      return (+a.dataset.order) - (+b.dataset.order);
+    });
+    sorted.forEach(function(card){ grid.appendChild(card); });
+  });
+
+  // 沖繩早回 / 晚回切換
+  var oki = document.getElementById('okinawa');
+  var earlyBtn = document.getElementById('oki-early');
+  var lateBtn  = document.getElementById('oki-late');
+  var priceEl  = document.getElementById('oki-price');
+  var ticketEl = document.getElementById('oki-ticket');
+  var returnEl = document.getElementById('oki-return');
+  var barEl    = document.getElementById('oki-bar');
+  var noteEl   = document.getElementById('oki-note');
+
+  function setOkinawa(late){
+    earlyBtn.setAttribute('aria-pressed', String(!late));
+    lateBtn.setAttribute('aria-pressed', String(late));
+    if(late){
+      priceEl.innerHTML = '23,920 <small>元 / 2 人</small>';
+      ticketEl.textContent = '19,460 元';
+      returnEl.textContent = '12/26 19:30';
+      barEl.style.width = '80%';
+      oki.dataset.price = '23920';
+      noteEl.textContent = '晚回版多 1,530 元，12/26 白天還能玩，晚上再飛回來。';
+    } else {
+      priceEl.innerHTML = '22,390 <small>元 / 2 人</small>';
+      ticketEl.textContent = '17,930 元';
+      returnEl.textContent = '12/26 09:45';
+      barEl.style.width = '74%';
+      oki.dataset.price = '22390';
+      noteEl.textContent = '早回版只有 12/25 是完整一天；改晚回多 1,530 元，換回 12/26 白天。';
+    }
+    if(sortSel.value === 'price') sortSel.dispatchEvent(new Event('change'));
+  }
+  earlyBtn.addEventListener('click', function(){ setOkinawa(false); });
+  lateBtn.addEventListener('click', function(){ setOkinawa(true); });
+})();
+</script>
+</body>
+</html>
