@@ -84,6 +84,17 @@
   .bar i{display:block;height:100%;background:var(--bar);border-radius:99px;transition:width .35s ease}
   .breakdown{font-size:.9rem;color:var(--muted);margin:0}
   .breakdown b{color:var(--ink);font-weight:700}
+  .price.range{font-size:1.5rem}
+  .transport{background:var(--surface2);border-radius:12px;padding:11px 13px;font-size:.88rem}
+  .transport-head{font-weight:900;margin-bottom:6px}
+  .t-row{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;padding:3px 0}
+  .t-row span:first-child{color:var(--muted)}
+  .t-row .t-time{color:var(--muted)}
+  .t-total{border-top:1px dashed var(--line);margin-top:6px;padding-top:7px;
+    display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between}
+  .t-total b{color:var(--pine);font-size:1rem}
+  @media (prefers-color-scheme: dark){.t-total b{color:var(--ok)}}
+  .transport .t-warn{color:var(--red);font-weight:700;margin:5px 0 0}
   dl{margin:2px 0 0;display:grid;gap:8px}
   .row{display:grid;grid-template-columns:86px 1fr;gap:10px;font-size:.92rem;
     border-top:1px dashed var(--line);padding-top:8px}
@@ -129,13 +140,13 @@
 
   <h1>聖誕六案決策看板</h1>
   <p class="sub"><b>2026-12-24（四）至 12-26（六）</b> · 2 晚 · 2 位大人 · 1 間房 · 從台中出發</p>
-  <p class="sub">全部價格都是 <b>2 人總價</b>（含稅），<b>2026-12-12 09:03</b> 於 Agoda 重查；海外案為機票＋住宿合計。</p>
+  <p class="sub">全部價格都是 <b>2 人總價</b>（含稅），<b>2026-12-12 09:03</b> 於 Agoda 重查。海外三案的主價格已加上<b>台中往返桃園機場客運</b>（2 人來回約 1,372–1,580 元）；原機票＋住宿總價標在各卡片內。</p>
 
   <div class="picks" aria-label="快速結論">
     <div class="pick"><small>最省錢</small><b>日月潭</b> <em>8,993 元</em></div>
     <div class="pick"><small>住宿評價最高</small><b>花蓮</b> <em>9.2 分</em></div>
     <div class="pick"><small>離台中最近</small><b>日月潭</b> <em>開車約 1.5 小時</em></div>
-    <div class="pick"><small>海外最低總價</small><b>沖繩</b> <em>22,397 元起</em></div>
+    <div class="pick"><small>海外最低總價（含機場客運）</small><b>沖繩</b> <em>23,769 元起</em></div>
   </div>
 
   <div class="controls">
@@ -148,7 +159,7 @@
     <label class="label" for="sort">排序</label>
     <select id="sort">
       <option value="default">預設順序</option>
-      <option value="price">總價低 → 高</option>
+      <option value="price">總價低 → 高（海外含機場客運）</option>
       <option value="rating">評價高 → 低</option>
     </select>
   </div>
@@ -202,56 +213,75 @@
     </article>
 
     <!-- 沖繩 -->
-    <article class="card" data-kind="overseas" data-freecancel="1" data-price="22397" data-rating="8.8" data-order="4" id="okinawa">
+    <article class="card" data-kind="overseas" data-freecancel="1" data-price="23769" data-rating="8.8" data-order="4" id="okinawa">
       <div class="card-head"><div class="place">沖繩</div><span class="tag">海外 · 虎航</span></div>
       <p class="hotel">Daiwa Roynet Hotel 那霸國際通 · 評價 <span class="rating">8.8</span></p>
-      <div class="price-row"><span class="price" id="oki-price">22,397 <small>元 / 2 人</small></span>
+      <div class="price-row"><span class="price range" id="oki-price">23,769–23,977 <small>元 / 2 人（含機場客運）</small></span>
         <span class="delta up">機票較 12/11 漲 1,096 元</span></div>
-      <div class="bar" aria-hidden="true"><i id="oki-bar" style="width:74%"></i></div>
-      <p class="breakdown">機票 <b id="oki-ticket">17,930 元</b> ＋ 住宿 2 晚 <b>4,467 元</b>（禁菸房）</p>
+      <div class="bar" aria-hidden="true"><i id="oki-bar" style="width:76%"></i></div>
+      <p class="breakdown">原總價 <b id="oki-original">22,397 元</b>（機票 <b id="oki-ticket">17,930 元</b> ＋ 住宿 2 晚 <b>4,467 元</b>，禁菸房）</p>
+      <div class="transport">
+        <div class="transport-head">機場交通 · 台中往返桃園機場（2 人來回）</div>
+        <div class="t-row"><span>直達客運</span><b>約 1,372–1,580 元</b><span class="t-time">約 2 小時 10 分</span></div>
+        <div class="t-row"><span>高鐵＋機捷</span><b>約 2,220–2,300 元</b><span class="t-time">約 75–90 分鐘</span></div>
+        <div class="t-total"><span>加客運後總價</span><b id="oki-total">約 23,769–23,977 元</b></div>
+      </div>
       <div class="toggle" role="group" aria-label="沖繩回程時間">
         <button id="oki-early" aria-pressed="true">12/26 09:45 回</button>
-        <button id="oki-late" aria-pressed="false">12/26 19:30 回（+1,530）</button>
+        <button id="oki-late" aria-pressed="false">12/26 19:30 回（+1,523）</button>
       </div>
       <dl>
         <div class="row"><dt>航班</dt><dd>12/24 <b>18:20</b> 出發；回程 <b id="oki-return">12/26 09:45</b></dd></div>
-        <div class="row"><dt>台中出發</dt><dd>先到桃園機場，飛行約 <b>1 小時 20 分</b></dd></div>
+        <div class="row"><dt>台中出發</dt><dd>先到桃園機場（交通見上方），飛行約 <b>1 小時 20 分</b></dd></div>
         <div class="row"><dt>免費取消</dt><dd>住宿<span class="ok">可免費取消至 2026-12-19</span>；機票取消條件另確認</dd></div>
       </dl>
-      <p class="note plain" id="oki-note">早回版只有 12/25 是完整一天；改晚回多 1,530 元，換回 12/26 白天。</p>
+      <p class="note plain" id="oki-note">早回版只有 12/25 是完整一天；改晚回原總價多 1,523 元，換回 12/26 白天。</p>
     </article>
 
     <!-- 香港 -->
-    <article class="card" data-kind="overseas" data-freecancel="0" data-price="23292" data-rating="8.3" data-order="5">
+    <article class="card" data-kind="overseas" data-freecancel="0" data-price="24664" data-rating="8.3" data-order="5">
       <div class="card-head"><div class="place">香港</div><span class="tag">海外 · 香港快運</span></div>
       <p class="hotel">Regala Skycity Hotel · 評價 <span class="rating">8.3</span></p>
-      <div class="price-row"><span class="price">23,292 <small>元 / 2 人</small></span>
+      <div class="price-row"><span class="price range">24,664–24,872 <small>元 / 2 人（含機場客運）</small></span>
         <span class="delta down">機票較 12/11 便宜 606 元</span></div>
-      <div class="bar" aria-hidden="true"><i style="width:77%"></i></div>
-      <p class="breakdown">機票 <b>13,146 元</b>（12/11 為 13,752 元）＋ 住宿 2 晚 <b>10,146 元</b></p>
+      <div class="bar" aria-hidden="true"><i style="width:78%"></i></div>
+      <p class="breakdown">原總價 <b>23,292 元</b>（機票 <b>13,146 元</b>，12/11 為 13,752 元 ＋ 住宿 2 晚 <b>10,146 元</b>）</p>
+      <div class="transport">
+        <div class="transport-head">機場交通 · 台中往返桃園機場（2 人來回）</div>
+        <div class="t-row"><span>直達客運</span><b>約 1,372–1,580 元</b><span class="t-time">約 2 小時 10 分</span></div>
+        <div class="t-row"><span>高鐵＋機捷</span><b>約 2,220–2,300 元</b><span class="t-time">約 75–90 分鐘</span></div>
+        <div class="t-total"><span>加客運後總價</span><b>約 24,664–24,872 元</b></div>
+      </div>
       <dl>
         <div class="row"><dt>航班</dt><dd>12/24 <b>17:40</b> 出發；12/26 <b>15:00</b> 回</dd></div>
-        <div class="row"><dt>台中出發</dt><dd>先到桃園機場，飛行約 <b>2 小時 5 分</b></dd></div>
+        <div class="row"><dt>台中出發</dt><dd>先到桃園機場（交通見上方），飛行約 <b>2 小時 5 分</b></dd></div>
         <div class="row"><dt>免費取消</dt><dd><span class="warn">住宿不可退款</span>，訂了就不能退</dd></div>
       </dl>
       <p class="note red">六案中唯一不可退款的住宿；時間安排最完整，但下訂前要確定能成行。</p>
     </article>
 
     <!-- 廈門 -->
-    <article class="card" data-kind="overseas" data-freecancel="1" data-price="30077" data-rating="8.7" data-order="6">
+    <article class="card" data-kind="overseas" data-freecancel="1" data-price="31449" data-rating="8.7" data-order="6">
       <div class="card-head"><div class="place">廈門</div><span class="tag">海外 · 華信</span></div>
       <p class="hotel">Millennium Harbourview Hotel Xiamen · 評價 <span class="rating">8.7</span></p>
-      <div class="price-row"><span class="price">30,077 <small>元 / 2 人</small></span>
+      <div class="price-row"><span class="price range">31,449–31,657 <small>元 / 2 人（含機場客運）</small></span>
         <span class="delta up">機票較 12/11 漲 2,496 元</span></div>
       <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
-      <p class="breakdown">機票 <b>25,410 元</b>（12/11 為 22,914 元）＋ 住宿 2 晚 <b>4,667 元</b></p>
+      <p class="breakdown">原總價 <b>30,077 元</b>（機票 <b>25,410 元</b>，12/11 為 22,914 元 ＋ 住宿 2 晚 <b>4,667 元</b>）</p>
+      <div class="transport">
+        <div class="transport-head">機場交通 · 台中往返桃園機場（2 人來回）</div>
+        <div class="t-row"><span>直達客運</span><b>約 1,372–1,580 元</b><span class="t-time">約 2 小時 10 分</span></div>
+        <div class="t-row"><span>高鐵＋機捷</span><b>約 2,220–2,300 元</b><span class="t-time">約 75–90 分鐘</span></div>
+        <div class="t-total"><span>加客運後總價</span><b>約 31,449–31,657 元</b></div>
+        <p class="t-warn">12/24 是 08:30 班機，高鐵當天早上來不及銜接，需搭凌晨約 4 點的客運從台中出發。</p>
+      </div>
       <dl>
         <div class="row"><dt>航班</dt><dd>12/24 <b>08:30</b> 出發；12/26 <b>11:35</b> 回</dd></div>
-        <div class="row"><dt>台中出發</dt><dd>約 <b>04:30</b> 就要出發去桃園機場，飛行約 <b>1 小時 55 分</b></dd></div>
+        <div class="row"><dt>台中出發</dt><dd>凌晨約 <b>4 點</b>搭客運去桃園機場，飛行約 <b>1 小時 55 分</b></dd></div>
         <div class="row"><dt>免費取消</dt><dd>住宿<span class="ok">可免費取消</span>，截止日於訂房頁確認；機票取消條件另確認</dd></div>
         <div class="row"><dt>證件</dt><dd><span class="warn">需有效台胞證</span></dd></div>
       </dl>
-      <p class="note red">總價最高、機票漲最多，還要凌晨 04:30 從台中出發；需先確認台胞證有效。</p>
+      <p class="note red">含機場客運後總價最高、機票漲最多，還要凌晨約 4 點從台中搭客運出發；需先確認台胞證有效。</p>
     </article>
   </div>
 
@@ -264,12 +294,12 @@
       <li><b>早餐是否包含</b><span>花蓮已含早餐；其餘五案未標示，訂房頁確認是否加購。</span></li>
       <li><b>停車</b><span>日月潭、台南、花蓮若開車，確認飯店停車位與費用；花蓮也可改搭火車免停車煩惱。</span></li>
       <li><b>機票行李</b><span>虎航、香港快運、華信確認票價是否含托運行李，廉航加購行李會再加價。</span></li>
-      <li><b>台中到桃園機場交通</b><span>海外三案都要先到桃園；廈門 08:30 起飛約 04:30 出發，沖繩、香港傍晚起飛可下午再走。先查好高鐵／客運／接送時間與費用。</span></li>
+      <li><b>台中到桃園機場交通</b><span>海外三案都要先到桃園，卡片主價格已含 2 人來回直達客運約 1,372–1,580 元（約 2 小時 10 分）；改搭高鐵＋機捷約 2,220–2,300 元、約 75–90 分鐘。廈門 12/24 是 08:30 班機，高鐵當天早上來不及銜接，需搭凌晨約 4 點客運從台中出發；沖繩、香港傍晚起飛可下午再走。下訂前確認班次時間。</span></li>
     </ul>
   </section>
 
   <footer>
-    <p>價格為 2026-12-12 09:03 於 Agoda 重查的含稅 2 人總價，與 12/11 相比的變動已標在各卡片上；機票與房價隨時可能再變，選定後下訂前會再確認一次。</p>
+    <p>價格為 2026-12-12 09:03 於 Agoda 重查的含稅 2 人總價，與 12/11 相比的變動已標在各卡片上；海外三案另加上台中往返桃園機場客運約 1,372–1,580 元（2 人來回），原機票＋住宿總價仍標在卡片內。機票與房價隨時可能再變，選定後下訂前會再確認一次。</p>
     <p>目的地保持開放，直到你明確選定為止。</p>
   </footer>
 </div>
@@ -310,6 +340,8 @@
   var earlyBtn = document.getElementById('oki-early');
   var lateBtn  = document.getElementById('oki-late');
   var priceEl  = document.getElementById('oki-price');
+  var originalEl = document.getElementById('oki-original');
+  var totalEl  = document.getElementById('oki-total');
   var ticketEl = document.getElementById('oki-ticket');
   var returnEl = document.getElementById('oki-return');
   var barEl    = document.getElementById('oki-bar');
@@ -319,19 +351,23 @@
     earlyBtn.setAttribute('aria-pressed', String(!late));
     lateBtn.setAttribute('aria-pressed', String(late));
     if(late){
-      priceEl.innerHTML = '23,927 <small>元 / 2 人</small>';
-      ticketEl.textContent = '19,460 元';
+      priceEl.innerHTML = '25,292–25,500 <small>元 / 2 人（含機場客運）</small>';
+      originalEl.textContent = '23,920 元';
+      totalEl.textContent = '約 25,292–25,500 元';
+      ticketEl.textContent = '19,453 元';
       returnEl.textContent = '12/26 19:30';
       barEl.style.width = '80%';
-      oki.dataset.price = '23927';
-      noteEl.textContent = '晚回版多 1,530 元，12/26 白天還能玩，晚上再飛回來。';
+      oki.dataset.price = '25292';
+      noteEl.textContent = '晚回版原總價多 1,523 元，12/26 白天還能玩，晚上再飛回來。';
     } else {
-      priceEl.innerHTML = '22,397 <small>元 / 2 人</small>';
+      priceEl.innerHTML = '23,769–23,977 <small>元 / 2 人（含機場客運）</small>';
+      originalEl.textContent = '22,397 元';
+      totalEl.textContent = '約 23,769–23,977 元';
       ticketEl.textContent = '17,930 元';
       returnEl.textContent = '12/26 09:45';
-      barEl.style.width = '74%';
-      oki.dataset.price = '22397';
-      noteEl.textContent = '早回版只有 12/25 是完整一天；改晚回多 1,530 元，換回 12/26 白天。';
+      barEl.style.width = '76%';
+      oki.dataset.price = '23769';
+      noteEl.textContent = '早回版只有 12/25 是完整一天；改晚回原總價多 1,523 元，換回 12/26 白天。';
     }
     if(sortSel.value === 'price') sortSel.dispatchEvent(new Event('change'));
   }
