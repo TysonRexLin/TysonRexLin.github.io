@@ -201,6 +201,25 @@
   td.best{background:var(--ok-bg);color:var(--ok);font-weight:900}
   td small{font-weight:500;color:var(--muted)}
   #old .hint{margin-bottom:0}
+  .ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .ptab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700}
+  .ptab[aria-selected="true"]{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}
+  .ppanel[hidden]{display:none}
+  .daynav a{display:inline-block;margin:0 4px;font-weight:700;color:var(--pine)}
+  @media (prefers-color-scheme: dark){.daynav a{color:var(--ok)}}
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:980px){.days{grid-template-columns:1fr}}
+  .day{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+  .day.flash{animation:flash 1.4s ease}
+  .day-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .day-head span:last-child{color:var(--muted);font-size:.9rem;width:100%}
+  .dnum{background:var(--red-bg);color:var(--red);font-weight:900;border-radius:999px;padding:2px 10px;font-size:.82rem}
+  .tl{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .tl li{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start}
+  .tp{background:var(--gold-bg);color:var(--gold);font-weight:900;font-size:.82rem;border-radius:999px;text-align:center;padding:3px 0;font-variant-numeric:tabular-nums}
+  .tl b{display:block;font-size:.95rem}
+  .tl small{display:block;color:var(--muted);font-size:.84rem}
+  .links a.plan{background:var(--red-bg);color:var(--red);border-color:var(--red)}
 </style>
 </head>
 <body>
@@ -209,6 +228,7 @@
   <a href="#home">🏠 總覽</a>
   <a href="#drive">🚗 12/25 開車</a>
   <a href="#price3">💰 三站比價</a>
+  <a href="#plans">📅 行程</a>
   <a href="#options">🎁 原六案</a>
   <a href="#compare">📊 比較表</a>
   <a href="#sites">🔗 交通網站</a>
@@ -243,7 +263,7 @@
           <div class="row"><dt>適合情侶</dt><dd>Agoda 標「情侶推薦」，Booking 情侶給位置 9.4；有免費宵夜、咖啡、冰淇淋和腳踏車。</dd></div>
         </dl>
         <p class="links-title">🔗 三站訂房頁</p>
-        <div class="links"><a class="main" href="https://www.trip.com/hotels/list?checkin=2026-12-25&amp;checkout=2026-12-27&amp;adult=2&amp;crn=1&amp;children=0&amp;curr=TWD&amp;optionId=1580904&amp;optionType=Hotel" target="_blank" rel="noopener noreferrer">Trip.com 最便宜 ↗</a><a href="https://www.booking.com/hotel/tw/kang-qiao-da-fan-dian-hua-lian-zhan-qian-guan.html?checkin=2026-12-25&amp;checkout=2026-12-27&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=TWD" target="_blank" rel="noopener noreferrer">Booking.com ↗</a><a href="https://www.agoda.com/kindness-hotel-hualien/hotel/hualien-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda ↗</a></div>
+        <div class="links"><a class="plan" href="#plan-hl">📅 看兩天兩夜行程</a><a class="main" href="https://www.trip.com/hotels/list?checkin=2026-12-25&amp;checkout=2026-12-27&amp;adult=2&amp;crn=1&amp;children=0&amp;curr=TWD&amp;optionId=1580904&amp;optionType=Hotel" target="_blank" rel="noopener noreferrer">Trip.com 最便宜 ↗</a><a href="https://www.booking.com/hotel/tw/kang-qiao-da-fan-dian-hua-lian-zhan-qian-guan.html?checkin=2026-12-25&amp;checkout=2026-12-27&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=TWD" target="_blank" rel="noopener noreferrer">Booking.com ↗</a><a href="https://www.agoda.com/kindness-hotel-hualien/hotel/hualien-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda ↗</a></div>
         <p class="note gold">最好住、含早又免費停車，代價是單程要開 5 小時以上。</p>
       </article>
 
@@ -259,7 +279,7 @@
           <div class="row"><dt>原本那間</dt><dd>The Crystal 日月潭 12/25–12/27 <span class="warn">已客滿</span></dd></div>
         </dl>
         <p class="links-title">🔗 三站訂房頁</p>
-        <div class="links"><a class="main" href="https://www.agoda.com/einhan-resort/hotel/nantou-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda（唯一有房） ↗</a><a href="https://www.trip.com/hotels/list?checkin=2026-12-25&amp;checkout=2026-12-27&amp;adult=2&amp;crn=1&amp;children=0&amp;curr=TWD&amp;optionId=1068958&amp;optionType=Hotel" target="_blank" rel="noopener noreferrer">Trip.com（無房） ↗</a><a href="https://www.booking.com/hotel/tw/einhan-resort.html?checkin=2026-12-25&amp;checkout=2026-12-27&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=TWD" target="_blank" rel="noopener noreferrer">Booking.com（無房） ↗</a></div>
+        <div class="links"><a class="plan" href="#plan-sm">📅 看兩天兩夜行程</a><a class="main" href="https://www.agoda.com/einhan-resort/hotel/nantou-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda（唯一有房） ↗</a><a href="https://www.trip.com/hotels/list?checkin=2026-12-25&amp;checkout=2026-12-27&amp;adult=2&amp;crn=1&amp;children=0&amp;curr=TWD&amp;optionId=1068958&amp;optionType=Hotel" target="_blank" rel="noopener noreferrer">Trip.com（無房） ↗</a><a href="https://www.booking.com/hotel/tw/einhan-resort.html?checkin=2026-12-25&amp;checkout=2026-12-27&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=TWD" target="_blank" rel="noopener noreferrer">Booking.com（無房） ↗</a></div>
         <p class="note plain">開車最輕鬆，房間大又有泳池，但最貴，而且只有 Agoda 還有房。</p>
       </article>
 
@@ -274,7 +294,7 @@
           <div class="row"><dt>取消</dt><dd>可免費取消（Agoda 到 12/20 前）</dd></div>
         </dl>
         <p class="links-title">🔗 三站訂房頁</p>
-        <div class="links"><a class="main" href="https://www.trip.com/hotels/list?checkin=2026-12-25&amp;checkout=2026-12-27&amp;adult=2&amp;crn=1&amp;children=0&amp;curr=TWD&amp;optionId=132613092&amp;optionType=Hotel" target="_blank" rel="noopener noreferrer">Trip.com 最便宜 ↗</a><a href="https://www.agoda.com/en-nz/h21790081/hotel/chiayi-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda ↗</a></div>
+        <div class="links"><a class="plan" href="#plan-tn">📅 看兩天兩夜行程</a><a class="main" href="https://www.trip.com/hotels/list?checkin=2026-12-25&amp;checkout=2026-12-27&amp;adult=2&amp;crn=1&amp;children=0&amp;curr=TWD&amp;optionId=132613092&amp;optionType=Hotel" target="_blank" rel="noopener noreferrer">Trip.com 最便宜 ↗</a><a href="https://www.agoda.com/en-nz/h21790081/hotel/chiayi-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda ↗</a></div>
         <p class="note plain">Booking.com 上找不到這間。位置方便、價格最低，但房間很小。</p>
       </article>
     </div>
@@ -296,7 +316,14 @@
     </div>
   </section>
 
-  <section class="block" id="old" aria-labelledby="old-h">
+<section class="block" id="plans" aria-labelledby="plans-h">
+    <h2 id="plans-h">📅 三地兩天兩夜行程（12/25–12/27）</h2>
+    <p class="hint">點上面的地方切換，再點 Day 1／2／3 跳到那一天。營業時間是 12/12 查的一般時間，連假可能調整，出發前再看一次。</p>
+    <div class="ptabs" role="tablist" aria-label="選地方"><button class="ptab" role="tab" id="tab-hl" aria-controls="plan-hl" aria-selected="true" data-plan="hl">🌊 花蓮</button><button class="ptab" role="tab" id="tab-sm" aria-controls="plan-sm" aria-selected="false" data-plan="sm">🏞️ 日月潭</button><button class="ptab" role="tab" id="tab-tn" aria-controls="plan-tn" aria-selected="false" data-plan="tn">🏯 台南</button></div>
+    <div class="ppanel" role="tabpanel" id="plan-hl" aria-labelledby="tab-hl"><p class="hint">住 <b>承億商旅</b>（<a href="#d-hl">看飯店與價格</a>）。跳到：<span class="daynav"><a href="#plan-hl-1">Day 1</a><a href="#plan-hl-2">Day 2</a><a href="#plan-hl-3">Day 3</a></span></p><div class="days"><article class="day" id="plan-hl-1"><div class="day-head"><span class="dnum">Day 1</span><b>12/25（五）</b><span>開車過去、市區看海</span></div><ol class="tl"><li><span class="tp">07:00</span><div><b>台中出發</b><small>國道 3 → 國道 5 → 蘇花改，約 5 小時以上；連假車多，早點走</small></div></li><li><span class="tp">12:30</span><div><b>公正包子 午餐</b><small>小籠包、蒸餃，現金；9:20–21:20</small></div></li><li><span class="tp">13:30</span><div><b>承億商旅 放行李</b><small>免費停車，車停好就不用再找位子</small></div></li><li><span class="tp">14:30</span><div><b>松園別館</b><small>百年松樹下散步、二樓看海；9:00–18:00，要門票</small></div></li><li><span class="tp">16:00</span><div><b>七星潭</b><small>石頭海灘吹海風，等天色變暗</small></div></li><li><span class="tp">18:30</span><div><b>東大門夜市 晚餐</b><small>邊走邊吃，多帶現金</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-hl-2"><div class="day-head"><span class="dnum">Day 2</span><b>12/26（六）</b><span>鯉魚潭、文創園區</span></div><ol class="tl"><li><span class="tp">08:00</span><div><b>飯店早餐</b><small>含 2 人早餐</small></div></li><li><span class="tp">09:30</span><div><b>鯉魚潭</b><small>開車約 30 分鐘；環湖散步或踩天鵝船</small></div></li><li><span class="tp">12:30</span><div><b>花蓮文創園區 午餐＋逛逛</b><small>老酒廠改建，有餐廳和小店；10:00–18:00，週一休</small></div></li><li><span class="tp">15:30</span><div><b>老牌炸蛋蔥油餅</b><small>外帶點心，現金；12:30–18:30，常要排隊</small></div></li><li><span class="tp">16:30</span><div><b>回飯店休息</b><small>飯店有免費咖啡、冰淇淋和腳踏車</small></div></li><li><span class="tp">18:30</span><div><b>晚餐自由選</b><small>市區餐廳，或再逛一次夜市</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-hl-3"><div class="day-head"><span class="dnum">Day 3</span><b>12/27（日）</b><span>鹹湯圓、慢慢開回家</span></div><ol class="tl"><li><span class="tp">08:00</span><div><b>飯店早餐、退房</b></div></li><li><span class="tp">10:30</span><div><b>阿姨小吃 鹹湯圓</b><small>週日 10:30–14:00，現金</small></div></li><li><span class="tp">12:00</span><div><b>往北出發</b><small>走蘇花改回台中</small></div></li><li><span class="tp">13:00</span><div><b>清水斷崖觀景點</b><small>順路看海崖；目前有施工，能停再停</small></div></li><li><span class="tp">18:30</span><div><b>回到台中</b><small>視路況，連假最後一天可能更晚</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article></div><p class="note plain">太魯閣峽谷內的砂卡礑、燕子口 2024 地震後還在重建，所以沒排進去。</p></div><div class="ppanel" role="tabpanel" id="plan-sm" aria-labelledby="tab-sm" hidden><p class="hint">住 <b>英涵渡假飯店</b>（<a href="#d-sm">看飯店與價格</a>）。跳到：<span class="daynav"><a href="#plan-sm-1">Day 1</a><a href="#plan-sm-2">Day 2</a><a href="#plan-sm-3">Day 3</a></span></p><div class="days"><article class="day" id="plan-sm-1"><div class="day-head"><span class="dnum">Day 1</span><b>12/25（五）</b><span>看湖、纜車、九族</span></div><ol class="tl"><li><span class="tp">10:00</span><div><b>台中出發</b><small>國道 6，約 1.5 小時</small></div></li><li><span class="tp">11:30</span><div><b>向山遊客中心</b><small>清水模建築＋看湖拍照；9:00–17:00，免費停車</small></div></li><li><span class="tp">12:30</span><div><b>伊達邵老街 午餐</b><small>小吃一路吃，記得買古早味紅茶冰</small></div></li><li><span class="tp">14:00</span><div><b>日月潭纜車＋九族文化村</b><small>纜車平日 10:30–16:00；九族平日 9:30–17:00</small></div></li><li><span class="tp">17:00</span><div><b>英涵入住</b><small>頂樓泳池泡一下</small></div></li><li><span class="tp">18:30</span><div><b>伊達邵 晚餐</b><small>飯店走路就到老街</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-sm-2"><div class="day-head"><span class="dnum">Day 2</span><b>12/26（六）</b><span>搭船、騎腳踏車、文武廟</span></div><ol class="tl"><li><span class="tp">08:00</span><div><b>飯店早餐</b><small>含 2 人早餐</small></div></li><li><span class="tp">09:00</span><div><b>伊達邵碼頭 搭遊湖船</b><small>坐到水社碼頭</small></div></li><li><span class="tp">10:30</span><div><b>向山自行車道</b><small>從水社騎到向山，沿湖最漂亮的一段</small></div></li><li><span class="tp">12:30</span><div><b>水社 午餐</b><small>碼頭周邊自由選</small></div></li><li><span class="tp">14:30</span><div><b>文武廟</b><small>階梯上去看整片湖；8:00–20:00</small></div></li><li><span class="tp">16:30</span><div><b>回飯店</b><small>泳池、休息</small></div></li><li><span class="tp">18:30</span><div><b>伊達邵 晚餐＋碼頭散步</b></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-sm-3"><div class="day-head"><span class="dnum">Day 3</span><b>12/27（日）</b><span>紅茶、埔里慢慢晃回家</span></div><ol class="tl"><li><span class="tp">08:00</span><div><b>飯店早餐、退房</b></div></li><li><span class="tp">10:00</span><div><b>日月潭紅茶館（廖鄉長紅茶故事館）</b><small>試喝紅茶、買伴手禮；週日 9:00–18:00</small></div></li><li><span class="tp">11:30</span><div><b>埔里 金都餐廳 午餐</b><small>建議先訂位；11:00–14:30，週二休</small></div></li><li><span class="tp">13:30</span><div><b>紙教堂</b><small>週三、週四休；週日 9:30–17:00，現金</small></div></li><li><span class="tp">15:00</span><div><b>埔里酒廠</b><small>紹興香腸、酒冰棒；週日 9:00–17:30</small></div></li><li><span class="tp">16:30</span><div><b>回台中</b><small>約 1 小時</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article></div></div><div class="ppanel" role="tabpanel" id="plan-tn" aria-labelledby="tab-tn" hidden><p class="hint">住 <b>泊川飯店</b>（<a href="#d-tn">看飯店與價格</a>）。跳到：<span class="daynav"><a href="#plan-tn-1">Day 1</a><a href="#plan-tn-2">Day 2</a><a href="#plan-tn-3">Day 3</a></span></p><div class="days"><article class="day" id="plan-tn-1"><div class="day-head"><span class="dnum">Day 1</span><b>12/25（五）</b><span>老城區吃吃逛逛</span></div><ol class="tl"><li><span class="tp">09:00</span><div><b>台中出發</b><small>國道 1 或國道 3，約 2 小時</small></div></li><li><span class="tp">11:30</span><div><b>度小月 中正旗艦店 午餐</b><small>擔仔麵、蝦捲；11:00–14:20，建議訂位</small></div></li><li><span class="tp">13:00</span><div><b>林百貨</b><small>老百貨＋頂樓；11:00–21:00</small></div></li><li><span class="tp">14:30</span><div><b>蜷尾家甘味處 霜淇淋</b><small>每天只有兩種口味，現金</small></div></li><li><span class="tp">15:30</span><div><b>赤崁樓</b><small>8:30–21:00</small></div></li><li><span class="tp">16:30</span><div><b>泊川入住</b><small>16:00 後入住；停車先打電話問飯店</small></div></li><li><span class="tp">18:30</span><div><b>花園夜市</b><small>週四到週日 17:00–24:00，現金</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-tn-2"><div class="day-head"><span class="dnum">Day 2</span><b>12/26（六）</b><span>安平一整天、看夕陽</span></div><ol class="tl"><li><span class="tp">07:30</span><div><b>阿堂鹹粥 早餐</b><small>6:00–13:00，週二休，現金</small></div></li><li><span class="tp">09:30</span><div><b>安平古堡＋安平樹屋</b><small>古堡 8:30–17:10；樹屋 8:30–17:30</small></div></li><li><span class="tp">12:00</span><div><b>周氏蝦捲 午餐＋安平老街</b><small>10:00–21:00</small></div></li><li><span class="tp">14:00</span><div><b>四草綠色隧道</b><small>搭竹筏約 30 分鐘；8:00–16:00，現金</small></div></li><li><span class="tp">16:30</span><div><b>漁光島</b><small>沙灘看夕陽</small></div></li><li><span class="tp">18:30</span><div><b>神農街 晚上散步</b><small>紅燈籠老街，附近找晚餐</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-tn-3"><div class="day-head"><span class="dnum">Day 3</span><b>12/27（日）</b><span>早午餐、奇美博物館</span></div><ol class="tl"><li><span class="tp">09:00</span><div><b>國華街、永樂市場 早午餐</b><small>小吃攤多，看當天哪幾攤有開</small></div></li><li><span class="tp">10:45</span><div><b>退房</b><small>11:00 前</small></div></li><li><span class="tp">11:30</span><div><b>奇美博物館</b><small>建議先買票；9:30–17:30，週三休</small></div></li><li><span class="tp">15:30</span><div><b>回台中</b><small>約 2 小時</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article></div></div>
+  </section>
+
+    <section class="block" id="old" aria-labelledby="old-h">
     <h2 id="old-h">📦 原本的 12/24 六案（12/24–12/26 舊價格，供參考）</h2>
     <p class="hint">以下是 12/12 09:03 查的 12/24 出發價格，不是 12/25 的價格；這裡的價格是 2 人 2 晚含稅總價，海外三案另含台中往返桃園機場客運。海外三案要搭飛機，<span class="warn">不符合開車方案</span>。</p>
   </section>
@@ -545,7 +572,7 @@
   </section>
 
   <footer>
-    <p>12/25 開車方案的價格是 2026-12-12 約 15:30–15:45 在 Agoda、Trip.com、Booking.com 查的；開車時間是一般路況的估計，沒有查即時路況。</p>
+    <p>兩天兩夜行程的營業時間是 2026-12-12 查的一般時間，連假可能調整。12/25 開車方案的價格是 2026-12-12 約 15:30–15:45 在 Agoda、Trip.com、Booking.com 查的；開車時間是一般路況的估計，沒有查即時路況。</p>
     <p>價格為 2026-12-12 09:03 於 Agoda 重查的含稅 2 人總價，與 12/11 相比的變動已標在各卡片上；海外三案另加上台中往返桃園機場客運約 1,372–1,580 元（2 人來回），原機票＋住宿總價仍標在卡片內。機票與房價隨時可能再變，選定後下訂前會再確認一次。</p>
     <p>各飯店、航空與客運連結於 2026-12-12 確認是官方或 Agoda 頁面；點進去看到的價格是網站當下的價格，可能和上面不同。</p>
     <p>目的地保持開放，直到你明確選定為止。 <a href="#home">↑ 回到最上面</a></p>
@@ -720,6 +747,28 @@
   }
   earlyBtn.addEventListener('click', function(){ setOkinawa(false); });
   lateBtn.addEventListener('click', function(){ setOkinawa(true); });
+  // plan tabs
+  var ptabs = Array.prototype.slice.call(document.querySelectorAll('.ptab'));
+  function showPlan(k){
+    ptabs.forEach(function(t){
+      var on = t.dataset.plan === k;
+      t.setAttribute('aria-selected', String(on));
+      document.getElementById('plan-' + t.dataset.plan).hidden = !on;
+    });
+  }
+  ptabs.forEach(function(t){ t.addEventListener('click', function(){ showPlan(t.dataset.plan); }); });
+  function planFromHash(){
+    var m = /^#plan-(hl|sm|tn)(?:-(\d))?$/.exec(location.hash);
+    if(!m) return;
+    showPlan(m[1]);
+    var el = document.getElementById(location.hash.slice(1));
+    if(el){
+      el.scrollIntoView({block:'start'});
+      if(m[2]){ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+    }
+  }
+  window.addEventListener('hashchange', planFromHash);
+  planFromHash();
 })();
 </script>
 </body>
