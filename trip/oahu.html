@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><title>歐胡島 8 天行程</title>
+<!doctype html><html lang="zh-Hant"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><title>歐胡島 8 天行程・圓滿結束 🎉</title>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
 /* layout: home = day tiles; day = sticky nav + timeline cards */
@@ -32,6 +32,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .pager{display:flex;justify-content:space-between;gap:8px}.btn{text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:22px;padding:11px 14px;text-align:center;flex:1}
 label{display:flex;gap:10px;padding:9px 0}input{width:20px;height:20px;flex:none;accent-color:var(--pink)}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+.stamp{display:inline-block;margin:12px auto 2px;padding:6px 16px;border:3px solid var(--pink);border-radius:16px;background:var(--chip);color:var(--pink);font-size:20px;font-weight:bold;letter-spacing:2px;transform:rotate(-5deg)}
+.finish{background:var(--c5)}.finish h2{color:var(--pink);font-size:21px;margin:4px 0 8px}.finish p{margin:6px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <div id="app"></div>
@@ -48,8 +50,9 @@ function countdown(){const t=hawaiiToday();if(t>=0)return `<a class="btn" style=
  const ms=Date.parse('2026-12-01T15:50:00+08:00')-Date.now();if(ms<=0)return '';const h=Math.floor(ms/3600e3);return `<p>🛫 距離起飛還有 <b>${Math.floor(h/24)} 天 ${h%24} 小時</b></p>`}
 const nav=cur=>`<nav class="nav" aria-label="切換頁面"><a href="#home">🏠 回首頁</a>${DATA.days.map((d,i)=>`<a href="#day-${i+1}" ${cur===i?'aria-current="page"':''}>${d.date.slice(0,5)}</a>`).join('')}<a href="#todo" ${cur==='todo'?'aria-current="page"':''}>清單</a><a href="#spots" ${cur==='spots'?'aria-current="page"':''}>收藏</a><a href="#english" ${cur==='english'?'aria-current="page"':''}>英文</a><a href="#tips" ${cur==='tips'?'aria-current="page"':''}>小費</a><a href="#ledger" ${cur==='ledger'?'aria-current="page"':''}>帳本</a><a href="#info" ${cur==='info'?'aria-current="page"':''}>資訊</a></nav>`;
 const todoCount=()=>DATA.todo.filter((_,i)=>get('todo-'+i)==='1').length;
-function home(){const t=hawaiiToday();return `<header class="box center"><div style="font-size:40px">🌺🐢🌈🏄🌴</div><h1>歐胡島 8 天 7 夜 ♡</h1><div>12/01（二）－12/08（二）・12/09 返台</div>${countdown()}</header>
- <div class="tiles">${DATA.days.map((d,i)=>`<a class="tile ${t===i?'today':''}" style="--c:var(--c${i})" href="#day-${i+1}"><span class="ico">${d.icon}</span><small>${d.d}・${d.date}</small>${d.title}${bar(count(i),d.rows.length)}</a>`).join('')}</div>
+function home(){const t=hawaiiToday();return `<header class="box center"><div style="font-size:40px">🌺🐢🌈🏄🌴</div><h1>歐胡島 8 天 7 夜 ♡</h1><div>12/01（二）－12/08（二）・12/09 返台</div><div class="stamp">🎉 圓滿結束 ✔</div></header>
+ <section class="box center finish"><div style="font-size:34px">🎊🌺🤙🌈🎊</div><h2>歐胡島之旅 圓滿結束！</h2><p>8 天 7 夜玩好玩滿，12/09 平安回到台灣 🏠✈️</p><p>謝謝歐胡島，Mahalo &amp; Aloha 🌴♡</p></section>
+ <div class="tiles">${DATA.days.map((d,i)=>`<a class="tile ${t===i?'today':''}" style="--c:var(--c${i})" href="#day-${i+1}"><span class="ico">${d.icon}</span><small>${d.d}・${d.date}・✔ 玩過了</small>${d.title}${bar(count(i),d.rows.length)}</a>`).join('')}</div>
  <div class="tiles"><a class="tile" style="--c:var(--card)" href="#todo"><span class="ico">✅</span><small>已完成 ${todoCount()}/${DATA.todo.length}</small>出發前清單</a><a class="tile" style="--c:var(--card)" href="#info"><span class="ico">🏨</span><small>航班・住宿・已訂</small>旅行資訊</a><a class="tile" style="--c:var(--card)" href="#spots"><span class="ico">📍</span><small>${DATA.spots.length} 個地點・都有地圖</small>收藏清單</a><a class="tile" style="--c:var(--card)" href="#english"><span class="ico">💬</span><small>餐廳・飯店・交通・緊急</small>英文救急包</a><a class="tile" style="--c:var(--card)" href="#tips"><span class="ico">💵</span><small>行情・換小鈔・英文</small>小費小抄</a><a class="tile" style="--c:var(--card)" href="#ledger"><span class="ico">📒</span><small>我跟朋友的代墊・訂金</small>寄錢本本</a></div>`}
 function day(i){const d=DATA.days[i];return nav(i)+`<header class="box center" style="--c:var(--c${i});background:var(--c)"><div style="font-size:48px">${d.icon}</div><small>${d.d}・${d.date}</small><h1>${d.title}</h1><div>⏰ 建議起床 ${d.wake}</div>${bar(count(i),d.rows.length)}<small>完成 ${count(i)}/${d.rows.length}，點圓圈打卡</small></header>
  <section class="box">${d.rows.map((r,j)=>{const pick=get(`pick-${i}-${j}`);const chosen=r.opt&&pick!=null?r.opt[pick]:null;const map=chosen?chosen.map:r.map;
