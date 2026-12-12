@@ -127,10 +127,87 @@
   footer{margin-top:32px;color:var(--muted);font-size:.87rem;border-top:1px solid var(--line);padding-top:14px}
   footer p{margin:0 0 6px}
   @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+  /* ---------- interactive additions ---------- */
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .topnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topnav .in{max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .topnav a{flex:none;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:700;min-height:38px;display:inline-flex;align-items:center}
+  .topnav a:hover{border-color:var(--pine)}
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .snow i{position:absolute;top:-10px;color:#ffffff;opacity:.75;font-style:normal;text-shadow:0 0 4px rgba(23,92,58,.35);
+    animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(105vh) rotate(200deg)}}
+  @media (prefers-reduced-motion:reduce){.snow{display:none}}
+  .wrap{position:relative;z-index:1}
+  h1 .tree{display:inline-block;animation:wiggle 2.8s ease-in-out infinite}
+  @keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  @media (prefers-reduced-motion:reduce){h1 .tree{animation:none}}
+  a.pick{display:block;text-decoration:none;color:inherit;transition:transform .15s ease,border-color .15s}
+  a.pick:hover{transform:translateY(-2px);border-color:var(--pine)}
+  .emoji{margin-right:4px}
+  .fav{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;
+    width:40px;height:40px;min-height:40px;padding:0;font-size:1.1rem;line-height:1}
+  .fav[aria-pressed="true"]{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+  .head-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .card.flash{animation:flash 1.4s ease}
+  @keyframes flash{0%,100%{box-shadow:var(--shadow)}30%{box-shadow:0 0 0 4px var(--gold),var(--shadow)}}
+  .more{border:1px dashed var(--line);background:transparent;color:var(--pine);border-radius:12px;
+    font-weight:700;font-size:.9rem;padding:8px 12px;text-align:left}
+  @media (prefers-color-scheme: dark){.more{color:var(--ok)}}
+  .details{display:flex;flex-direction:column;gap:10px}
+  .details[hidden]{display:none}
+  .links{display:flex;flex-wrap:wrap;gap:6px}
+  .links a{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-size:.85rem;font-weight:700;
+    border-radius:999px;padding:7px 12px;min-height:36px;background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+  .links a:hover{border-color:var(--pine)}
+  .links a.main{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}
+  .links-title{font-size:.8rem;color:var(--muted);font-weight:700;margin:0 0 -4px}
+  .back{font-size:.85rem;color:var(--muted);text-decoration:none;align-self:flex-start}
+  .back:hover{color:var(--ink)}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);
+    border-radius:18px;padding:24px}
+  .empty[hidden]{display:none}
+  /* compare table */
+  .tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--muted);font-weight:700;font-size:.82rem;background:var(--surface2)}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:var(--surface2)}
+  tbody tr:last-child td{border-bottom:0}
+  td a{color:inherit;font-weight:700}
+  td.num{font-variant-numeric:tabular-nums}
+  /* tickable checklist */
+  .check li{cursor:pointer;user-select:none;transition:background .15s,opacity .15s}
+  .check li:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .check li[aria-checked="true"]{background:var(--ok-bg);border-color:var(--ok)}
+  .check li[aria-checked="true"]::before{background:var(--pine);content:"✓";color:#fff;font-size:12px;font-weight:900;
+    display:flex;align-items:center;justify-content:center}
+  .check li[aria-checked="true"] b{text-decoration:line-through;text-decoration-thickness:2px}
+  .progress{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+  .progress .bar{flex:1;min-width:140px}
+  .progress small{color:var(--muted);font-weight:700}
+  .linkbtn{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:.85rem;min-height:32px;padding:0 4px}
+  .sites{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:760px){.sites{grid-template-columns:1fr}}
+  .site{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .site b{display:block;margin-bottom:6px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="snow" aria-hidden="true" id="snow"></div>
+<nav class="topnav" aria-label="頁面導覽"><div class="in">
+  <a href="#home">🏠 總覽</a>
+  <a href="#options">🎁 六案</a>
+  <a href="#compare">📊 比較表</a>
+  <a href="#sites">🔗 交通網站</a>
+  <a href="#check-h">✅ 檢查清單</a>
+</div></nav>
+<div class="wrap" id="home">
 
   <div class="status" role="status">
     <span class="dot" aria-hidden="true"></span>
@@ -138,15 +215,15 @@
     <span>六案都還保留著，選定前不會訂房或付款。</span>
   </div>
 
-  <h1>聖誕六案決策看板</h1>
+  <h1><span class="tree" aria-hidden="true">🎄</span> 聖誕六案決策看板</h1>
   <p class="sub"><b>2026-12-24（四）至 12-26（六）</b> · 2 晚 · 2 位大人 · 1 間房 · 從台中出發</p>
   <p class="sub">全部價格都是 <b>2 人總價</b>（含稅），<b>2026-12-12 09:03</b> 於 Agoda 重查。海外三案的主價格已加上<b>台中往返桃園機場客運</b>（2 人來回約 1,372–1,580 元）；原機票＋住宿總價標在各卡片內。</p>
 
   <div class="picks" aria-label="快速結論">
-    <div class="pick"><small>最省錢</small><b>日月潭</b> <em>8,993 元</em></div>
-    <div class="pick"><small>住宿評價最高</small><b>花蓮</b> <em>9.2 分</em></div>
-    <div class="pick"><small>離台中最近</small><b>日月潭</b> <em>開車約 1.5 小時</em></div>
-    <div class="pick"><small>海外最低總價（含機場客運）</small><b>沖繩</b> <em>23,769 元起</em></div>
+    <a class="pick" href="#sunmoon"><small>最省錢</small><b>日月潭</b> <em>8,993 元</em></a>
+    <a class="pick" href="#hualien"><small>住宿評價最高</small><b>花蓮</b> <em>9.2 分</em></a>
+    <a class="pick" href="#sunmoon"><small>離台中最近</small><b>日月潭</b> <em>開車約 1.5 小時</em></a>
+    <a class="pick" href="#okinawa"><small>海外最低總價（含機場客運）</small><b>沖繩</b> <em>23,769 元起</em></a>
   </div>
 
   <div class="controls">
@@ -155,7 +232,14 @@
     <button class="chip" data-filter="domestic" aria-pressed="false">國內</button>
     <button class="chip" data-filter="overseas" aria-pressed="false">海外</button>
     <button class="chip" data-filter="freecancel" aria-pressed="false">住宿可免費取消</button>
+    <button class="chip" data-filter="fav" aria-pressed="false">❤️ 我的收藏</button>
     <span class="spacer"></span>
+    <label class="label" for="budget">預算</label>
+    <select id="budget">
+      <option value="0">不限</option>
+      <option value="10000">1 萬元內</option>
+      <option value="25000">2.5 萬元內</option>
+    </select>
     <label class="label" for="sort">排序</label>
     <select id="sort">
       <option value="default">預設順序</option>
@@ -164,88 +248,122 @@
     </select>
   </div>
 
-  <div class="grid" id="grid">
+  <div class="grid" id="options">
+    <p class="empty" id="empty" hidden>沒有符合條件的方案，換個篩選看看。</p>
 
     <!-- 日月潭 -->
-    <article class="card" data-kind="domestic" data-freecancel="1" data-price="8993" data-rating="8.3" data-order="1">
-      <div class="card-head"><div class="place">日月潭</div><span class="tag">國內 · 開車</span></div>
+    <article class="card" id="sunmoon" data-kind="domestic" data-freecancel="1" data-price="8993" data-rating="8.3" data-key="sunmoon" data-order="1">
+      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🏞️</span>日月潭</div><div class="head-right"><span class="tag">國內 · 開車</span><button class="fav" data-fav="sunmoon" aria-pressed="false" aria-label="收藏日月潭">♡</button></div></div>
       <p class="hotel">The Crystal Sun Moon Lake · 評價 <span class="rating">8.3</span></p>
       <div class="price-row"><span class="price">8,993 <small>元 / 2 人</small></span></div>
       <div class="bar" aria-hidden="true"><i style="width:30%"></i></div>
       <p class="breakdown">住宿 2 晚 <b>8,993 元</b>（無機票）</p>
+      <button class="more" aria-expanded="false" aria-controls="d-sunmoon" data-label="▾ 展開交通、取消與早餐細節">▾ 展開交通、取消與早餐細節</button>
+      <div class="details" id="d-sunmoon" hidden>
       <dl>
         <div class="row"><dt>台中出發</dt><dd>開車約 <b>1.5 小時</b>，六案中最近</dd></div>
         <div class="row"><dt>免費取消</dt><dd><span class="ok">可免費取消</span>，截止日於訂房頁確認</dd></div>
         <div class="row"><dt>早餐</dt><dd>未標示，訂房頁確認</dd></div>
       </dl>
+      </div>
       <p class="note plain">不用趕飛機、不用早起，兩天都是完整假期；總價也是六案最低。</p>
+    
+      <p class="links-title">🔗 相關網站</p>
+      <div class="links"><a class="main" href="https://www.agoda.com/the-crystal-resort-sun-moon-lake/hotel/nantou-tw.html" target="_blank" rel="noopener noreferrer">🏨 Agoda 訂房頁 ↗</a></div>
+      <a class="back" href="#home">↑ 回總覽</a>
     </article>
 
     <!-- 台南 -->
-    <article class="card" data-kind="domestic" data-freecancel="1" data-price="10285" data-rating="8.4" data-order="2">
-      <div class="card-head"><div class="place">台南</div><span class="tag">國內 · 開車</span></div>
+    <article class="card" id="tainan" data-kind="domestic" data-freecancel="1" data-price="10285" data-rating="8.4" data-key="tainan" data-order="2">
+      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🏯</span>台南</div><div class="head-right"><span class="tag">國內 · 開車</span><button class="fav" data-fav="tainan" aria-pressed="false" aria-label="收藏台南">♡</button></div></div>
       <p class="hotel">Bo Chuan Hotel · 評價 <span class="rating">8.4</span></p>
       <div class="price-row"><span class="price">10,285 <small>元 / 2 人</small></span>
         <span class="delta up">較 12/11 漲 1,105 元</span></div>
       <div class="bar" aria-hidden="true"><i style="width:34%"></i></div>
       <p class="breakdown">住宿 2 晚 <b>10,285 元</b>（12/11 為 9,180 元）</p>
+      <button class="more" aria-expanded="false" aria-controls="d-tainan" data-label="▾ 展開交通、取消與早餐細節">▾ 展開交通、取消與早餐細節</button>
+      <div class="details" id="d-tainan" hidden>
       <dl>
         <div class="row"><dt>台中出發</dt><dd>開車約 <b>2 小時</b></dd></div>
         <div class="row"><dt>免費取消</dt><dd><span class="ok">可免費取消</span>，截止日於訂房頁確認</dd></div>
         <div class="row"><dt>早餐</dt><dd>未標示，訂房頁確認</dd></div>
       </dl>
+      </div>
       <p class="note gold">一天之內漲了 1,105 元，是國內三案中漲幅最明顯的，決定要快。</p>
+    
+      <p class="links-title">🔗 相關網站</p>
+      <div class="links"><a class="main" href="https://www.agoda.com/en-nz/h21790081/hotel/chiayi-tw.html" target="_blank" rel="noopener noreferrer">🏨 Agoda 訂房頁 ↗</a><a href="https://www.trip.com/hotels/tainan-hotel-detail-132613092/bo-chuan-hotel/" target="_blank" rel="noopener noreferrer">🏨 Trip.com 飯店頁 ↗</a></div>
+      <a class="back" href="#home">↑ 回總覽</a>
     </article>
 
     <!-- 花蓮 -->
-    <article class="card" data-kind="domestic" data-freecancel="1" data-price="9152" data-rating="9.2" data-order="3">
-      <div class="card-head"><div class="place">花蓮</div><span class="tag">國內 · 開車／火車</span></div>
+    <article class="card" id="hualien" data-kind="domestic" data-freecancel="1" data-price="9152" data-rating="9.2" data-key="hualien" data-order="3">
+      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🌊</span>花蓮</div><div class="head-right"><span class="tag">國內 · 開車／火車</span><button class="fav" data-fav="hualien" aria-pressed="false" aria-label="收藏花蓮">♡</button></div></div>
       <p class="hotel">Kindness Hotel Hualien · 評價 <span class="rating">9.2</span></p>
       <div class="price-row"><span class="price">9,152 <small>元 / 2 人</small></span></div>
       <div class="bar" aria-hidden="true"><i style="width:30%"></i></div>
       <p class="breakdown">住宿 2 晚 <b>9,152 元</b>，<b>含早餐</b></p>
+      <button class="more" aria-expanded="false" aria-controls="d-hualien" data-label="▾ 展開交通、取消與早餐細節">▾ 展開交通、取消與早餐細節</button>
+      <div class="details" id="d-hualien" hidden>
       <dl>
         <div class="row"><dt>台中出發</dt><dd>開車北繞約 <b>4.5 小時</b>；火車約 <b>4 小時</b></dd></div>
         <div class="row"><dt>免費取消</dt><dd><span class="ok">可免費取消至 2026-12-22</span></dd></div>
         <div class="row"><dt>早餐</dt><dd><span class="ok">已包含</span></dd></div>
       </dl>
+      </div>
       <p class="note plain">評價六案最高、含早餐、取消期限最明確；代價是移動時間最長，火車可免開長途。</p>
+    
+      <p class="links-title">🔗 相關網站</p>
+      <div class="links"><a class="main" href="https://www.agoda.com/kindness-hotel-hualien/hotel/hualien-tw.html" target="_blank" rel="noopener noreferrer">🏨 Agoda 訂房頁 ↗</a></div>
+      <a class="back" href="#home">↑ 回總覽</a>
     </article>
 
     <!-- 沖繩 -->
-    <article class="card" data-kind="overseas" data-freecancel="1" data-price="23769" data-rating="8.8" data-order="4" id="okinawa">
-      <div class="card-head"><div class="place">沖繩</div><span class="tag">海外 · 虎航</span></div>
+    <article class="card" data-kind="overseas" data-freecancel="1" data-price="23769" data-rating="8.8" data-key="okinawa" data-order="4" id="okinawa">
+      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🌺</span>沖繩</div><div class="head-right"><span class="tag">海外 · 虎航</span><button class="fav" data-fav="okinawa" aria-pressed="false" aria-label="收藏沖繩">♡</button></div></div>
       <p class="hotel">Daiwa Roynet Hotel 那霸國際通 · 評價 <span class="rating">8.8</span></p>
       <div class="price-row"><span class="price range" id="oki-price">23,769–23,977 <small>元 / 2 人（含機場客運）</small></span>
         <span class="delta up">機票較 12/11 漲 1,096 元</span></div>
       <div class="bar" aria-hidden="true"><i id="oki-bar" style="width:76%"></i></div>
       <p class="breakdown">原總價 <b id="oki-original">22,397 元</b>（機票 <b id="oki-ticket">17,930 元</b> ＋ 住宿 2 晚 <b>4,467 元</b>，禁菸房）</p>
+      
+      <div class="toggle" role="group" aria-label="沖繩回程時間">
+        <button id="oki-early" aria-pressed="true">12/26 09:45 回</button>
+        <button id="oki-late" aria-pressed="false">12/26 19:30 回（+1,523）</button>
+      </div>
+      <button class="more" aria-expanded="false" aria-controls="d-okinawa" data-label="▾ 展開航班、交通與取消細節">▾ 展開航班、交通與取消細節</button>
+      <div class="details" id="d-okinawa" hidden>
       <div class="transport">
         <div class="transport-head">機場交通 · 台中往返桃園機場（2 人來回）</div>
         <div class="t-row"><span>直達客運</span><b>約 1,372–1,580 元</b><span class="t-time">約 2 小時 10 分</span></div>
         <div class="t-row"><span>高鐵＋機捷</span><b>約 2,220–2,300 元</b><span class="t-time">約 75–90 分鐘</span></div>
         <div class="t-total"><span>加客運後總價</span><b id="oki-total">約 23,769–23,977 元</b></div>
       </div>
-      <div class="toggle" role="group" aria-label="沖繩回程時間">
-        <button id="oki-early" aria-pressed="true">12/26 09:45 回</button>
-        <button id="oki-late" aria-pressed="false">12/26 19:30 回（+1,523）</button>
-      </div>
       <dl>
         <div class="row"><dt>航班</dt><dd>12/24 <b>18:20</b> 出發；回程 <b id="oki-return">12/26 09:45</b></dd></div>
         <div class="row"><dt>台中出發</dt><dd>先到桃園機場（交通見上方），飛行約 <b>1 小時 20 分</b></dd></div>
         <div class="row"><dt>免費取消</dt><dd>住宿<span class="ok">可免費取消至 2026-12-19</span>；機票取消條件另確認</dd></div>
       </dl>
+      </div>
       <p class="note plain" id="oki-note">早回版只有 12/25 是完整一天；改晚回原總價多 1,523 元，換回 12/26 白天。</p>
+    
+      <p class="links-title">🔗 相關網站</p>
+      <div class="links"><a class="main" href="https://www.agoda.com/daiwa-roynet-hotel-naha-kokusai-dori/hotel/okinawa-main-island-jp.html" target="_blank" rel="noopener noreferrer">🏨 Agoda 訂房頁 ↗</a><a href="https://www.daiwaroynet.jp/en/naha-kokusaidori/" target="_blank" rel="noopener noreferrer">🏨 飯店官網 ↗</a><a href="https://www.tigerairtw.com/" target="_blank" rel="noopener noreferrer">✈️ 台灣虎航官網 ↗</a></div>
+      <p class="links-title">🚌 台中 ↔ 桃園機場</p>
+      <div class="links"><a href="https://www.ubus.com.tw/" target="_blank" rel="noopener noreferrer">🚌 統聯客運 ↗</a><a href="https://www.kingbus.com.tw/" target="_blank" rel="noopener noreferrer">🚌 國光客運 ↗</a><a href="https://www.thsrc.com.tw/" target="_blank" rel="noopener noreferrer">🚄 台灣高鐵 ↗</a><a href="https://www.tymetro.com.tw/" target="_blank" rel="noopener noreferrer">🚇 桃園機場捷運 ↗</a></div>
+      <a class="back" href="#home">↑ 回總覽</a>
     </article>
 
     <!-- 香港 -->
-    <article class="card" data-kind="overseas" data-freecancel="0" data-price="24664" data-rating="8.3" data-order="5">
-      <div class="card-head"><div class="place">香港</div><span class="tag">海外 · 香港快運</span></div>
+    <article class="card" id="hongkong" data-kind="overseas" data-freecancel="0" data-price="24664" data-rating="8.3" data-key="hongkong" data-order="5">
+      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🌃</span>香港</div><div class="head-right"><span class="tag">海外 · 香港快運</span><button class="fav" data-fav="hongkong" aria-pressed="false" aria-label="收藏香港">♡</button></div></div>
       <p class="hotel">Regala Skycity Hotel · 評價 <span class="rating">8.3</span></p>
       <div class="price-row"><span class="price range">24,664–24,872 <small>元 / 2 人（含機場客運）</small></span>
         <span class="delta down">機票較 12/11 便宜 606 元</span></div>
       <div class="bar" aria-hidden="true"><i style="width:78%"></i></div>
       <p class="breakdown">原總價 <b>23,292 元</b>（機票 <b>13,146 元</b>，12/11 為 13,752 元 ＋ 住宿 2 晚 <b>10,146 元</b>）</p>
+      <button class="more" aria-expanded="false" aria-controls="d-hongkong" data-label="▾ 展開航班、交通與取消細節">▾ 展開航班、交通與取消細節</button>
+      <div class="details" id="d-hongkong" hidden>
       <div class="transport">
         <div class="transport-head">機場交通 · 台中往返桃園機場（2 人來回）</div>
         <div class="t-row"><span>直達客運</span><b>約 1,372–1,580 元</b><span class="t-time">約 2 小時 10 分</span></div>
@@ -257,17 +375,26 @@
         <div class="row"><dt>台中出發</dt><dd>先到桃園機場（交通見上方），飛行約 <b>2 小時 5 分</b></dd></div>
         <div class="row"><dt>免費取消</dt><dd><span class="warn">住宿不可退款</span>，訂了就不能退</dd></div>
       </dl>
+      </div>
       <p class="note red">六案中唯一不可退款的住宿；時間安排最完整，但下訂前要確定能成行。</p>
+    
+      <p class="links-title">🔗 相關網站</p>
+      <div class="links"><a class="main" href="https://www.agoda.com/en-nz/regala-skycity-hotel/hotel/hong-kong-hk.html" target="_blank" rel="noopener noreferrer">🏨 Agoda 訂房頁 ↗</a><a href="https://www.hkexpress.com/" target="_blank" rel="noopener noreferrer">✈️ 香港快運官網 ↗</a></div>
+      <p class="links-title">🚌 台中 ↔ 桃園機場</p>
+      <div class="links"><a href="https://www.ubus.com.tw/" target="_blank" rel="noopener noreferrer">🚌 統聯客運 ↗</a><a href="https://www.kingbus.com.tw/" target="_blank" rel="noopener noreferrer">🚌 國光客運 ↗</a><a href="https://www.thsrc.com.tw/" target="_blank" rel="noopener noreferrer">🚄 台灣高鐵 ↗</a><a href="https://www.tymetro.com.tw/" target="_blank" rel="noopener noreferrer">🚇 桃園機場捷運 ↗</a></div>
+      <a class="back" href="#home">↑ 回總覽</a>
     </article>
 
     <!-- 廈門 -->
-    <article class="card" data-kind="overseas" data-freecancel="1" data-price="31449" data-rating="8.7" data-order="6">
-      <div class="card-head"><div class="place">廈門</div><span class="tag">海外 · 華信</span></div>
+    <article class="card" id="xiamen" data-kind="overseas" data-freecancel="1" data-price="31449" data-rating="8.7" data-key="xiamen" data-order="6">
+      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">⛵</span>廈門</div><div class="head-right"><span class="tag">海外 · 華信</span><button class="fav" data-fav="xiamen" aria-pressed="false" aria-label="收藏廈門">♡</button></div></div>
       <p class="hotel">Millennium Harbourview Hotel Xiamen · 評價 <span class="rating">8.7</span></p>
       <div class="price-row"><span class="price range">31,449–31,657 <small>元 / 2 人（含機場客運）</small></span>
         <span class="delta up">機票較 12/11 漲 2,496 元</span></div>
       <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
       <p class="breakdown">原總價 <b>30,077 元</b>（機票 <b>25,410 元</b>，12/11 為 22,914 元 ＋ 住宿 2 晚 <b>4,667 元</b>）</p>
+      <button class="more" aria-expanded="false" aria-controls="d-xiamen" data-label="▾ 展開航班、交通與取消細節">▾ 展開航班、交通與取消細節</button>
+      <div class="details" id="d-xiamen" hidden>
       <div class="transport">
         <div class="transport-head">機場交通 · 台中往返桃園機場（2 人來回）</div>
         <div class="t-row"><span>直達客運</span><b>約 1,372–1,580 元</b><span class="t-time">約 2 小時 10 分</span></div>
@@ -281,49 +408,184 @@
         <div class="row"><dt>免費取消</dt><dd>住宿<span class="ok">可免費取消</span>，截止日於訂房頁確認；機票取消條件另確認</dd></div>
         <div class="row"><dt>證件</dt><dd><span class="warn">需有效台胞證</span></dd></div>
       </dl>
+      </div>
       <p class="note red">含機場客運後總價最高、機票漲最多，還要凌晨約 4 點從台中搭客運出發；需先確認台胞證有效。</p>
+    
+      <p class="links-title">🔗 相關網站</p>
+      <div class="links"><a class="main" href="https://www.agoda.com/millennium-harbourview-hotel-xiamen/hotel/xiamen-cn.html" target="_blank" rel="noopener noreferrer">🏨 Agoda 訂房頁 ↗</a><a href="https://millenniumhotels.com/en/xiamen/millennium-harbourview-hotel-xiamen/offers" target="_blank" rel="noopener noreferrer">🏨 飯店官網 ↗</a><a href="https://www.mandarin-airlines.com/" target="_blank" rel="noopener noreferrer">✈️ 華信航空官網 ↗</a></div>
+      <p class="links-title">🚌 台中 ↔ 桃園機場</p>
+      <div class="links"><a href="https://www.ubus.com.tw/" target="_blank" rel="noopener noreferrer">🚌 統聯客運 ↗</a><a href="https://www.kingbus.com.tw/" target="_blank" rel="noopener noreferrer">🚌 國光客運 ↗</a><a href="https://www.thsrc.com.tw/" target="_blank" rel="noopener noreferrer">🚄 台灣高鐵 ↗</a><a href="https://www.tymetro.com.tw/" target="_blank" rel="noopener noreferrer">🚇 桃園機場捷運 ↗</a></div>
+      <a class="back" href="#home">↑ 回總覽</a>
     </article>
   </div>
 
+
+  <section class="block" id="compare" aria-labelledby="compare-h">
+    <h2 id="compare-h">📊 六案一眼比較</h2>
+    <p class="hint">點任一列跳到該方案卡片。海外三案為含台中往返桃園機場客運的 2 人總價；沖繩以早回版（12/26 09:45）列出。</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>方案</th><th>2 人總價</th><th>評價</th><th>從台中出發</th><th>住宿取消</th></tr></thead>
+        <tbody>
+          <tr data-go="sunmoon"><td><a href="#sunmoon">🏞️ 日月潭</a></td><td class="num">8,993 元</td><td class="num">8.3</td><td>開車約 1.5 小時</td><td>可免費取消</td></tr>
+          <tr data-go="tainan"><td><a href="#tainan">🏯 台南</a></td><td class="num">10,285 元</td><td class="num">8.4</td><td>開車約 2 小時</td><td>可免費取消</td></tr>
+          <tr data-go="hualien"><td><a href="#hualien">🌊 花蓮</a></td><td class="num">9,152 元</td><td class="num">9.2</td><td>開車約 4.5 小時；火車約 4 小時</td><td>可免費取消至 12-22</td></tr>
+          <tr data-go="okinawa"><td><a href="#okinawa">🌺 沖繩</a></td><td class="num">23,769–23,977 元</td><td class="num">8.8</td><td>客運到桃園＋飛約 1 小時 20 分</td><td>可免費取消至 12-19</td></tr>
+          <tr data-go="hongkong"><td><a href="#hongkong">🌃 香港</a></td><td class="num">24,664–24,872 元</td><td class="num">8.3</td><td>客運到桃園＋飛約 2 小時 5 分</td><td><span class="warn">不可退款</span></td></tr>
+          <tr data-go="xiamen"><td><a href="#xiamen">⛵ 廈門</a></td><td class="num">31,449–31,657 元</td><td class="num">8.7</td><td>凌晨約 4 點客運＋飛約 1 小時 55 分</td><td>可免費取消</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="sites" aria-labelledby="sites-h">
+    <h2 id="sites-h">🔗 航空與交通官網</h2>
+    <p class="hint">都會在新分頁開啟。班次與票價以官網當下為準。</p>
+    <div class="sites">
+      <div class="site"><b>✈️ 航空公司</b><div class="links"><a href="https://www.tigerairtw.com/" target="_blank" rel="noopener noreferrer">台灣虎航（沖繩） ↗</a><a href="https://www.hkexpress.com/" target="_blank" rel="noopener noreferrer">香港快運（香港） ↗</a><a href="https://www.mandarin-airlines.com/" target="_blank" rel="noopener noreferrer">華信航空（廈門） ↗</a></div></div>
+      <div class="site"><b>🚌 台中 ↔ 桃園機場客運</b><div class="links"><a href="https://www.ubus.com.tw/" target="_blank" rel="noopener noreferrer">統聯客運 ↗</a><a href="https://www.kingbus.com.tw/" target="_blank" rel="noopener noreferrer">國光客運 ↗</a></div></div>
+      <div class="site"><b>🚄 高鐵＋機捷</b><div class="links"><a href="https://www.thsrc.com.tw/" target="_blank" rel="noopener noreferrer">台灣高鐵 ↗</a><a href="https://www.tymetro.com.tw/" target="_blank" rel="noopener noreferrer">桃園機場捷運 ↗</a></div></div>
+    </div>
+  </section>
+
   <section class="block" aria-labelledby="check-h">
-    <h2 id="check-h">訂房前檢查清單</h2>
-    <p class="hint">選定目的地後，付款前逐項確認；目前尚未訂房，不需先做。</p>
-    <ul class="check">
-      <li><b>護照／台胞證有效期</b><span>沖繩、香港查護照效期；廈門需有效台胞證，過期要先辦，來不及就排除廈門。</span></li>
-      <li><b>免費取消截止日</b><span>沖繩 Daiwa Roynet 可取消至 2026-12-19、花蓮 Kindness 可取消至 2026-12-22；其餘可免費取消者，下訂前在訂房頁確認確切截止日與時間。香港住宿不可退款。</span></li>
-      <li><b>早餐是否包含</b><span>花蓮已含早餐；其餘五案未標示，訂房頁確認是否加購。</span></li>
-      <li><b>停車</b><span>日月潭、台南、花蓮若開車，確認飯店停車位與費用；花蓮也可改搭火車免停車煩惱。</span></li>
-      <li><b>機票行李</b><span>虎航、香港快運、華信確認票價是否含托運行李，廉航加購行李會再加價。</span></li>
-      <li><b>台中到桃園機場交通</b><span>海外三案都要先到桃園，卡片主價格已含 2 人來回直達客運約 1,372–1,580 元（約 2 小時 10 分）；改搭高鐵＋機捷約 2,220–2,300 元、約 75–90 分鐘。廈門 12/24 是 08:30 班機，高鐵當天早上來不及銜接，需搭凌晨約 4 點客運從台中出發；沖繩、香港傍晚起飛可下午再走。下訂前確認班次時間。</span></li>
+    <h2 id="check-h">✅ 訂房前檢查清單</h2>
+    <p class="hint">選定目的地後，付款前逐項確認；目前尚未訂房，不需先做。點一下就能打勾，會記在這台裝置的瀏覽器裡。</p>
+    <div class="progress"><div class="bar" aria-hidden="true"><i id="check-bar" style="width:0%"></i></div><small id="check-count">已確認 0 / 6</small><button class="linkbtn" id="check-reset">全部清除</button></div>
+    <ul class="check" id="checklist">
+      <li role="checkbox" aria-checked="false" tabindex="0"><b>護照／台胞證有效期</b><span>沖繩、香港查護照效期；廈門需有效台胞證，過期要先辦，來不及就排除廈門。</span></li>
+      <li role="checkbox" aria-checked="false" tabindex="0"><b>免費取消截止日</b><span>沖繩 Daiwa Roynet 可取消至 2026-12-19、花蓮 Kindness 可取消至 2026-12-22；其餘可免費取消者，下訂前在訂房頁確認確切截止日與時間。香港住宿不可退款。</span></li>
+      <li role="checkbox" aria-checked="false" tabindex="0"><b>早餐是否包含</b><span>花蓮已含早餐；其餘五案未標示，訂房頁確認是否加購。</span></li>
+      <li role="checkbox" aria-checked="false" tabindex="0"><b>停車</b><span>日月潭、台南、花蓮若開車，確認飯店停車位與費用；花蓮也可改搭火車免停車煩惱。</span></li>
+      <li role="checkbox" aria-checked="false" tabindex="0"><b>機票行李</b><span>虎航、香港快運、華信確認票價是否含托運行李，廉航加購行李會再加價。</span></li>
+      <li role="checkbox" aria-checked="false" tabindex="0"><b>台中到桃園機場交通</b><span>海外三案都要先到桃園，卡片主價格已含 2 人來回直達客運約 1,372–1,580 元（約 2 小時 10 分）；改搭高鐵＋機捷約 2,220–2,300 元、約 75–90 分鐘。廈門 12/24 是 08:30 班機，高鐵當天早上來不及銜接，需搭凌晨約 4 點客運從台中出發；沖繩、香港傍晚起飛可下午再走。下訂前確認班次時間。</span></li>
     </ul>
   </section>
 
   <footer>
     <p>價格為 2026-12-12 09:03 於 Agoda 重查的含稅 2 人總價，與 12/11 相比的變動已標在各卡片上；海外三案另加上台中往返桃園機場客運約 1,372–1,580 元（2 人來回），原機票＋住宿總價仍標在卡片內。機票與房價隨時可能再變，選定後下訂前會再確認一次。</p>
-    <p>目的地保持開放，直到你明確選定為止。</p>
+    <p>各飯店、航空與客運連結於 2026-12-12 確認是官方或 Agoda 頁面；點進去看到的價格是網站當下的價格，可能和上面不同。</p>
+    <p>目的地保持開放，直到你明確選定為止。 <a href="#home">↑ 回到最上面</a></p>
   </footer>
 </div>
 
 <script>
 (function(){
-  var grid = document.getElementById('grid');
+  var grid = document.getElementById('options');
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
   var sortSel = document.getElementById('sort');
+
+  var budgetSel = document.getElementById('budget');
+  var emptyEl = document.getElementById('empty');
+  var store = {
+    get:function(k,d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+    set:function(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+  var favs = store.get('xmas-favs', {});
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var max = +budgetSel.value;
+    var shown = 0;
+    cards.forEach(function(card){
+      var f = currentFilter;
+      var show = f === 'all'
+        || card.getAttribute('data-kind') === f
+        || (f === 'freecancel' && card.getAttribute('data-freecancel') === '1')
+        || (f === 'fav' && favs[card.dataset.key]);
+      if(max && +card.dataset.price > max) show = false;
+      card.hidden = !show;
+      if(show) shown++;
+    });
+    emptyEl.hidden = shown > 0;
+  }
 
   chips.forEach(function(chip){
     chip.addEventListener('click', function(){
       chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
       chip.setAttribute('aria-pressed','true');
-      var f = chip.getAttribute('data-filter');
-      cards.forEach(function(card){
-        var show = f === 'all'
-          || card.getAttribute('data-kind') === f
-          || (f === 'freecancel' && card.getAttribute('data-freecancel') === '1');
-        card.hidden = !show;
-      });
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
     });
   });
+  budgetSel.addEventListener('change', applyFilter);
+
+  // 收藏
+  Array.prototype.slice.call(document.querySelectorAll('.fav')).forEach(function(btn){
+    var k = btn.dataset.fav;
+    function paint(){ var on = !!favs[k]; btn.setAttribute('aria-pressed', String(on)); btn.textContent = on ? '♥' : '♡'; }
+    paint();
+    btn.addEventListener('click', function(){
+      if(favs[k]) delete favs[k]; else favs[k] = 1;
+      store.set('xmas-favs', favs); paint(); applyFilter();
+    });
+  });
+
+  // 展開細節
+  Array.prototype.slice.call(document.querySelectorAll('.more')).forEach(function(btn){
+    var box = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      box.hidden = !open;
+      btn.textContent = open ? '▴ 收起細節' : btn.dataset.label;
+    });
+  });
+
+  // 跳到卡片：確保看得到、展開並閃一下
+  function focusCard(key){
+    var card = document.getElementById(key);
+    if(!card || !card.classList.contains('card')) return;
+    if(card.hidden){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.dataset.filter === 'all')); });
+      currentFilter = 'all'; budgetSel.value = '0'; applyFilter();
+    }
+    var btn = card.querySelector('.more');
+    if(btn && btn.getAttribute('aria-expanded') !== 'true') btn.click();
+    card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+  }
+  window.addEventListener('hashchange', function(){ focusCard(location.hash.slice(1)); });
+  if(location.hash) focusCard(location.hash.slice(1));
+  Array.prototype.slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(tr){
+    tr.addEventListener('click', function(e){
+      if(e.target.closest('a')) return;
+      location.hash = tr.dataset.go;
+    });
+  });
+
+  // 檢查清單
+  var items = Array.prototype.slice.call(document.querySelectorAll('#checklist li'));
+  var done = store.get('xmas-check', {});
+  var cbar = document.getElementById('check-bar');
+  var ccount = document.getElementById('check-count');
+  function paintCheck(){
+    var n = 0;
+    items.forEach(function(li, i){ var on = !!done[i]; li.setAttribute('aria-checked', String(on)); if(on) n++; });
+    cbar.style.width = (n / items.length * 100) + '%';
+    ccount.textContent = '已確認 ' + n + ' / ' + items.length + (n === items.length ? ' 🎉' : '');
+  }
+  items.forEach(function(li, i){
+    function toggle(){ if(done[i]) delete done[i]; else done[i] = 1; store.set('xmas-check', done); paintCheck(); }
+    li.addEventListener('click', toggle);
+    li.addEventListener('keydown', function(e){ if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggle(); } });
+  });
+  document.getElementById('check-reset').addEventListener('click', function(){ done = {}; store.set('xmas-check', done); paintCheck(); });
+  paintCheck();
+
+  // 下雪
+  var snow = document.getElementById('snow');
+  if(!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    for(var i = 0; i < 18; i++){
+      var f = document.createElement('i');
+      f.textContent = i % 3 ? '❄' : '•';
+      f.style.left = (Math.random() * 100) + 'vw';
+      f.style.fontSize = (8 + Math.random() * 10) + 'px';
+      f.style.animationDuration = (9 + Math.random() * 10) + 's';
+      f.style.animationDelay = (-Math.random() * 18) + 's';
+      snow.appendChild(f);
+    }
+  }
 
   sortSel.addEventListener('change', function(){
     var mode = sortSel.value;
@@ -333,6 +595,7 @@
       return (+a.dataset.order) - (+b.dataset.order);
     });
     sorted.forEach(function(card){ grid.appendChild(card); });
+    grid.insertBefore(emptyEl, grid.firstChild);
   });
 
   // 沖繩早回 / 晚回切換
@@ -370,6 +633,7 @@
       noteEl.textContent = '早回版只有 12/25 是完整一天；改晚回原總價多 1,523 元，換回 12/26 白天。';
     }
     if(sortSel.value === 'price') sortSel.dispatchEvent(new Event('change'));
+    applyFilter();
   }
   earlyBtn.addEventListener('click', function(){ setOkinawa(false); });
   lateBtn.addEventListener('click', function(){ setOkinawa(true); });
