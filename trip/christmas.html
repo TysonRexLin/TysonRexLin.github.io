@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>聖誕六案決策看板</title>
+<title>聖誕開車小旅行 · 12/25 出發</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -196,13 +196,20 @@
   @media (max-width:760px){.sites{grid-template-columns:1fr}}
   .site{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
   .site b{display:block;margin-bottom:6px}
+  .tag.pickme{background:var(--red-bg);color:var(--red)}
+  .tag.nope{background:var(--gold-bg);color:var(--gold)}
+  td.best{background:var(--ok-bg);color:var(--ok);font-weight:900}
+  td small{font-weight:500;color:var(--muted)}
+  #old .hint{margin-bottom:0}
 </style>
 </head>
 <body>
 <div class="snow" aria-hidden="true" id="snow"></div>
 <nav class="topnav" aria-label="頁面導覽"><div class="in">
   <a href="#home">🏠 總覽</a>
-  <a href="#options">🎁 六案</a>
+  <a href="#drive">🚗 12/25 開車</a>
+  <a href="#price3">💰 三站比價</a>
+  <a href="#options">🎁 原六案</a>
   <a href="#compare">📊 比較表</a>
   <a href="#sites">🔗 交通網站</a>
   <a href="#check-h">✅ 檢查清單</a>
@@ -211,13 +218,88 @@
 
   <div class="status" role="status">
     <span class="dot" aria-hidden="true"></span>
-    <strong>尚未決定 · 尚未訂房</strong>
-    <span>六案都還保留著，選定前不會訂房或付款。</span>
+    <strong>12/25 開車兩人方案 · 尚未訂房</strong>
+    <span>選定前不會訂房或付款。</span>
   </div>
 
-  <h1><span class="tree" aria-hidden="true">🎄</span> 聖誕六案決策看板</h1>
-  <p class="sub"><b>2026-12-24（四）至 12-26（六）</b> · 2 晚 · 2 位大人 · 1 間房 · 從台中出發</p>
-  <p class="sub">全部價格都是 <b>2 人總價</b>（含稅），<b>2026-12-12 09:03</b> 於 Agoda 重查。海外三案的主價格已加上<b>台中往返桃園機場客運</b>（2 人來回約 1,372–1,580 元）；原機票＋住宿總價標在各卡片內。</p>
+  <h1><span class="tree" aria-hidden="true">🎄</span> 聖誕開車小旅行</h1>
+  <p class="sub"><b>2026-12-25（五）至 12-27（日）</b> · 預設 2 晚 · 2 位大人 · 1 間房 · 從台中自己開車</p>
+  <p class="sub">價格是 <b>2026-12-12 約 15:30–15:45</b> 在 Agoda、Trip.com、Booking.com 查的每晚房價（未含稅，另有 2 晚含稅總價就一起標）。房價隨時會變，點連結看到的是網站當下價格。</p>
+
+  <section class="block" id="drive" aria-labelledby="drive-h">
+    <h2 id="drive-h">🚗 12/25 開車兩人方案（12/25–12/27 兩晚）</h2>
+    <p class="hint">海外三案要搭飛機，不符合開車方案，已移到下面的舊看板。日月潭原本的 The Crystal 這兩晚已客滿，換成同在伊達邵的英涵渡假飯店。</p>
+    <div class="grid dgrid">
+
+      <article class="card dcard" id="d-hl">
+        <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🌊</span>花蓮</div><div class="head-right"><span class="tag pickme">💕 情侶首選</span></div></div>
+        <div class="hotel">承億商旅 花蓮站前館（Kindness Hotel Hualien） · <span class="rating">★ 9.2</span></div>
+        <div class="price-row"><span class="price">5,368 <small>元起 / 晚（未稅）</small></span></div>
+        <dl>
+          <div class="row"><dt>房型</dt><dd>雙人房 1 大床，約 26 ㎡，<span class="ok">含 2 人早餐</span></dd></div>
+          <div class="row"><dt>開車</dt><dd>約 5 小時以上（國道 3／5 接蘇花改；中橫目前沒有全線通車）。12/25 起連假，車可能更多。</dd></div>
+          <div class="row"><dt>停車</dt><dd><span class="ok">飯店免費停車</span></dd></div>
+          <div class="row"><dt>取消</dt><dd>三站都可免費取消（Agoda、Booking 到 12/23 前）</dd></div>
+          <div class="row"><dt>適合情侶</dt><dd>Agoda 標「情侶推薦」，Booking 情侶給位置 9.4；有免費宵夜、咖啡、冰淇淋和腳踏車。</dd></div>
+        </dl>
+        <p class="links-title">🔗 三站訂房頁</p>
+        <div class="links"><a class="main" href="https://www.trip.com/hotels/list?checkin=2026-12-25&amp;checkout=2026-12-27&amp;adult=2&amp;crn=1&amp;children=0&amp;curr=TWD&amp;optionId=1580904&amp;optionType=Hotel" target="_blank" rel="noopener noreferrer">Trip.com 最便宜 ↗</a><a href="https://www.booking.com/hotel/tw/kang-qiao-da-fan-dian-hua-lian-zhan-qian-guan.html?checkin=2026-12-25&amp;checkout=2026-12-27&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=TWD" target="_blank" rel="noopener noreferrer">Booking.com ↗</a><a href="https://www.agoda.com/kindness-hotel-hualien/hotel/hualien-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda ↗</a></div>
+        <p class="note gold">最好住、含早又免費停車，代價是單程要開 5 小時以上。</p>
+      </article>
+
+      <article class="card dcard" id="d-sm">
+        <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🏞️</span>日月潭</div><div class="head-right"><span class="tag">離台中最近</span></div></div>
+        <div class="hotel">英涵渡假飯店（Einhan Resort，伊達邵） · <span class="rating">★ 8.4</span></div>
+        <div class="price-row"><span class="price">6,933 <small>元 / 晚（未稅）</small></span></div>
+        <dl>
+          <div class="row"><dt>房型</dt><dd>蜜月雙人房，約 29 ㎡，<span class="ok">含 2 人早餐</span>，有頂樓泳池。<span class="warn">Agoda 只剩最後一間</span></dd></div>
+          <div class="row"><dt>開車</dt><dd>約 1.5 小時（國道 6）</dd></div>
+          <div class="row"><dt>停車</dt><dd><span class="ok">飯店免費停車</span></dd></div>
+          <div class="row"><dt>取消</dt><dd>Agoda 12/24 前可免費取消</dd></div>
+          <div class="row"><dt>原本那間</dt><dd>The Crystal 日月潭 12/25–12/27 <span class="warn">已客滿</span></dd></div>
+        </dl>
+        <p class="links-title">🔗 三站訂房頁</p>
+        <div class="links"><a class="main" href="https://www.agoda.com/einhan-resort/hotel/nantou-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda（唯一有房） ↗</a><a href="https://www.trip.com/hotels/list?checkin=2026-12-25&amp;checkout=2026-12-27&amp;adult=2&amp;crn=1&amp;children=0&amp;curr=TWD&amp;optionId=1068958&amp;optionType=Hotel" target="_blank" rel="noopener noreferrer">Trip.com（無房） ↗</a><a href="https://www.booking.com/hotel/tw/einhan-resort.html?checkin=2026-12-25&amp;checkout=2026-12-27&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=TWD" target="_blank" rel="noopener noreferrer">Booking.com（無房） ↗</a></div>
+        <p class="note plain">開車最輕鬆，房間大又有泳池，但最貴，而且只有 Agoda 還有房。</p>
+      </article>
+
+      <article class="card dcard" id="d-tn">
+        <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🏯</span>台南</div><div class="head-right"><span class="tag">最便宜</span></div></div>
+        <div class="hotel">泊川飯店（Bo Chuan Hotel，台南車站旁） · <span class="rating">★ 8.7</span></div>
+        <div class="price-row"><span class="price">5,060 <small>元起 / 晚（未稅）</small></span></div>
+        <dl>
+          <div class="row"><dt>房型</dt><dd>雙人房 1 大床，約 13 ㎡，房間小、淋浴沒有隔間，<span class="warn">不含早餐</span>。兩站都只剩最後一間</dd></div>
+          <div class="row"><dt>開車</dt><dd>約 2 小時（國道 1 或國道 3）</dd></div>
+          <div class="row"><dt>停車</dt><dd><span class="warn">要先問飯店</span>：Trip.com 只寫「停車」沒寫細節，Agoda 沒列。車站周邊有收費停車場，熱區每小時可能破百。</dd></div>
+          <div class="row"><dt>取消</dt><dd>可免費取消（Agoda 到 12/20 前）</dd></div>
+        </dl>
+        <p class="links-title">🔗 三站訂房頁</p>
+        <div class="links"><a class="main" href="https://www.trip.com/hotels/list?checkin=2026-12-25&amp;checkout=2026-12-27&amp;adult=2&amp;crn=1&amp;children=0&amp;curr=TWD&amp;optionId=132613092&amp;optionType=Hotel" target="_blank" rel="noopener noreferrer">Trip.com 最便宜 ↗</a><a href="https://www.agoda.com/en-nz/h21790081/hotel/chiayi-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda ↗</a></div>
+        <p class="note plain">Booking.com 上找不到這間。位置方便、價格最低，但房間很小。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="price3" aria-labelledby="price3-h">
+    <h2 id="price3-h">💰 三站比價（每晚，未含稅）</h2>
+    <p class="hint">2026-12-12 約 15:30–15:45 查，12/25–12/27、2 大人、1 間房。<b>綠底</b>是該飯店最便宜的網站；點飯店名跳到卡片。</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>飯店</th><th>Agoda</th><th>Trip.com</th><th>Booking.com</th><th>早餐／取消</th></tr></thead>
+        <tbody>
+          <tr data-go="d-hl"><td><a href="#d-hl">🌊 花蓮 承億</a></td><td class="num">5,407</td><td class="num best">5,368<br><small>2 晚含稅 12,400</small></td><td class="num">5,368<br><small>2 晚 11,863＋5% 稅 ≈ 12,456</small></td><td>三站都含早、可免費取消；Booking 到店付款</td></tr>
+          <tr data-go="d-sm"><td><a href="#d-sm">🏞️ 日月潭 英涵</a></td><td class="num best">6,933</td><td>無房</td><td>無房</td><td>Agoda 含早，12/24 前免費取消</td></tr>
+          <tr data-go="d-tn"><td><a href="#d-tn">🏯 台南 泊川</a></td><td class="num">5,420<br><small>到店付 6,314</small></td><td class="num best">5,060<br><small>2 晚含稅 11,687</small></td><td>找不到</td><td>兩站都不含早、可免費取消</td></tr>
+          <tr><td>🏞️ 日月潭 The Crystal</td><td>客滿</td><td>—</td><td>—</td><td>原本的選項，已換成英涵</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="old" aria-labelledby="old-h">
+    <h2 id="old-h">📦 原本的 12/24 六案（12/24–12/26 舊價格，供參考）</h2>
+    <p class="hint">以下是 12/12 09:03 查的 12/24 出發價格，不是 12/25 的價格；這裡的價格是 2 人 2 晚含稅總價，海外三案另含台中往返桃園機場客運。海外三案要搭飛機，<span class="warn">不符合開車方案</span>。</p>
+  </section>
 
   <div class="picks" aria-label="快速結論">
     <a class="pick" href="#sunmoon"><small>最省錢</small><b>日月潭</b> <em>8,993 元</em></a>
@@ -253,7 +335,7 @@
 
     <!-- 日月潭 -->
     <article class="card" id="sunmoon" data-kind="domestic" data-freecancel="1" data-price="8993" data-rating="8.3" data-key="sunmoon" data-order="1">
-      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🏞️</span>日月潭</div><div class="head-right"><span class="tag">國內 · 開車</span><button class="fav" data-fav="sunmoon" aria-pressed="false" aria-label="收藏日月潭">♡</button></div></div>
+      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🏞️</span>日月潭</div><div class="head-right"><span class="tag nope">12/25 起客滿</span><button class="fav" data-fav="sunmoon" aria-pressed="false" aria-label="收藏日月潭">♡</button></div></div>
       <p class="hotel">The Crystal Sun Moon Lake · 評價 <span class="rating">8.3</span></p>
       <div class="price-row"><span class="price">8,993 <small>元 / 2 人</small></span></div>
       <div class="bar" aria-hidden="true"><i style="width:30%"></i></div>
@@ -306,7 +388,7 @@
       <button class="more" aria-expanded="false" aria-controls="d-hualien" data-label="▾ 展開交通、取消與早餐細節">▾ 展開交通、取消與早餐細節</button>
       <div class="details" id="d-hualien" hidden>
       <dl>
-        <div class="row"><dt>台中出發</dt><dd>開車北繞約 <b>4.5 小時</b>；火車約 <b>4 小時</b></dd></div>
+        <div class="row"><dt>台中出發</dt><dd>開車約 <b>5 小時以上</b>（中橫未全通）；火車約 <b>4 小時</b></dd></div>
         <div class="row"><dt>免費取消</dt><dd><span class="ok">可免費取消至 2026-12-22</span></dd></div>
         <div class="row"><dt>早餐</dt><dd><span class="ok">已包含</span></dd></div>
       </dl>
@@ -320,7 +402,7 @@
 
     <!-- 沖繩 -->
     <article class="card" data-kind="overseas" data-freecancel="1" data-price="23769" data-rating="8.8" data-key="okinawa" data-order="4" id="okinawa">
-      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🌺</span>沖繩</div><div class="head-right"><span class="tag">海外 · 虎航</span><button class="fav" data-fav="okinawa" aria-pressed="false" aria-label="收藏沖繩">♡</button></div></div>
+      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🌺</span>沖繩</div><div class="head-right"><span class="tag nope">不符合開車方案</span><span class="tag">海外 · 虎航</span><button class="fav" data-fav="okinawa" aria-pressed="false" aria-label="收藏沖繩">♡</button></div></div>
       <p class="hotel">Daiwa Roynet Hotel 那霸國際通 · 評價 <span class="rating">8.8</span></p>
       <div class="price-row"><span class="price range" id="oki-price">23,769–23,977 <small>元 / 2 人（含機場客運）</small></span>
         <span class="delta up">機票較 12/11 漲 1,096 元</span></div>
@@ -356,7 +438,7 @@
 
     <!-- 香港 -->
     <article class="card" id="hongkong" data-kind="overseas" data-freecancel="0" data-price="24664" data-rating="8.3" data-key="hongkong" data-order="5">
-      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🌃</span>香港</div><div class="head-right"><span class="tag">海外 · 香港快運</span><button class="fav" data-fav="hongkong" aria-pressed="false" aria-label="收藏香港">♡</button></div></div>
+      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🌃</span>香港</div><div class="head-right"><span class="tag nope">不符合開車方案</span><span class="tag">海外 · 香港快運</span><button class="fav" data-fav="hongkong" aria-pressed="false" aria-label="收藏香港">♡</button></div></div>
       <p class="hotel">Regala Skycity Hotel · 評價 <span class="rating">8.3</span></p>
       <div class="price-row"><span class="price range">24,664–24,872 <small>元 / 2 人（含機場客運）</small></span>
         <span class="delta down">機票較 12/11 便宜 606 元</span></div>
@@ -387,7 +469,7 @@
 
     <!-- 廈門 -->
     <article class="card" id="xiamen" data-kind="overseas" data-freecancel="1" data-price="31449" data-rating="8.7" data-key="xiamen" data-order="6">
-      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">⛵</span>廈門</div><div class="head-right"><span class="tag">海外 · 華信</span><button class="fav" data-fav="xiamen" aria-pressed="false" aria-label="收藏廈門">♡</button></div></div>
+      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">⛵</span>廈門</div><div class="head-right"><span class="tag nope">不符合開車方案</span><span class="tag">海外 · 華信</span><button class="fav" data-fav="xiamen" aria-pressed="false" aria-label="收藏廈門">♡</button></div></div>
       <p class="hotel">Millennium Harbourview Hotel Xiamen · 評價 <span class="rating">8.7</span></p>
       <div class="price-row"><span class="price range">31,449–31,657 <small>元 / 2 人（含機場客運）</small></span>
         <span class="delta up">機票較 12/11 漲 2,496 元</span></div>
@@ -429,7 +511,7 @@
         <tbody>
           <tr data-go="sunmoon"><td><a href="#sunmoon">🏞️ 日月潭</a></td><td class="num">8,993 元</td><td class="num">8.3</td><td>開車約 1.5 小時</td><td>可免費取消</td></tr>
           <tr data-go="tainan"><td><a href="#tainan">🏯 台南</a></td><td class="num">10,285 元</td><td class="num">8.4</td><td>開車約 2 小時</td><td>可免費取消</td></tr>
-          <tr data-go="hualien"><td><a href="#hualien">🌊 花蓮</a></td><td class="num">9,152 元</td><td class="num">9.2</td><td>開車約 4.5 小時；火車約 4 小時</td><td>可免費取消至 12-22</td></tr>
+          <tr data-go="hualien"><td><a href="#hualien">🌊 花蓮</a></td><td class="num">9,152 元</td><td class="num">9.2</td><td>開車約 5 小時以上；火車約 4 小時</td><td>可免費取消至 12-22</td></tr>
           <tr data-go="okinawa"><td><a href="#okinawa">🌺 沖繩</a></td><td class="num">23,769–23,977 元</td><td class="num">8.8</td><td>客運到桃園＋飛約 1 小時 20 分</td><td>可免費取消至 12-19</td></tr>
           <tr data-go="hongkong"><td><a href="#hongkong">🌃 香港</a></td><td class="num">24,664–24,872 元</td><td class="num">8.3</td><td>客運到桃園＋飛約 2 小時 5 分</td><td><span class="warn">不可退款</span></td></tr>
           <tr data-go="xiamen"><td><a href="#xiamen">⛵ 廈門</a></td><td class="num">31,449–31,657 元</td><td class="num">8.7</td><td>凌晨約 4 點客運＋飛約 1 小時 55 分</td><td>可免費取消</td></tr>
@@ -456,13 +538,14 @@
       <li role="checkbox" aria-checked="false" tabindex="0"><b>護照／台胞證有效期</b><span>沖繩、香港查護照效期；廈門需有效台胞證，過期要先辦，來不及就排除廈門。</span></li>
       <li role="checkbox" aria-checked="false" tabindex="0"><b>免費取消截止日</b><span>沖繩 Daiwa Roynet 可取消至 2026-12-19、花蓮 Kindness 可取消至 2026-12-22；其餘可免費取消者，下訂前在訂房頁確認確切截止日與時間。香港住宿不可退款。</span></li>
       <li role="checkbox" aria-checked="false" tabindex="0"><b>早餐是否包含</b><span>花蓮已含早餐；其餘五案未標示，訂房頁確認是否加購。</span></li>
-      <li role="checkbox" aria-checked="false" tabindex="0"><b>停車</b><span>日月潭、台南、花蓮若開車，確認飯店停車位與費用；花蓮也可改搭火車免停車煩惱。</span></li>
+      <li role="checkbox" aria-checked="false" tabindex="0"><b>停車</b><span>英涵、承億都有免費停車；台南泊川要先打給飯店問有沒有車位，沒有就找車站周邊停車場。</span></li>
       <li role="checkbox" aria-checked="false" tabindex="0"><b>機票行李</b><span>虎航、香港快運、華信確認票價是否含托運行李，廉航加購行李會再加價。</span></li>
       <li role="checkbox" aria-checked="false" tabindex="0"><b>台中到桃園機場交通</b><span>海外三案都要先到桃園，卡片主價格已含 2 人來回直達客運約 1,372–1,580 元（約 2 小時 10 分）；改搭高鐵＋機捷約 2,220–2,300 元、約 75–90 分鐘。廈門 12/24 是 08:30 班機，高鐵當天早上來不及銜接，需搭凌晨約 4 點客運從台中出發；沖繩、香港傍晚起飛可下午再走。下訂前確認班次時間。</span></li>
     </ul>
   </section>
 
   <footer>
+    <p>12/25 開車方案的價格是 2026-12-12 約 15:30–15:45 在 Agoda、Trip.com、Booking.com 查的；開車時間是一般路況的估計，沒有查即時路況。</p>
     <p>價格為 2026-12-12 09:03 於 Agoda 重查的含稅 2 人總價，與 12/11 相比的變動已標在各卡片上；海外三案另加上台中往返桃園機場客運約 1,372–1,580 元（2 人來回），原機票＋住宿總價仍標在卡片內。機票與房價隨時可能再變，選定後下訂前會再確認一次。</p>
     <p>各飯店、航空與客運連結於 2026-12-12 確認是官方或 Agoda 頁面；點進去看到的價格是網站當下的價格，可能和上面不同。</p>
     <p>目的地保持開放，直到你明確選定為止。 <a href="#home">↑ 回到最上面</a></p>
