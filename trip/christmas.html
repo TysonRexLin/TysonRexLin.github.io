@@ -106,6 +106,17 @@
   .note.red{background:var(--red-bg);color:var(--red)}
   .note.gold{background:var(--gold-bg);color:var(--gold)}
   .note.plain{background:var(--surface2);color:var(--muted)}
+  #food-hl h3{margin:22px 0 10px;font-size:1.05rem}
+  #food-hl h3 small{font-weight:400;color:var(--muted);font-size:.82rem;margin-left:6px}
+  .foodnav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+  .foodnav a{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;text-decoration:none;color:var(--ink)}
+  .foodgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:980px){.foodgrid{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.foodgrid{grid-template-columns:1fr}}
+  .food{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+  .food:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+  .food span{font-size:.9rem;color:var(--muted)}
+  .food small{font-size:.8rem;color:var(--muted)}
   #transport h3{margin:22px 0 8px;font-size:1.05rem}
   #transport ul.list{margin:0;padding-left:1.2em;line-height:1.7}
   #transport ul.list b{color:var(--ink)}
@@ -232,6 +243,7 @@
   <a href="#drive">🚗 12/25 開車</a>
   <a href="#price3">💰 三站比價</a>
   <a href="#transport">🚆 火車 vs 開車</a>
+  <a href="#food-hl">🍜 花蓮美食</a>
   <a href="#plans">📅 行程</a>
   <a href="#options">🎁 原六案</a>
   <a href="#compare">📊 比較表</a>
@@ -267,7 +279,7 @@
           <div class="row"><dt>比較方案</dt><dd>承億商旅（康橋）花蓮站前館 2 晚含稅 12,400 元、大床含早餐宵夜，<span class="warn">未選</span>，保留作比較</dd></div>
         </dl>
         <p class="links-title">🔗 訂房頁</p>
-        <div class="links"><a class="plan" href="#plan-hl">📅 看兩天兩夜行程</a><a class="plan" href="#transport">🚆 火車 vs 開車</a><a class="main" href="https://tw.trip.com/passport/ordersearch/?locale=zh-TW&amp;curr=TWD" target="_blank" rel="noopener noreferrer">📄 我的 Trip.com 訂單（登入或用 Email 查） ↗</a><a href="https://www.agoda.com/fullon-hotel-hualien/hotel/hualien-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda 福容訂房頁 ↗</a></div>
+        <div class="links"><a class="plan" href="#plan-hl">📅 看兩天兩夜行程</a><a class="plan" href="#transport">🚆 火車 vs 開車</a><a class="plan" href="#food-hl">🍜 美食清單</a><a class="main" href="https://tw.trip.com/passport/ordersearch/?locale=zh-TW&amp;curr=TWD" target="_blank" rel="noopener noreferrer">📄 我的 Trip.com 訂單（登入或用 Email 查） ↗</a><a href="https://www.agoda.com/fullon-hotel-hualien/hotel/hualien-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda 福容訂房頁 ↗</a></div>
         <p class="note gold">已選定福容：比承億（康橋）12,400 元省約 4,500 元，含早又免費停車，代價是雙床不是大床，單程要開 5 小時以上。</p>
       </article>
 
@@ -369,6 +381,51 @@
       <li>11:12 到站，三家都開著；12/27 搭 14:18 回程，中午前還車就好</li>
     </ul>
     <p class="note plain">行程第 2 天的鯉魚潭、第 3 天的清水斷崖都要車，所以坐火車也建議租車；只在市區的話可以改搭計程車。</p>
+    <a class="back" href="#home">↑ 回總覽</a>
+  </section>
+
+  <section class="block" id="food-hl" aria-labelledby="food-hl-h">
+    <h2 id="food-hl-h">🍜 花蓮美食清單（20 家）</h2>
+    <p class="hint">來自你的 Google 地圖清單「花蓮」。營業時間是 2026-12-17 在 Google 地圖查的，連假可能調整，出發前再點進去看一下。</p>
+    <div class="foodnav"><a href="#food-hl-0">🍳 早餐</a><a href="#food-hl-1">🍜 午餐小吃</a><a href="#food-hl-2">🥞 下午點心</a><a href="#food-hl-3">🌙 晚餐＋東大門夜市</a><a href="#food-hl-4">🎁 伴手禮</a><a href="#food-hl-5">🏞️ 清單裡的景點</a></div>
+    <h3 id="food-hl-0">🍳 早餐 <small>早上先吃這個</small></h3>
+    <div class="foodgrid">
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%BE%8E%E5%B4%99%E7%B4%85%E8%8C%B6&amp;query_place_id=ChIJUcmcTbSfaDQRAcKokgOLw38" target="_blank" rel="noopener noreferrer"><b>美崙紅茶 ↗</b><span>蛋餅、蘿蔔糕配紅茶豆漿</span><small>🕒 週五 6:00–11:00、週六日到 11:30（週三四休）</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E5%85%AC%E6%AD%A3%E5%8C%85%E5%AD%90%E5%BA%97&amp;query_place_id=ChIJFYmlucGfaDQRLdMuqxc6mJA" target="_blank" rel="noopener noreferrer"><b>花蓮公正包子店 ↗</b><span>小籠包、蒸餃，便宜排隊快</span><small>🕒 每天 9:20–21:20</small></a>
+    </div>
+    <h3 id="food-hl-1">🍜 午餐小吃 <small>米粉湯、扁食</small></h3>
+    <div class="foodgrid">
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%96%AE%E4%B8%80%E7%B4%94%E8%B3%A3%20%E9%9B%9E%E6%B9%AF%20%E5%B0%8F%E5%8D%B7%E7%B1%B3%E7%B2%89&amp;query_place_id=ChIJ5T17N9GfaDQRmvStivGM5wQ" target="_blank" rel="noopener noreferrer"><b>單一純賣 雞湯 小卷米粉 ↗</b><span>只賣一種，說幾碗就好</span><small>🕒 每天 11:00–14:00、17:00–20:00</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AD%90%E6%A1%91%E7%B1%B3%E7%B2%89%E6%B9%AF&amp;query_place_id=ChIJ6xThNc6faDQR3nkb7sPF5ZU" target="_blank" rel="noopener noreferrer"><b>歐桑米粉湯 ↗</b><span>小卷米粉湯、金沙蝦炒飯</span><small>🕒 每天 11:00–22:30</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B6%B2%E9%A6%99%E6%89%81%E9%A3%9F&amp;query_place_id=ChIJsUKgr8CfaDQR-A_KezwH7sw" target="_blank" rel="noopener noreferrer"><b>液香扁食 ↗</b><span>只賣扁食湯的老店</span><small>🕒 週一到六 9:30–13:30，<b>12/27 週日沒開</b></small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E9%A6%99%E6%89%81%E9%A3%9F&amp;query_place_id=ChIJ0WUwsMCfaDQRUv6USZWMO2k" target="_blank" rel="noopener noreferrer"><b>花蓮香扁食 ↗</b><span>扁食湯、紅油抄手、肉燥飯</span><small>🕒 週四到一 10:30–15:00、16:00–19:30（週二三休）</small></a>
+    </div>
+    <h3 id="food-hl-2">🥞 下午點心 <small>炸蛋蔥油餅兩家可以比一比</small></h3>
+    <div class="foodgrid">
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%82%B8%E8%9B%8B%E8%94%A5%E6%B2%B9%E9%A4%85%20%E9%BB%83%E8%BB%8A&amp;query_place_id=ChIJTyH6ZsefaDQRyDCKlTO9U_M" target="_blank" rel="noopener noreferrer"><b>炸蛋蔥油餅 黃車 ↗</b><span>偏重香氣與酥脆口感，常排隊</span><small>🕒 每天 12:20–18:30</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%80%81%E7%89%8C%E7%82%B8%E8%9B%8B%E8%94%A5%E6%B2%B9%E9%A4%85&amp;query_place_id=ChIJrdu-XsefaDQRujTQ9PvebSU" target="_blank" rel="noopener noreferrer"><b>老牌炸蛋蔥油餅 ↗</b><span>餅皮較有嚼勁、醬汁偏甘甜</span><small>🕒 每天 12:30–18:30</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E9%87%8C%E6%A9%8B%E9%A0%AD%E8%87%AD%E8%B1%86%E8%85%90-%E8%8A%B1%E8%93%AE%E5%BA%97&amp;query_place_id=ChIJaZKHNbyhaDQRh6_N1baLX6Q" target="_blank" rel="noopener noreferrer"><b>玉里橋頭臭豆腐-花蓮店 ↗</b><span>外酥內嫩，配泡菜</span><small>🕒 每天 11:00–18:30</small></a>
+    </div>
+    <h3 id="food-hl-3">🌙 晚餐＋東大門夜市 <small>晚上一路吃過去</small></h3>
+    <div class="foodgrid">
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E5%A4%A7%E4%BF%A0%E6%B5%B7%E9%AE%AE%E7%87%92%E7%83%A4Bar&amp;query_place_id=ChIJ61l4R-ufaDQRFSs8OfUmfFc" target="_blank" rel="noopener noreferrer"><b>高大俠海鮮燒烤Bar ↗</b><span>烤生蠔、蛤蜊配啤酒，可以訂位</span><small>🕒 每天 17:30–23:00</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%94%A3%E5%AE%B6%E5%AE%98%E8%B2%A1%E6%9D%BF%E6%9D%B1%E5%A4%A7%E9%96%80%E5%A4%9C%E5%B8%82%E5%BA%97&amp;query_place_id=ChIJKc4k9-ufaDQRRVEoGCAGDDU" target="_blank" rel="noopener noreferrer"><b>蔣家官財板東大門夜市店 ↗</b><span>剝皮辣椒豬肉棺材板</span><small>🕒 週二到日 17:00–23:00</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BC%B7%E8%9B%8B%E9%A4%85&amp;query_place_id=ChIJvXet5eufaDQRF0Lm9JGkWe4" target="_blank" rel="noopener noreferrer"><b>強蛋餅 ↗</b><span>鮮蚵起司蛋餅、皮蛋蛋餅</span><small>🕒 週五日 18:30、週六 18:00 開到 22:00</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E9%BA%A5%E5%B1%80%20%E7%83%A4%E7%8E%89%E7%B1%B3%EF%BC%88%E8%8A%B1%E8%93%AE%E7%B8%BD%E5%BA%97%EF%BC%89&amp;query_place_id=ChIJiQAZg-mfaDQRTwPY_mWGCzg" target="_blank" rel="noopener noreferrer"><b>東麥局 烤玉米（花蓮總店） ↗</b><span>炭烤白玉米，排很久</span><small>🕒 週五到日 16:00–23:00</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%9C%E5%B8%82%E7%8E%8B%E7%A6%8F%E7%94%BA%E6%9C%AC%E8%88%96%E6%AA%B8%E6%AA%AC%E6%B1%81&amp;query_place_id=ChIJH0XhgumfaDQRu5cmkO3e9Bk" target="_blank" rel="noopener noreferrer"><b>夜市王福町本舖檸檬汁 ↗</b><span>連皮現榨檸檬汁</span><small>🕒 每天 16:30–23:00</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A6%99%E4%B8%8D%E5%8F%AF%E8%A8%80%E7%8F%BE%E6%89%93%E6%9E%9C%E6%B1%81%EF%BC%88%E8%87%AA%E5%BC%B7%E5%A4%9C%E5%B8%821%E5%8D%80D32%EF%BC%89&amp;query_place_id=ChIJAQAAAKOfaDQRC13rknPBWTo" target="_blank" rel="noopener noreferrer"><b>妙不可言現打果汁（自強夜市1區D32） ↗</b><span>酪梨牛奶、芭芒柳</span><small>🕒 17:30–22:30（週三休）</small></a>
+    </div>
+    <h3 id="food-hl-4">🎁 伴手禮 <small>回家前帶一點</small></h3>
+    <div class="foodgrid">
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E5%B4%97%E5%B1%B1%E5%89%9D%E7%9A%AE%E8%BE%A3%E6%A4%92&amp;query_place_id=ChIJD4kSYcKfaDQRrrFIn6kfJok" target="_blank" rel="noopener noreferrer"><b>花崗山剝皮辣椒 ↗</b><span>剝皮辣椒，煮雞湯很搭</span><small>🕒 每天 10:00–20:00</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%88%E5%AC%A4%E5%AC%A4%E5%89%9D%E7%9A%AE%E8%BE%A3%E6%A4%92&amp;query_place_id=ChIJ_1LvDMufaDQR5Mp_6Mx5pZg" target="_blank" rel="noopener noreferrer"><b>沈嬤嬤剝皮辣椒 ↗</b><span>在新城鄉嘉里，市區往北一點</span><small>🕒 10:00–18:00（週三休）</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%9C%E5%80%AB%E5%85%88%E7%94%9F&amp;query_place_id=ChIJZbNXw8GfaDQRgrPCrmn-5Xk" target="_blank" rel="noopener noreferrer"><b>杜倫先生 ↗</b><span>麻糬甜點、杜倫燒，可刷卡</span><small>🕒 每天 9:00–21:00</small></a>
+    </div>
+    <h3 id="food-hl-5">🏞️ 清單裡的景點 <small>不是吃的，但順路</small></h3>
+    <div class="foodgrid">
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E6%B3%A5DAKA%E5%9C%92%E5%8D%80&amp;query_place_id=ChIJ-7jcuiXTZzQR-bZWHoWF8IQ" target="_blank" rel="noopener noreferrer"><b>台泥DAKA園區 ↗</b><span>蘇花改路上的休息站，開車去時停一下</span><small>🕒 24 小時</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E9%9B%B2%E5%B1%B1%E6%B0%B4%E5%A4%A2%E5%B9%BB%E6%B9%96&amp;query_place_id=ChIJjUh15b2laDQRVjXq04Hj33k" target="_blank" rel="noopener noreferrer"><b>花蓮雲山水夢幻湖 ↗</b><span>在壽豐，門票含飲料抵用</span><small>🕒 每天 8:00–17:00</small></a>
+    </div>
     <a class="back" href="#home">↑ 回總覽</a>
   </section>
 
