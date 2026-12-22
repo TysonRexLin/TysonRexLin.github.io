@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-<link href="3d/trip3d.css" rel="stylesheet">
+<link href="3d/trip3d.css?v=2" rel="stylesheet">
 <style>
   :root{
     --bg:#eef2ee; --surface:#ffffff; --surface2:#e3ebe3; --ink:#17251c; --muted:#5a6b5f;
@@ -908,6 +908,6 @@
     row: function(j){ showPlan('hl'); return lis[+document.getElementById('slot3d').dataset.day][j]; } };
 })();
 </script>
-<script type="module" src="3d/main.js" onerror="document.documentElement.classList.add('no3d')"></script>
+<script type="module" src="3d/main.js?v=2" onerror="document.documentElement.classList.add('no3d')"></script>
 </body>
 </html>

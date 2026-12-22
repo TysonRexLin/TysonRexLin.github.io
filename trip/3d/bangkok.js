@@ -1,9 +1,9 @@
 // 曼谷：昭披耶河＋BTS。8 公里內照比例，水上市場和機場拉近放在地圖邊緣。地標位置為示意。
-import * as THREE from './three.min.js';
-import { Batch, P, blob, glowMat, lineDist, litMat, noise, projector, rng, skirt, smooth, terrain, water } from './kit.js';
-import { roads, vehicle } from './engine.js';
+import * as THREE from './three.min.js?v=2';
+import { Batch, P, base, lineDist, noise, projector } from './kit.js?v=2';
+import { roads, vehicle } from './engine.js?v=2';
 
-export default function build() {
+export default function build(B) {
   const R = 11.3, project = projector({ lat: 13.738, lng: 100.537, km: 1, squeeze: { r: 7.4, a: 3, s: 22 } }), at = (la, ln) => project(la, ln);
   const river = [[14.05, 100.52], [13.93, 100.495], [13.86, 100.487], [13.828, 100.499], [13.8127, 100.5147], [13.797, 100.515], [13.7805, 100.503], [13.769, 100.4965], [13.7616, 100.4908], [13.7522, 100.4876], [13.744, 100.4900], [13.739, 100.4975], [13.7365, 100.5060], [13.7295, 100.5130], [13.719, 100.5120], [13.710, 100.5055], [13.7003, 100.4922], [13.690, 100.4940], [13.683, 100.5150], [13.680, 100.5350], [13.690, 100.5480], [13.701, 100.5600], [13.702, 100.5750], [13.693, 100.5880], [13.679, 100.5930], [13.666, 100.5880], [13.658, 100.5700], [13.656, 100.5480], [13.645, 100.5420], [13.625, 100.5520], [13.590, 100.585], [13.50, 100.60]].map(p => at(...p));
   const dm = at(13.52, 99.959), mk = at(13.4075, 99.9995), canal = [[dm[0] - 1.6, dm[1] - .9], [dm[0] - .55, dm[1] - .25], [dm[0] + .15, dm[1] + .12], [dm[0] + .8, dm[1] - .32], [dm[0] + 1.6, dm[1] - .45]], park = at(13.7312, 100.5418), chat = at(13.7999, 100.5505), lung = at(13.683, 100.567), air = at(13.69, 100.7501);
@@ -11,18 +11,18 @@ export default function build() {
     let h = .15 + noise(x * .7, z * .7) * .035; const [d] = lineDist(x, z, river), [c] = lineDist(x, z, canal); h = Math.min(h, (d - .25) * 1.1, (c - .17) * 1.1); const p = Math.hypot((x - park[0]) * 1.1, z - park[1] - .05); h = Math.min(h, (p - .17) * 1.2);
     return Math.min(h, (8.95 + noise(x * .9, 3) * .55 - z) * .5);
   };
-  const ground = (x, z) => Math.max(.01, height(x, z)), old = at(13.750, 100.4965), core = [at(13.7456, 100.5342), at(13.737, 100.5604), at(13.7265, 100.531), at(13.7305, 100.5697), at(13.7195, 100.585)];
+  const core = [at(13.7456, 100.5342), at(13.737, 100.5604), at(13.7265, 100.531), at(13.7305, 100.5697), at(13.7195, 100.585)];
   const urban = (x, z) => Math.max(...core.map(c => Math.exp(-(((x - c[0]) ** 2 + (z - c[1]) ** 2) / 3.2)))), color = (x, z, y) => {
     if (Math.hypot(x - park[0], z - park[1]) < .52 || Math.hypot(x - chat[0] + .7, z - chat[1] + .2) < .55 || Math.hypot((x - lung[0]) * .7, z - lung[1]) < 1.15) return '#8fd07e';
     if (y < .06) return '#efd9ae'; if (z > 7.9) return '#a6d58a'; const q = Math.hypot(x, z); if (q > 7.1) return (Math.floor(x * 1.3) + Math.floor(z * 1.6)) & 1 ? '#a8d97e' : '#bfe08c'; return noise(x * .8 + 5, z * .8) > .62 ? '#b9dc95' : q > 5.6 ? '#dfe3b4' : '#f3e6cd';
   };
-  const group = new THREE.Group(), b = new Batch(), g = new Batch(), r = rng(12);
-  group.add(terrain({ R, cell: .21, height, color }), water({ R, height, shallow: '#9be3d3', deep: '#56bcd0', fall: .22, size: 220 }), skirt({ R, bottom: -1.1, height, land: ['#e8b98a', '#d99f73', '#c58a62'], sea: ['#5cc0d2', '#43a9c0', '#3594ad'] }), blob(R * 1.32, -1.25, .42));
-  const Y = (x, z) => ground(x, z) - .02, put = (la, ln) => { const [x, z] = at(la, ln); return [x, Y(x, z), z]; };
+  const group = new THREE.Group();
 
   // 空鐵 BTS：高架軌道
   const bts = [[13.8025, 100.5538], [13.7900, 100.5490], [13.7797, 100.5446], [13.7628, 100.5371], [13.7520, 100.5335], [13.7456, 100.5342], [13.7438, 100.5430], [13.7430, 100.5490], [13.7370, 100.5604], [13.7305, 100.5697], [13.7195, 100.5852], [13.7056, 100.6010], [13.6680, 100.6045]].map(p => at(...p)), silom = [[13.7456, 100.5342], [13.7390, 100.5395], [13.7286, 100.5343], [13.7237, 100.5290], [13.7188, 100.5141]].map(p => at(...p));
   const curve = l => new THREE.CatmullRomCurve3(l.map(p => new THREE.Vector3(p[0], .52, p[1])), false, 'centripetal'), C1 = curve(bts), C2 = curve(silom);
+  const { ground, raw } = base({ B, group, R, height, seed: 12, land: { cell: .23, color }, sea: { shallow: '#9be3d3', deep: '#56bcd0', fall: .22, size: 220 }, side: { bottom: -1.1, land: ['#e8b98a', '#d99f73', '#c58a62'], sea: ['#5cc0d2', '#43a9c0', '#3594ad'] }, shadow: [R * 1.32, -1.25, .42], sculpt(b, g, r, ground) {
+  const Y = (x, z) => ground(x, z) - .02, put = (la, ln) => { const [x, z] = at(la, ln); return [x, Y(x, z), z]; };
   for (const c of [C1, C2]) { const n = Math.round(c.getLength() / .24), S = c.getSpacedPoints(n); for (let i = 0; i < n; i++) { const p = S[i], q = S[i + 1], ry = Math.atan2(q.x - p.x, q.z - p.z), mx = (p.x + q.x) / 2, mz = (p.z + q.z) / 2; b.box(.15, .045, p.distanceTo(q) * 1.04, '#e9e3ee', mx, .44, mz, { ry }).box(.02, .02, p.distanceTo(q) * 1.04, '#b9b1c6', mx, .485, mz, { ry }); if (i % 3 === 0) b.box(.05, .44, .05, '#d3cbdc', p.x, .0, p.z, { ry }); } }
   // 地標保留空地
   const keep = [[13.7437, 100.4882, .82], [13.7505, 100.4932, .8], [13.7466, 100.5393, .36], [13.7377, 100.5604, .3], [13.732, 100.5665, .3], [13.7234, 100.5283, .25], [13.7285, 100.537, .27], [13.7545, 100.5404, .22], [13.7999, 100.5505, .75], [13.7046, 100.5045, .6], [13.7395, 100.524, .42], [13.7402, 100.51, .34], [13.737, 100.5075, .28], [13.7155, 100.5835, .34], [13.72, 100.5865, .22], [13.78, 100.544, .3], [13.727, 100.534, .2], [13.7425, 100.4865, .25]].map(([la, ln, k]) => [...at(la, ln), k]);
@@ -50,13 +50,15 @@ export default function build() {
   { const [x, y, z] = put(13.7999, 100.5505); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (!((i === 1 || i === 2) && (j === 1 || j === 2))) P.stall(b, x + (i - 1.5) * .35 - .15, y, z + (j - 1.5) * .33, .8, ['#ff7a8a', '#4fb8e0', '#ffc24d', '#6cc58a'][(i + j) % 4], '#ffffff', .1); b.cyl(.09, .11, .4, '#fff6e4', x - .15, y, z, { seg: 8 }).box(.2, .14, .2, '#ffffff', x - .15, y + .4, z).cone(.17, .16, '#ee7b4a', x - .15, y + .54, z, { seg: 4, ry: .78 }).ball(.05, '#6a5570', x - .15, y + .47, z + .1, { sz: .2, det: 2 }); }
   { const [x, y, z] = put(13.7395, 100.524); for (let i = 0; i < 6; i++) P.stall(b, x + (i % 3 - 1) * .32, y, z + (i > 2 ? .22 : -.18), .74, ['#ff8d6b', '#ffc24d', '#b48ae8'][i % 3], '#fff6e4', i > 2 ? 0 : 3.14); for (let i = 0; i < 9; i++) g.ball(.022, i % 2 ? '#ffd25c' : '#ff9a6b', x - .5 + i * .125, y + .36 - Math.sin(i / 8 * 3.14) * .07, z + .02, { det: 0, ao: 0 }); }
   { const [x, y, z] = put(13.7405, 100.5112); b.at(x, y, z - .1, .5); for (const s of [-1, 1]) b.cyl(.035, .04, .42, '#e2465c', s * .24, 0, 0, { seg: 8 }).cyl(.028, .032, .32, '#e2465c', s * .4, 0, 0, { seg: 8 }); b.box(.62, .07, .07, '#f3c14f', 0, .36, 0).roof(.78, .11, .2, '#3f9d76', 0, .43, 0).roof(.24, .07, .16, '#3f9d76', -.42, .32, 0).roof(.24, .07, .16, '#3f9d76', .42, .32, 0).box(.2, .07, .08, '#e2465c', 0, .54, 0).roof(.34, .1, .17, '#3f9d76', 0, .6, 0).end(); for (const s of [-.16, 0, .16]) g.ball(.04, '#ff6a5c', x + s * .88, y + .27, z - .1 - s * .48, { sy: 1.15, ao: 0 }); }
-  const wheel = new THREE.Group(); { const q = new Batch(); q.torus(.42, .018, '#ffffff').torus(.34, .012, '#ffd2e0'); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; q.box(.012, .42, .012, '#f2ecf5', -Math.sin(a) * .21, Math.cos(a) * .21 - .21, 0, { rz: a, ao: 0 }).ball(.05, ['#ff7a8a', '#ffc24d', '#6fc7e8', '#9fdc9a', '#c9a6f2'][i % 5], -Math.sin(a) * .44, Math.cos(a) * .44, .02); } wheel.add(q.mesh(litMat())); const [x, y, z] = put(13.7046, 100.5045); wheel.position.set(x, y + .82, z); wheel.scale.setScalar(1.45); wheel.rotation.y = .5; b.box(.04, .9, .04, '#d9cfe2', x - .14, y, z + .22, { rz: -.16, rx: .1 }).box(.04, .9, .04, '#d9cfe2', x + .17, y, z - .17, { rz: .16, rx: .1 }); group.add(wheel); }
+  { const [x, y, z] = put(13.7046, 100.5045); b.box(.04, .9, .04, '#d9cfe2', x - .14, y, z + .22, { rz: -.16, rx: .1 }).box(.04, .9, .04, '#d9cfe2', x + .17, y, z - .17, { rz: .16, rx: .1 }); }
   // 機場
   { const [x, z] = air, y = Y(x, z); b.at(x, y, z, -.35).box(1.5, .015, .22, '#7a8194', -.05, 0, .5); for (let i = -5; i < 6; i++) b.box(.09, .01, .02, '#ffffff', i * .13 - .05, .012, .5, { ao: 0 }); b.rbox(.95, .16, .22, .05, '#ffffff', 0, 0, 0).box(.9, .06, .226, '#7cc3e0', 0, .06, 0).rbox(.18, .11, .5, .04, '#ffffff', -.3, 0, .12).rbox(.18, .11, .5, .04, '#ffffff', .3, 0, .12).cyl(.04, .055, .5, '#ffffff', .62, 0, -.12).cyl(.1, .065, .1, '#5a86a8', .62, .5, -.12).end(); }
   // 水上市場＋美功鐵道市場
   { const [x, z] = dm; for (const [dx, dz, c, ry] of [[-.75, .22, '#ff8d6b', .5], [-.35, .28, '#ffc24d', .4], [.1, .5, '#6cc58a', .1], [.55, .22, '#ff7a8a', -.6], [-.3, -.55, '#b48ae8', 3.4], [.2, -.32, '#4fb8e0', 3.2]]) P.stall(b, x + dx, Y(x + dx, z + dz), z + dz, .95, c, '#ffffff', ry); for (const [dx, dz] of [[-.95, -.1], [.85, .15], [.4, -.65], [-.1, .8]]) P.palm(b, x + dx, Y(x + dx, z + dz), z + dz, .75, dx * 9); }
   { const [x, z] = mk, y = Y(x, z); b.at(x, y, z, .75).box(.03, .02, 2.1, '#8a7f92', -.07, .005, 0).box(.03, .02, 2.1, '#8a7f92', .07, .005, 0); for (let i = -10; i < 11; i++) b.box(.24, .012, .035, '#a87a50', 0, 0, i * .1); for (let i = 0; i < 6; i++) for (const s of [-1, 1]) b.box(.2, .015, .24, ['#ff8d6b', '#ffc24d', '#6cc58a', '#ff7a8a', '#4fb8e0', '#ffffff'][(i + (s > 0 ? 3 : 0)) % 6], s * .3, .26, (i - 2.5) * .3, { rz: s * .25, ao: 0 }).cyl(.008, .008, .26, '#a47a55', s * .37, 0, (i - 2.5) * .3 - .1, { seg: 4 }).box(.14, .06, .2, '#e7bd8a', s * .32, 0, (i - 2.5) * .3).ball(.03, ['#ff6f6f', '#ffd25c', '#8fd07e'][i % 3], s * .3, .08, (i - 2.5) * .3, { det: 0 }).ball(.03, ['#ffb35c', '#8fd07e', '#ff6f6f'][i % 3], s * .33, .08, (i - 2.5) * .3 + .06, { det: 0 }); b.end(); }
-  const lit = b.mesh(litMat()), glow = g.mesh(glowMat(), false); glow.userData.glow = '#cfe3ea'; group.add(lit, glow);
+  } });
+  const Y = (x, z) => ground(x, z) - .02;
+  const wheel = new THREE.Group(); { const q = new Batch(); q.torus(.42, .018, '#ffffff').torus(.34, .012, '#ffd2e0'); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; q.box(.012, .42, .012, '#f2ecf5', -Math.sin(a) * .21, Math.cos(a) * .21 - .21, 0, { rz: a, ao: 0 }).ball(.05, ['#ff7a8a', '#ffc24d', '#6fc7e8', '#9fdc9a', '#c9a6f2'][i % 5], -Math.sin(a) * .44, Math.cos(a) * .44, .02); } wheel.add(q.mesh()); const [x, z] = at(13.7046, 100.5045), y = Y(x, z); wheel.position.set(x, y + .82, z); wheel.scale.setScalar(1.45); wheel.rotation.y = .5; group.add(wheel); }
 
   const obj = fn => { const o = vehicle(fn); group.add(o); return o; };
   const cars = [0, 1, 2].map(i => obj(q => q.rbox(.13, .13, .36, .03, '#ffffff', 0, 0, 0).box(.134, .05, .3, '#5a86a8', 0, .055, 0, { ao: 0 }).box(.136, .018, .355, '#ff5f86', 0, .02, 0, { ao: 0 })));
@@ -71,7 +73,7 @@ export default function build() {
     ['ht ek pp as pl rp sm ch yw sw', 'yw gp rr', 'sw mb wb wa', 'sm sy sl rm4', 'ch sy', 'rm4 kt ht', 'as kt', 'sm vm ar jj', 'ek on bn bnt ap', 'wb tk r2 r2b mkr dmr']);
   const V = { van: vehicle(q => P.van(q, '#8fd0c0', '#ffffff')), tuk: vehicle(q => P.tuktuk(q)) };
   return {
-    label: '曼谷 3D 地圖', R, group, ground, project, way, view: { a: .1, p: .8 }, near: 4.4, far: 42, tour: 8.5, min: 7, speed: .8, direct: .5, dash: .17, rideK: .95,
+    raw, glow: '#cfe3ea', label: '曼谷 3D 地圖', R, group, ground, project, way, view: { a: .1, p: .8 }, near: 4.4, far: 42, tour: 8.5, min: 7, speed: .8, direct: .5, dash: .17, rideK: .95,
     ride: [V.van, V.tuk, V.van, V.van, V.van, V.van],
     homeAt: [[13.7395, 100.524], [13.7437, 100.4888], [13.5, 99.965], [13.7999, 100.5505], [13.7285, 100.5400], [13.69, 100.7501]], homeFrame: [[-9.7, 1.4], [9.7, 1.4], [0, -7.6], [0, 8.4]], homeOpt: { p: .72 }, homeTip: '👆 點 DAY 進當天・左右滑轉地圖', freeTip: '🌴 自由日還沒排，先轉轉地圖',
     places: [

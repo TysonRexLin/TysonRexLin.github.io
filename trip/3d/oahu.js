@@ -1,10 +1,10 @@
 // 歐胡島：真實海岸線＋威基基局部放大。地標位置為示意。
-import * as THREE from './three.min.js';
-import { Batch, P, blob, glowMat, litMat, lineDist, lerp, noise, polyDist, projector, rng, skirt, smooth, terrain, water } from './kit.js';
-import { roads, vehicle } from './engine.js';
-import { OAHU } from './coast.js';
+import * as THREE from './three.min.js?v=2';
+import { P, base, lineDist, lerp, noise, polyDist, projector, smooth } from './kit.js?v=2';
+import { roads, vehicle } from './engine.js?v=2';
+import { OAHU } from './coast.js?v=2';
 
-export default function build() {
+export default function build(B) {
   const R = 12.6, project = projector({ lat: 21.462, lng: -157.955, km: 3.15, fish: [{ lat: 21.2795, lng: -157.8275, a: 4.6, s: 1.35, l: 14 }] });
   const at = (la, ln) => project(la, ln), coast = OAHU.map(p => at(...p)), line = a => a.map(([la, ln, h]) => [...at(la, ln), h]);
   const koolau = line([[21.315, -157.70, .7], [21.335, -157.745, 1.2], [21.365, -157.79, 1.5], [21.41, -157.84, 1.9], [21.47, -157.895, 1.75], [21.53, -157.93, 1.55], [21.59, -157.965, 1.15], [21.64, -157.995, .55]]);
@@ -21,13 +21,12 @@ export default function build() {
     }
     const c = Math.hypot(x - chin[0], z - chin[1]), r = Math.hypot((x - rabbit[0]) * .7, z - rabbit[1]); return Math.max(h, .5 - c * 2.4, .3 - r * 1.5);
   };
-  const ground = (x, z) => Math.max(.01, height(x, z));
   const color = (x, z, y, ny) => {
     if (Math.hypot(x - dh[0], z - dh[1]) < .78 && y > .3) return y > .68 ? '#c3ad78' : '#a9b56c';
     if (y < .085) return '#f8e3b4'; if (y < .13) return '#d9e59a'; if (y > 1.75) return '#7fa06f'; if (y > 1.05) return ny < .72 ? '#3f8d63' : '#4f9f69'; if (y > .55) return ny < .75 ? '#4d9f68' : '#62b374'; return noise(x * 1.1, z * 1.1) > .56 ? '#a9d977' : '#93cf79';
   };
-  const group = new THREE.Group(), b = new Batch(), g = new Batch(), r = rng(21);
-  group.add(terrain({ R, cell: .235, height, color }), water({ R, height, shallow: '#8fe9e0', deep: '#48b4e0', fall: .42 }), skirt({ R, bottom: -1.15, height, land: ['#c99b6c', '#b98658', '#a87349'], sea: ['#43b4de', '#2f97c8', '#2580b3'] }), blob(R * 1.32, -1.3, .42));
+  const group = new THREE.Group();
+  const { ground, raw } = base({ B, group, R, height, seed: 21, land: { cell: .245, color }, sea: { shallow: '#8fe9e0', deep: '#48b4e0', fall: .42 }, side: { bottom: -1.15, land: ['#c99b6c', '#b98658', '#a87349'], sea: ['#43b4de', '#2f97c8', '#2580b3'] }, shadow: [R * 1.32, -1.3, .42], sculpt(b, g, r, ground) {
 
   // 威基基：飯店、海灘傘、粉紅飯店
   const put = (la, ln) => { const [x, z] = at(la, ln); return [x, ground(x, z) - .03, z]; };
@@ -46,7 +45,7 @@ export default function build() {
   { const [x, y, z] = put(21.5215, -157.848); b.at(x, y + .02, z, .8, .8); P.jeep(b, '#ff7a4d'); b.end(); b.box(.5, .012, .012, '#b08a63', x + .1, y + .12, z + .25).box(.5, .012, .012, '#b08a63', x + .1, y + .07, z + .25); for (let i = 0; i < 4; i++) b.box(.018, .15, .018, '#9a7350', x - .13 + i * .155, y, z + .25); }
   // 北岸大浪
   for (let i = 0; i < 4; i++) { const [x, z] = at(21.700 - i * .016, -158.062 - i * .012); b.at(x, -.02, z, -.72, 1).ball(.34, '#8fe3ee', 0, .02, 0, { sy: .55, sz: .42 }).ball(.33, '#ffffff', 0, .14, .06, { sy: .24, sz: .34, ao: 0 }).ball(.08, '#ffffff', .25, .07, .12, { det: 0, ao: 0 }).ball(.07, '#ffffff', -.23, .06, .13, { det: 0, ao: 0 }).end(); }
-  const lit = b.mesh(litMat()), glow = g.mesh(glowMat(), false); glow.userData.glow = '#a9cfe6'; group.add(lit, glow);
+  } });
 
   // 會動的：海豚、海龜、跳傘、飛機、雲、彩虹
   const obj = fn => { const o = vehicle(fn); group.add(o); return o; };
@@ -61,7 +60,7 @@ export default function build() {
     ['wk kap kah hk hb hal mak wmo kai kan kahl kua kaa hau lai khk tur sun wai hle wal dil', 'hle wah mil wkl prl aie hnl dt ala wk', 'wkl kap2 nan wne']);
   const rides = { car: vehicle(q => P.car(q, '#ff7a8f', { rack: 1 })), jeep: vehicle(q => P.jeep(q)), van: vehicle(q => P.van(q)), bus: vehicle(q => P.van(q, '#ffb84d', '#fff6e4')) };
   return {
-    label: '歐胡島 3D 地圖', R, group, ground, project, way, view: { a: .12, p: .86 }, near: 5.2, far: 46, tour: 11, speed: .9, direct: 1.1, rideK: 1,
+    raw, glow: '#a9cfe6', label: '歐胡島 3D 地圖', R, group, ground, project, way, view: { a: .12, p: .86 }, near: 5.2, far: 46, tour: 11, speed: .9, direct: 1.1, rideK: 1,
     ride: ['car', 'jeep', 'van', 'van', 'jeep', 'van', 'bus', 'bus'].map(k => rides[k]),
     homeAt: [[21.3325, -157.9190], [21.4, -157.728], [21.5795, -158.1973], [21.2690, -157.6938], [21.5207, -157.8400], [21.4480, -158.1990], [21.2910, -157.8435], [21.2793, -157.8257]], homeFrame: [[-10.2, 1], [10.6, 3], [-2, -8], [3, 9]], homeOpt: { p: .72 }, homeTip: '👆 點 DAY 進當天・左右滑轉地圖',
     places: [

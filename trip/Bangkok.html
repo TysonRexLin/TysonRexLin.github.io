@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>曼谷 6 天行程</title>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
-<link href="3d/trip3d.css" rel="stylesheet">
+<link href="3d/trip3d.css?v=2" rel="stylesheet">
 <style>
 /* layout: home = day tiles; day = sticky nav + timeline cards */
 :root{--bg:#fdf0ec;--dot:#fff;--card:#fffaf5;--ink:#5f4650;--muted:#816a73;--pink:#b83f66;--line:#f59ab5;--chip:#ffffff;--c0:#ffd9e2;--c1:#ffe3c7;--c2:#d3f1ee;--c3:#eadffb;--c4:#fff0bd;--c5:#d6edff}
@@ -90,4 +90,4 @@ app.addEventListener('click',e=>{const m=location.hash.match(/^#day-(\d)$/);if(!
 app.addEventListener('change',e=>{if(e.target.dataset.todo!=null){set('todo-'+e.target.dataset.todo,e.target.checked?'1':'0');render()}});
 addEventListener('hashchange',render);window.TRIP3D={world:'bangkok',days:DATA.days};render();
 </script>
-<script type="module" src="3d/main.js" onerror="document.documentElement.classList.add('no3d')"></script></body></html>
+<script type="module" src="3d/main.js?v=2" onerror="document.documentElement.classList.add('no3d')"></script></body></html>

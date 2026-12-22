@@ -4,7 +4,8 @@ const cfg = window.TRIP3D || {}, root = document.documentElement;
 const ok = () => { try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch (e) { return false; } };
 async function start() {
   if (!ok()) throw new Error('no webgl2');
-  const { Stage, dayOf, rowHtml } = await import('./engine.js'), build = (await import(`./${cfg.world}.js`)).default, w = build(), stage = new Stage(w); let shown = null;
+  const bin = 'DecompressionStream' in window && !cfg.fresh ? import('./kit.js?v=2').then(k => k.load(new URL(`./${cfg.world}.bin?v=2`, import.meta.url))).catch(() => null) : null; // 讀不到就現場產生
+  const [{ Stage, dayOf, rowHtml }, { default: build }, baked] = await Promise.all([import('./engine.js?v=2'), import(`./${cfg.world}.js?v=2`), bin]); await new Promise(r => setTimeout(r)); const w = build(baked), stage = new Stage(w); let shown = null;
   const seeRow = j => { const el = cfg.row ? cfg.row(j) : document.getElementById('c' + j)?.closest('.item'); if (!el) return; el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.classList.remove('t3d-flash'); void el.offsetWidth; el.classList.add('t3d-flash'); };
   const query = r => { try { return decodeURIComponent((r.map || '').split('query=')[1] || ''); } catch (e) { return ''; } };
   function view(day) {
@@ -17,8 +18,8 @@ async function start() {
   function place() {
     const slot = document.getElementById('slot3d'); if (!slot) return; const day = slot.dataset.day === '' || slot.dataset.day == null ? null : +slot.dataset.day;
     if (stage.el.parentNode !== slot) slot.append(stage.el); document.querySelectorAll('[data-t3d-day]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t3dDay === (slot.dataset.day || ''))));
-     slot.classList.add('ready'); stage.size(); if (shown !== String(day)) { const first = shown === null; shown = String(day); stage.settled = false; stage.show(view(day), first); if (first && !matchMedia('(prefers-reduced-motion: reduce)').matches) { stage.v.d *= 1.55; stage.v.a -= .7; } } stage.wake();
+     slot.classList.add('ready'); stage.size(); if (shown !== String(day)) { const first = shown === null; shown = String(day); stage.show(view(day), first); if (first && !matchMedia('(prefers-reduced-motion: reduce)').matches) { stage.v.d *= 1.55; stage.v.a -= .7; } } stage.wake();
   }
-  window.trip3d = { place, stage }; place(); root.classList.add('has3d');
+  window.trip3d = { place, stage, world: w }; place(); await stage.ready(); stage.live = true; stage.el.classList.add('live'); stage.wake(); root.classList.add('has3d');
 }
 start().catch(e => { root.classList.add('no3d'); console.warn('3D 地圖沒有載入，行程照常可用：', e); });
