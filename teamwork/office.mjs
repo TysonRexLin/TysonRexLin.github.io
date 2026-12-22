@@ -71,6 +71,7 @@ function slim(p) {
     notice: p.notification_type,
     teammate: p.teammate_name,
     pane: process.env.HERDR_PANE_ID,
+    model: p.model,
   };
   if (p.tool_name) {
     out.tool = p.tool_name;
@@ -175,6 +176,7 @@ function onHook(p, now = Date.now()) {
   const ts = Number(p.ts) || now;
   if (ts < a.eventTs) return;
   a.eventTs = ts;
+  if (typeof p.model === 'string' && p.model) a.model = clip(p.model, 60);   // 每次都更新，中途換模型也看得到
   a.gone = 0;
 
   // Herdr 看得到同一個 agent 時，忙不忙以 Herdr 為準
@@ -284,7 +286,7 @@ function snapshot(now = Date.now()) {
   return {
     now, herdr: herdrOn, hooks: hookSeen > 0,
     agents: [...agents.values()].map((a) => ({
-      id: a.id, source: a.source, group: a.group, role: a.role, no: a.no, project: a.project,
+      id: a.id, source: a.source, group: a.group, role: a.role, no: a.no, project: a.project, model: a.model,
       status: a.status, since: a.since, last: a.last, doing: a.doing, loopSince: a.loopSince, history: a.history,
     })),
   };

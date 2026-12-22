@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&display=swap" rel="stylesheet">
-<link href="style.css" rel="stylesheet">
+<link href="style.css?v=2" rel="stylesheet">
 </head>
 <body>
 
@@ -93,6 +93,7 @@
   <p>在 <code>teamwork</code> 資料夾裡執行，之後每個專案都能用：</p>
   <pre data-copy>mkdir -p ~/.claude/agents
 cp agents/*.md ~/.claude/agents/</pre>
+  <p>組長的模型在 Claude Code 裡輸入 <code>/model opus</code> 切換。要換其他人的模型，改設定檔裡的 <code>model</code>，刪掉那一行就會跟組長用同一個。</p>
 
   <h2>第二步：把工作交給組長</h2>
   <p>打開 Claude Code，把方括號換成你的內容：</p>
@@ -144,7 +145,7 @@ node office.mjs</pre>
 
   <h2>它會看到什麼</h2>
   <ul class="plain">
-    <li>工具、檔案和專案資料夾的名稱，agent 替指令寫的簡短說明，以及 Herdr 裡的終端機標題。</li>
+    <li>模型、工具、檔案和專案資料夾的名稱，agent 替指令寫的簡短說明，以及 Herdr 裡的終端機標題。</li>
     <li>不會收對話內容、程式碼內容或完整指令。</li>
     <li>資料只留在電腦的記憶體裡，關掉就消失，不會上傳到 GitHub。</li>
     <li>只能看，不能從這裡控制 agent。</li>
@@ -157,6 +158,7 @@ node office.mjs</pre>
       <div>
         <h2 id="sheet-name"></h2>
         <p id="sheet-state"></p>
+        <p id="sheet-model"></p>
       </div>
       <button id="sheet-close" class="quiet" type="button">關閉</button>
     </div>
@@ -175,6 +177,6 @@ node office.mjs</pre>
 </dialog>
 
 <noscript><p class="notice">這個頁面需要開啟 JavaScript。</p></noscript>
-<script src="app.js" type="module"></script>
+<script src="app.js?v=2" type="module"></script>
 </body>
 </html>

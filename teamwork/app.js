@@ -36,6 +36,11 @@ const NAMES = {
 const shortName = (a) => (NAMES[a.role] || a.role) + (a.no > 1 ? ' ' + a.no : '');
 let twins = new Set();   // 不同專案裡同名的人，名字後面要加專案才分得出來
 const nameOf = (a) => shortName(a) + (a.project && twins.has(shortName(a)) ? `（${a.project}）` : '');
+// claude-haiku-4-5-20251001 → Haiku 4.5
+const modelOf = (a) => {
+  const m = /(opus|sonnet|haiku|fable|mythos)-(\d{1,2})(?!\d)(?:-(\d{1,2})(?!\d))?/.exec(a.model || '');
+  return m ? `${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}${m[3] ? '.' + m[3] : ''}` : a.model || '';
+};
 const span = (ms) => {
   const m = Math.floor(ms / MIN);
   if (m < 1) return '不到 1 分鐘';
@@ -246,9 +251,10 @@ function renderWindows(team, now) {
     if (!c) {
       const root = el('button', 'window');
       root.type = 'button';
-      c = { root, pane: el('span', 'pane'), name: el('b'), stat: el('span'), doing: el('span', 'doing') };
-      const plate = el('span', 'plate');
-      plate.append(c.name, c.stat, c.doing);
+      c = { root, pane: el('span', 'pane'), name: el('b'), model: el('span', 'model'), stat: el('span'), doing: el('span', 'doing') };
+      const plate = el('span', 'plate'), top = el('span', 'top');
+      top.append(c.name, c.model);
+      plate.append(top, c.stat, c.doing);
       root.append(c.pane, plate);
       root.addEventListener('click', () => openSheet(a.id));
       cards.set(a.id, c);
@@ -256,8 +262,9 @@ function renderWindows(team, now) {
     }
     if (c.kind !== j.kind) { c.kind = j.kind; c.pane.innerHTML = scene(j.kind, shirtOf(a.id)); }
     setText(c.name, nameOf(a));
+    setText(c.model, modelOf(a));
     setText(c.stat, ['working', 'off', 'unknown'].includes(j.kind) ? KIND[j.kind].label : `${KIND[j.kind].label} ${span(now - j.since)}`);
-    setText(c.doing, (KIND[j.kind].group === 'idle' || j.kind === 'asleep' ? a.project : a.doing) || a.project || '');
+    setText(c.doing, (['idle', 'off'].includes(KIND[j.kind].group) || j.kind === 'asleep' ? a.project : a.doing) || a.project || '');
   }
 }
 const setText = (n, t) => { if (n.textContent !== t) n.textContent = t; };
@@ -331,6 +338,7 @@ function renderSheet(t, now) {
   const { a, j, segs } = t;
   setText($('sheet-name'), shortName(a) + (a.project ? `（${a.project}）` : ''));
   setText($('sheet-state'), `${KIND[j.kind].label} ${span(now - j.since)}${a.doing ? '，' + a.doing : ''}`);
+  setText($('sheet-model'), '模型：' + (modelOf(a) || (a.source === 'herdr' ? 'Herdr 沒有提供' : '等他第一次動作才會知道')));
   setText($('sheet-advice'), ADVICE[j.kind][0]);
   $('sheet-nudge').hidden = !ADVICE[j.kind][1];
   setText($('sheet-prompt'), ADVICE[j.kind][1]);
@@ -369,14 +377,14 @@ for (const pre of document.querySelectorAll('pre[data-copy]')) {
 }
 
 const ROLES = [
-  ['researcher', '查資料、讀文件、弄懂現有的程式。只看不改。'],
-  ['builder', '寫程式、改檔案、實際跑過一次。失敗兩次就回報，不硬試。'],
-  ['reviewer', '上線前挑毛病，自己重跑測試。只找問題，不動手修。'],
+  ['researcher', 'Haiku', '查資料、讀文件、弄懂現有的程式。只看不改。'],
+  ['builder', 'Sonnet', '寫程式、改檔案、實際跑過一次。失敗兩次就回報，不硬試。'],
+  ['reviewer', 'Opus', '上線前挑毛病，自己重跑測試。只找問題，不動手修。'],
 ];
-$('roles').append(...ROLES.map(([id, text]) => {
+$('roles').append(...ROLES.map(([id, model, text]) => {
   const d = el('div', 'role'), a = el('a', '', '看完整設定');
   a.href = `https://github.com/TysonRexLin/TysonRexLin.github.io/blob/main/teamwork/agents/${id}.md`;
-  d.append(el('h3', '', NAMES[id]), el('p', '', text), a);
+  d.append(el('h3', '', NAMES[id]), el('p', '', text), el('p', 'uses', '模型：' + model), a);
   return d;
 }));
 
@@ -396,17 +404,17 @@ route();
 function startDemo() {
   const t0 = Date.now();
   const ago = (m) => t0 - m * MIN;
-  const make = (role, status, doing, hist, extra = {}) => {
+  const make = (role, model, status, doing, hist, extra = {}) => {
     const history = hist.map(([s, m]) => ({ s, t: ago(m) }));
-    return { id: 'demo-' + role, source: 'demo', role, no: 1, project: '示範專案', status, since: history.at(-1).t, last: t0, doing, loopSince: 0, history, ...extra };
+    return { id: 'demo-' + role, source: 'demo', role, model, no: 1, project: '示範專案', status, since: history.at(-1).t, last: t0, doing, loopSince: 0, history, ...extra };
   };
   const agents = [
-    make('lead', 'working', '派工作給 builder', [['working', 58], ['done', 41], ['working', 38]]),
-    make('researcher', 'done', '做完了', [['working', 55], ['blocked', 40], ['working', 34], ['done', 13]]),
-    make('builder', 'working', '修改 app.js', [['idle', 57], ['working', 36], ['blocked', 21], ['working', 19]]),
-    make('reviewer', 'blocked', '想跑指令：跑測試，等你同意', [['idle', 50], ['working', 27], ['blocked', 4]]),
-    make('測試員', 'working', '跑指令：重跑測試', [['idle', 45], ['working', 30]], { loopSince: ago(7) }),
-    make('文件員', 'done', '做完了', [['working', 33], ['done', 2]]),
+    make('lead', 'claude-opus-5-6', 'working', '派工作給 builder', [['working', 58], ['done', 41], ['working', 38]]),
+    make('researcher', 'claude-haiku-5-5', 'done', '做完了', [['working', 55], ['blocked', 40], ['working', 34], ['done', 13]]),
+    make('builder', 'claude-sonnet-5-6', 'working', '修改 app.js', [['idle', 57], ['working', 36], ['blocked', 21], ['working', 19]]),
+    make('reviewer', 'claude-opus-5-6', 'blocked', '想跑指令：跑測試，等你同意', [['idle', 50], ['working', 27], ['blocked', 4]]),
+    make('測試員', 'claude-sonnet-5-6', 'working', '跑指令：重跑測試', [['idle', 45], ['working', 30]], { loopSince: ago(7) }),
+    make('文件員', 'claude-haiku-5-5', 'done', '做完了', [['working', 33], ['done', 2]]),
   ];
   state = { now: t0, at: performance.now(), agents };
 
