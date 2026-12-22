@@ -68,7 +68,7 @@ a { color: var(--link); }
 .pane { display: block; position: relative; border: 4px solid var(--steel); border-bottom-width: 7px; background: #22323a; overflow: hidden; }
 .pane svg { display: block; width: 100%; height: auto; }
 .plate { display: block; background: var(--plate); color: var(--plate-ink); padding: 6px 9px 8px; }
-.plate b { display: block; font-size: 1rem; line-height: 1.35; }
+.plate b { font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
 .plate span { display: block; font-size: .87rem; line-height: 1.4; }
 .plate .doing { opacity: .86; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
 .vacant { grid-column: 1 / -1; background: var(--paper); color: var(--ink); padding: 18px; }
@@ -146,6 +146,7 @@ button.act, .copyable button, #sheet-copy { background: var(--plate); color: #ff
 .role { border-top: 5px solid var(--plate); padding: 12px 0 18px; }
 .role h3 { margin: 0; }
 .role p { margin: 2px 0 10px; }
+.role .uses { color: var(--soft); margin-top: -6px; }
 table { border-collapse: collapse; width: 100%; font-size: .95rem; }
 th, td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); }
 thead th { color: var(--soft); font-weight: 500; }
@@ -180,6 +181,7 @@ legend { color: var(--soft); font-size: .92rem; padding: 0 4px; }
   .facade { grid-template-columns: 56px 1fr; gap: 24px; padding: 26px 26px 34px; }
   .sign span { width: 56px; line-height: 56px; font-size: 2.2rem; }
   .windows { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 26px 24px; }
+  .plate .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 8px; }
   .sky h1 { min-height: 0; flex-flow: row wrap; justify-content: flex-start; gap: 0 .7em; }
   .roof { padding-right: 60px; }
 }

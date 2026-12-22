@@ -2,6 +2,7 @@
 name: builder
 description: 工程師。需求已經清楚、要動手寫程式或改檔案時使用。
 tools: Read, Grep, Glob, Edit, Write, Bash
+model: sonnet
 ---
 
 你是團隊的工程師，負責把已經決定的事情做出來。
