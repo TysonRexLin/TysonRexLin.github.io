@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant" data-mode="demo">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AI 工作室：誰在做事，誰在偷懶</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="tabs" aria-label="頁面">
+  <a href="#office">辦公室</a>
+  <a href="#team">組隊</a>
+  <a href="#connect">接上真的 agent</a>
+</nav>
+
+<main id="office" class="view">
+  <header class="sky">
+    <h1 id="headline" aria-live="polite">開燈中</h1>
+    <p id="notice" class="notice"></p>
+  </header>
+
+  <div class="building">
+    <div class="roof" aria-hidden="true">
+      <svg viewBox="0 0 120 46" width="120" height="46">
+        <path d="M14 46V30M46 46V30M10 38h40" stroke="var(--steel-dark)" stroke-width="3" fill="none"/>
+        <rect x="8" y="6" width="44" height="26" rx="5" fill="var(--steel)"/>
+        <path d="M8 14h44M8 22h44" stroke="var(--steel-dark)" stroke-width="1.5"/>
+        <rect x="24" y="1" width="12" height="6" rx="2" fill="var(--steel-dark)"/>
+        <path d="M92 46V8M82 14h20M85 21h14" stroke="var(--steel-dark)" stroke-width="2.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="facade">
+      <p class="sign"><span>AI工作室</span></p>
+      <div id="windows" class="windows"></div>
+    </div>
+    <div class="street" aria-hidden="true"></div>
+  </div>
+
+  <div class="below">
+    <section aria-labelledby="todo-h">
+      <h2 id="todo-h">需要你處理</h2>
+      <ul id="todo" class="todo"></ul>
+    </section>
+
+    <section aria-labelledby="log-h">
+      <h2 id="log-h">最近 60 分鐘的出勤</h2>
+      <p class="rule">
+        <label for="limit">閒著超過</label>
+        <select id="limit">
+          <option value="3">3 分鐘</option>
+          <option value="5" selected>5 分鐘</option>
+          <option value="10">10 分鐘</option>
+          <option value="20">20 分鐘</option>
+        </select>
+        就算偷懶
+      </p>
+      <ul class="legend">
+        <li><i class="k working"></i>做事</li>
+        <li><i class="k blocked"></i>等你</li>
+        <li><i class="k slack"></i>偷懶</li>
+        <li><i class="k idle"></i>待命（空白是不在）</li>
+      </ul>
+      <div id="log" class="log"></div>
+      <div class="axis" aria-hidden="true"><span>60 分鐘前</span><span>30</span><span>現在</span></div>
+    </section>
+
+    <details>
+      <summary>偷懶是怎麼判斷的</summary>
+      <dl class="rules">
+        <dt>發呆</dt><dd>做完或沒接到工作，超過你設定的時間。通常是沒人派工，不是他的錯。</dd>
+        <dt>可能鬼打牆</dt><dd>連續 4 次做一模一樣的事，或最近 8 次只在兩件事之間來回。</dd>
+        <dt>可能卡住</dt><dd>說自己在做事，但超過 10 分鐘沒有任何動作。跑很久的指令也會這樣，先看一眼再決定。</dd>
+        <dt>等你</dt><dd>在等你同意或回答。這不算偷懶，是你該動了。</dd>
+      </dl>
+      <p>鬼打牆和卡住要接 Claude Code 才看得出來。Herdr 只提供忙、閒、等你、做完這幾種狀態。</p>
+    </details>
+  </div>
+</main>
+
+<main id="team" class="view paper" hidden>
+  <h1>先從三個人開始</h1>
+  <p class="lead">你是老闆，主視窗的 Claude Code 是組長，底下三個人各管一件事。人越多，花的 token 和溝通成本越高，先把三個人用順再加。</p>
+
+  <h2>第一步：把同事請進來</h2>
+  <div id="roles" class="roles"></div>
+  <p>在 <code>teamwork</code> 資料夾裡執行，之後每個專案都能用：</p>
+  <pre data-copy>mkdir -p ~/.claude/agents
+cp agents/*.md ~/.claude/agents/</pre>
+
+  <h2>第二步：把工作交給組長</h2>
+  <p>打開 Claude Code，把方括號換成你的內容：</p>
+  <pre data-copy class="wrap">我要完成：[要做的事]
+做到什麼程度算完成：[驗收標準]
+
+你是組長，不要自己動手寫。
+1. 先請 researcher 查清楚現況和做法，回報給你。
+2. 把工作切成互不重疊的檔案，交給 builder。
+3. builder 交件後請 reviewer 檢查，有問題就退回去改。
+4. 最後給我：改了什麼、怎麼驗證的、還有什麼風險。
+需要我決定的事先問我，不要自己猜。</pre>
+
+  <h2>第三步：選一種合作方式</h2>
+  <table class="stack">
+    <thead><tr><th scope="col">方式</th><th scope="col">誰在管</th><th scope="col">適合</th><th scope="col">代價</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Subagents</th><td data-label="誰在管">組長派工，做完回報給組長</td><td data-label="適合">大多數日常工作，建議先用這個</td><td data-label="代價">token 最省</td></tr>
+      <tr><th scope="row">Agent teams</th><td data-label="誰在管">同事之間可以直接討論、共用待辦</td><td data-label="適合">需要互相質疑，例如找 bug、審查</td><td data-label="代價">token 明顯較多，仍是實驗功能</td></tr>
+      <tr><th scope="row">Herdr</th><td data-label="誰在管">你自己管，每個 agent 一個終端機</td><td data-label="適合">同時用 Claude Code、Codex 等不同工具</td><td data-label="代價">分工要自己安排</td></tr>
+    </tbody>
+  </table>
+  <p>三種可以混用：在 Herdr 裡開 Claude Code，再讓它派 subagents。</p>
+</main>
+
+<main id="connect" class="view paper" hidden>
+  <h1>接上你電腦裡的 agent</h1>
+  <p class="lead">GitHub Pages 只能放固定的網頁，看不到你的電腦。所以要在電腦上開一支小程式 <code>office.mjs</code>，由它收集狀態，再用同一個畫面顯示。</p>
+
+  <h2>第一步：在電腦上開張</h2>
+  <p>需要 Node 18 以上，不用裝其他東西。</p>
+  <pre data-copy>git clone https://github.com/TysonRexLin/TysonRexLin.github.io
+cd TysonRexLin.github.io/teamwork
+node office.mjs</pre>
+  <p>然後在同一台電腦打開 <a href="http://127.0.0.1:4747/">http://127.0.0.1:4747</a>。</p>
+
+  <h2>第二步：選你用的工具</h2>
+  <h3>用 Herdr</h3>
+  <p>不用設定。只要 Herdr 開著，裡面的 agent 會自動出現在窗戶裡。</p>
+  <h3>直接用 Claude Code</h3>
+  <p>印出設定，把裡面的 <code>hooks</code> 合併進 <code>~/.claude/settings.json</code>，再重開 Claude Code：</p>
+  <pre data-copy>node office.mjs hooks</pre>
+  <p>兩個都接也可以，同一個 agent 會併成一扇窗。</p>
+
+  <h2>用手機看</h2>
+  <p>手機和電腦連同一個 Wi-Fi，改用這個指令，再打開終端機印出來的網址：</p>
+  <pre data-copy>node office.mjs --lan</pre>
+  <p>網址裡有鑰匙，不要傳給別人。在咖啡廳之類的公用 Wi-Fi 不要開。</p>
+
+  <h2>它會看到什麼</h2>
+  <ul class="plain">
+    <li>工具、檔案和專案資料夾的名稱，agent 替指令寫的簡短說明，以及 Herdr 裡的終端機標題。</li>
+    <li>不會收對話內容、程式碼內容或完整指令。</li>
+    <li>資料只留在電腦的記憶體裡，關掉就消失，不會上傳到 GitHub。</li>
+    <li>只能看，不能從這裡控制 agent。</li>
+  </ul>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-name">
+  <div class="sheet-body">
+    <div class="sheet-top">
+      <div>
+        <h2 id="sheet-name"></h2>
+        <p id="sheet-state"></p>
+      </div>
+      <button id="sheet-close" class="quiet" type="button">關閉</button>
+    </div>
+    <p id="sheet-advice" class="advice"></p>
+    <div id="sheet-nudge">
+      <pre id="sheet-prompt" class="wrap"></pre>
+      <button id="sheet-copy" type="button">複製這段話</button>
+    </div>
+    <fieldset id="sheet-demo">
+      <legend>示範：換一種狀態看看</legend>
+      <div id="sheet-poses" class="poses"></div>
+    </fieldset>
+    <h3>最近 60 分鐘</h3>
+    <table id="sheet-table"><thead><tr><th scope="col">什麼時候</th><th scope="col">在做什麼</th><th scope="col">多久</th></tr></thead><tbody></tbody></table>
+  </div>
+</dialog>
+
+<noscript><p class="notice">這個頁面需要開啟 JavaScript。</p></noscript>
+<script src="app.js" type="module"></script>
+</body>
+</html>
