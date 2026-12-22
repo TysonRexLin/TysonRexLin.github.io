@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link href="3d/trip3d.css" rel="stylesheet">
 <style>
   :root{
     --bg:#eef2ee; --surface:#ffffff; --surface2:#e3ebe3; --ink:#17251c; --muted:#5a6b5f;
@@ -245,6 +246,7 @@
 <div class="snow" aria-hidden="true" id="snow"></div>
 <nav class="topnav" aria-label="頁面導覽"><div class="in">
   <a href="#home">🏠 總覽</a>
+  <a class="t3d-only" href="#map3d">🔮 3D 路線</a>
   <a href="#drive">🚗 12/25 開車</a>
   <a href="#price3">💰 三站比價</a>
   <a href="#transport">🚆 火車 vs 開車</a>
@@ -255,7 +257,7 @@
   <a href="#sites">🔗 交通網站</a>
   <a href="#check-h">✅ 檢查清單</a>
 </div></nav>
-<div class="wrap" id="home">
+<div class="wrap d3" id="home">
 
   <div class="status" role="status">
     <span class="dot" aria-hidden="true"></span>
@@ -266,6 +268,13 @@
   <h1><span class="tree" aria-hidden="true">🎄</span> 聖誕開車小旅行</h1>
   <p class="sub"><b>2026-12-25（五）至 12-27（日）</b> · 預設 2 晚 · 2 位大人 · 1 間房 · 從台中自己開車</p>
   <p class="sub">價格是 <b>2026-12-12 約 15:30–15:45</b> 在 Agoda、Trip.com、Booking.com 查的每晚房價（未含稅，另有 2 晚含稅總價就一起標）；花蓮住宿已於 <b>2026-12-12 傍晚</b>選定福容大飯店並更新。房價隨時會變，點連結看到的是網站當下價格。</p>
+
+  <section class="block t3d-only" id="map3d" aria-labelledby="map3d-h">
+    <h2 id="map3d-h">🔮 花蓮路線 3D 水晶球</h2>
+    <p class="hint">左右滑可以轉，點圖示看是哪一站；「▶ 跑一次路線」會照順序帶你走一遍。地圖是示意，開車請用導航。</p>
+    <div class="t3d-seg" role="group" aria-label="選哪一天"><button type="button" data-t3d-day="" aria-pressed="true">全程</button><button type="button" data-t3d-day="0" aria-pressed="false">Day 1</button><button type="button" data-t3d-day="1" aria-pressed="false">Day 2</button><button type="button" data-t3d-day="2" aria-pressed="false">Day 3</button></div>
+    <div class="t3d-slot" id="slot3d" data-day=""></div>
+  </section>
 
   <section class="block" id="drive" aria-labelledby="drive-h">
     <h2 id="drive-h">🚗 12/25 開車兩人方案（12/25–12/27 兩晚）</h2>
@@ -887,7 +896,18 @@
   }
   window.addEventListener('hashchange', planFromHash);
   planFromHash();
+
+  // 3D 水晶球：直接讀上面花蓮行程的文字，改行程時不用另外改 3D
+  var lis = [1,2,3].map(function(n){ return Array.prototype.slice.call(document.querySelectorAll('#plan-hl-' + n + ' .tl li')); });
+  var link = function(li, sel, word){ var a = Array.prototype.slice.call(li.querySelectorAll(sel)).filter(function(x){ return x.textContent.indexOf(word) >= 0; })[0]; return a ? a.href : ''; };
+  window.TRIP3D = { world:'christmas', local:true,
+    days: lis.map(function(list, i){ var head = document.querySelector('#plan-hl-' + (i + 1) + ' .day-head');
+      return { d:'Day ' + (i + 1), date:head.querySelector('b').textContent, title:head.querySelector('span:last-child').textContent, icon:['🚗','♨️','🏠'][i],
+        rows: list.map(function(li){ var b = li.querySelector('b').cloneNode(true); Array.prototype.slice.call(b.querySelectorAll('.must')).forEach(function(m){ m.remove(); });
+          return { t:li.querySelector('.tp').textContent, a:b.textContent.trim(), map:link(li, '.go a', '地圖'), nav:link(li, '.go a', '導航') }; }) }; }),
+    row: function(j){ showPlan('hl'); return lis[+document.getElementById('slot3d').dataset.day][j]; } };
 })();
 </script>
+<script type="module" src="3d/main.js" onerror="document.documentElement.classList.add('no3d')"></script>
 </body>
 </html>
