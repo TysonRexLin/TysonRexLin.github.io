@@ -1,0 +1,6 @@
+# HTML 頁面靠各頁的 noindex 擋搜尋，所以不能在這裡封鎖，否則搜尋引擎讀不到 noindex。
+# 圖片和 .md 沒辦法放 noindex，改在這裡擋。
+User-agent: *
+Disallow: /*.png$
+Disallow: /*.jpg$
+Disallow: /*.md$
