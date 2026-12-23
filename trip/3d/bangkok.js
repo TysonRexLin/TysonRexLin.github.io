@@ -79,7 +79,7 @@ export default function build(B) {
     places: [
       [/Suvarnabhumi|蘇凡納布/, 13.6905, 100.7480], [/Phed Mark/, 13.7203, 100.5862], [/Terminal 21/, 13.7377, 100.5604], [/EmSphere/, 13.7318, 100.5660], [/Chula Market|夜市/, 13.7393, 100.5232], [/Chulalongkorn/, 13.7384, 100.5290],
       [/Vision Thai/, 13.7425, 100.4872], [/Nai Ek|陳億/, 13.7400, 100.5108], [/Song Wat/, 13.7375, 100.5078], [/Rongros/, 13.7452, 100.4925], [/AETHER/, 13.7280, 100.5375], [/水上市場|岸上市場|Damnoen/, 13.5200, 99.9590], [/Daeng|แดงอาหารทะเล/, 13.3850, 100.0350], [/美功|Maeklong/, 13.4075, 99.9995], [/Big C/, 13.7480, 100.5412], [/CentralWorld|Roast/, 13.7462, 100.5390], [/Vesper/, 13.7270, 100.5338],
-      [/Chatuchak|洽圖洽/, 13.7985, 100.5500], [/FRAN/, 13.7812, 100.5425], [/Ari 附近/, 13.7790, 100.5455]
+      [/FRAN/, 13.7812, 100.5425], [/Ari 附近/, 13.7790, 100.5455]
     ],
     update(t) {
       const L = C1.getLength(), u = .5 - .5 * Math.cos(t * .11); cars.forEach((o, i) => { const c = Math.min(.999, Math.max(.001, .02 + u * .95 + (i - 1) * .39 / L)); C1.getPointAt(c, A); C1.getTangentAt(c, D); o.position.set(A.x, .505, A.z); o.rotation.y = Math.atan2(D.x, D.z); });
