@@ -1,8 +1,8 @@
 // 花蓮：水晶球裡的北台灣，紅車走蘇花改。地標位置為示意。
-import * as THREE from './three.min.js?v=3';
-import { P, base, lineDist, noise, polyDist, projector, rng, smooth } from './kit.js?v=3';
-import { roads, vehicle } from './engine.js?v=3';
-import { TAIWAN } from './coast.js?v=3';
+import * as THREE from './three.min.js?v=4';
+import { P, base, lineDist, noise, polyDist, projector, rng, smooth } from './kit.js?v=4';
+import { roads, vehicle } from './engine.js?v=4';
+import { TAIWAN } from './coast.js?v=4';
 
 export default function build(B) {
   const R = 10.9, project = projector({ lat: 24.36, lng: 121.27, km: 10, fish: [{ lat: 23.9765, lng: 121.6125, a: 14, s: 3, l: 30 }] }), at = (la, ln) => project(la, ln);
@@ -20,7 +20,7 @@ export default function build(B) {
   const color = (x, z, y, ny) => {
     if (Math.hypot(x - tree[0], z - tree[1]) < 1.6) return y > .05 ? '#ffffff' : '#e8f3fb'; if (y < .07) return '#f1e2c2'; if (y > 1.85) return '#ffffff'; if (y > 1.4) return noise(x * 2.4, z * 2.4) + (y - 1.4) > .62 ? '#f6fcff' : '#8fc4a8'; if (y > .8) return ny < .6 ? '#5fa583' : '#74b792'; if (y > .4) return '#80c295'; return noise(x * 1.2, z * 1.2) > .58 ? '#a9d8a0' : '#94cf97';
   };
-  const group = new THREE.Group(), spa = at(23.497, 121.372), millAt = [[24.325, 120.555], [24.29, 120.535], [24.355, 120.575]].map(p => at(...p)), r = rng(77);
+  const group = new THREE.Group(), spa = at(23.497, 121.372), millAt = [], r = rng(77);
   const { ground, raw } = base({ B, group, R, height, seed: 25, land: { cell: .215, color, floor: -.3 }, sea: { shallow: '#a9ecea', deep: '#5fbbe2', fall: .4, size: 200 }, side: { bottom: -.75, land: ['#d8b48e', '#c79c74', '#b5875f'], sea: ['#5ab9e0', '#4aa9d4', '#3b97c5'] }, sculpt(b, g, r, ground) {
   const Y = (x, z) => ground(x, z) - .02, put = (la, ln) => { const [x, z] = at(la, ln); return [x, Y(x, z), z]; };
 
@@ -33,10 +33,6 @@ export default function build(B) {
   // 城鎮
   for (const [la, ln, k, m] of [[24.15, 120.67, 1, 9], [25.04, 121.54, 1.15, 13], [24.79, 121.0, .7, 5], [24.75, 121.755, .6, 5]]) for (let i = 0; i < m; i++) { const [x0, z0] = at(la, ln), a = i * 2.4, q = .11 * Math.sqrt(i) * 1.5, x = x0 + Math.cos(a) * q, z = z0 + Math.sin(a) * q; if (height(x, z) < .08) continue; P.tower(b, g, x, Y(x, z), z, .13, (.2 + r() * .42) * k, .12, ['#fff6ea', '#ffe3d6', '#e8f1ff', '#fff0c4'][i % 4], { ry: r() * .6, win: '#ffe39a' }); }
   { const [x, y, z] = put(25.03, 121.575); b.box(.17, .2, .17, '#8fcfc0', x, y, z); for (let i = 0; i < 6; i++) b.cyl(.105, .075, .14, i % 2 ? '#8fcfc0' : '#a6ddcf', x, y + .2 + i * .14, z, { seg: 4, ry: .785 }); b.cone(.03, .24, '#ffffff', x, y + 1.04, z, { seg: 6 }); g.ball(.03, '#fff0a0', x, y + 1.27, z); }
-  // 高美濕地風車（會轉）
-  for (const [x, z] of millAt) b.cyl(.018, .032, .62, '#ffffff', x, Y(x, z), z, { seg: 8 });
-  // 關西服務區、雪隧口
-  { const [x, y, z] = put(24.80, 121.18); b.at(x, y, z + .02, .3).rbox(.52, .14, .26, .03, '#fff6ea').roof(.58, .13, .32, '#d2653f', 0, .14, 0).box(.4, .06, .01, '#7cc3e0', 0, .04, .132).cyl(.012, .012, .34, '#ffffff', .4, 0, .1, { seg: 5 }).box(.13, .13, .02, '#3f8fe0', .4, .3, .1).end(); }
   { const [x, y, z] = put(24.878, 121.79); b.at(x, y, z, 1.9, 1.2).box(.5, .32, .16, '#cfc8d6').cyl(.12, .12, .17, '#4a4458', 0, .0, 0, { rx: Math.PI / 2, seg: 16 }).torus(.125, .022, '#ffffff', 0, .085, .085, { arc: Math.PI }).box(.56, .04, .2, '#ffffff', 0, .32, 0).end(); }
   // 台泥 DAKA：圓筒、廠房、咖啡
   { const [x, y, z] = put(24.306, 121.748); b.at(x - .06, y, z, .4, 1.15); for (let i = 0; i < 3; i++) b.cyl(.085, .085, .42, '#f2eee6', -.24 + i * .175, 0, -.12, { seg: 14 }).cone(.09, .07, '#6fb08a', -.24 + i * .175, .42, -.12, { seg: 14 }); b.rbox(.5, .14, .2, .03, '#ffffff', 0, 0, .13).box(.5, .03, .21, '#6fb08a', 0, .13, .13).box(.4, .06, .01, '#7cc3e0', 0, .04, .232).cyl(.05, .036, .1, '#ffffff', .3, .2, .13, { seg: 12 }).cyl(.052, .052, .02, '#8a5a3c', .3, .295, .13, { seg: 12 }).end(); }

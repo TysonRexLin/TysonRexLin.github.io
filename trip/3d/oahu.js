@@ -1,8 +1,8 @@
 // 歐胡島：真實海岸線＋威基基局部放大。地標位置為示意。
-import * as THREE from './three.min.js?v=3';
-import { P, base, lineDist, lerp, noise, polyDist, projector, smooth } from './kit.js?v=3';
-import { roads, vehicle } from './engine.js?v=3';
-import { OAHU } from './coast.js?v=3';
+import * as THREE from './three.min.js?v=4';
+import { P, base, lineDist, lerp, noise, polyDist, projector, smooth } from './kit.js?v=4';
+import { roads, vehicle } from './engine.js?v=4';
+import { OAHU } from './coast.js?v=4';
 
 export default function build(B) {
   const R = 12.6, project = projector({ lat: 21.462, lng: -157.955, km: 3.15, fish: [{ lat: 21.2795, lng: -157.8275, a: 4.6, s: 1.35, l: 14 }] });
