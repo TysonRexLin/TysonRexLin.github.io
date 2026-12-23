@@ -1,6 +1,6 @@
 // 3D 旅程地圖引擎：鏡頭、手勢、地標泡泡、路線動畫。離開畫面、捲動頁面、放著 20 秒沒動都會停止繪圖。
-import * as THREE from './three.min.js?v=2';
-import { Batch, clamp, lerp, light } from './kit.js?v=2';
+import * as THREE from './three.min.js?v=3';
+import { Batch, clamp, lerp, light } from './kit.js?v=3';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), dark = matchMedia('(prefers-color-scheme: dark)');
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

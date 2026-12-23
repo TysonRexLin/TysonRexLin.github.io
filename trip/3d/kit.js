@@ -1,5 +1,5 @@
 // 3D 小零件：地形、水面、建築、樹、車船飛機。所有旅程頁共用。
-import * as THREE from './three.min.js?v=2';
+import * as THREE from './three.min.js?v=3';
 
 const C = new THREE.Color(), V = new THREE.Vector3(), N3 = new THREE.Matrix3();
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
