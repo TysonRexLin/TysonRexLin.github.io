@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>聖誕開車小旅行 · 12/25 出發</title>
+<title>花蓮開車小旅行</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-<link href="3d/trip3d.css?v=2" rel="stylesheet">
+<link href="3d/trip3d.css?v=3" rel="stylesheet">
 <style>
   :root{
     --bg:#eef2ee; --surface:#ffffff; --surface2:#e3ebe3; --ink:#17251c; --muted:#5a6b5f;
@@ -33,80 +33,12 @@
   .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
   button{font:inherit;cursor:pointer;min-height:40px}
 
-  /* ---------- header ---------- */
-  .status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
-    background:var(--pine);color:var(--pine-ink);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
-  .status .dot{width:10px;height:10px;border-radius:50%;background:#ffd166;flex:none}
-  .status strong{font-size:1.05rem;letter-spacing:.02em}
-  .status span{font-size:.9rem}
-  .status a{color:var(--pine-ink);font-weight:700;text-underline-offset:3px}
   h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.7rem,5vw,2.6rem);
     margin:22px 0 6px;line-height:1.25}
   .sub{color:var(--muted);margin:0 0 4px;font-size:.98rem}
   .sub b{color:var(--ink)}
 
-  /* ---------- quick picks ---------- */
-  .picks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
-  .pick{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-  .pick small{display:block;color:var(--muted);font-size:.8rem;margin-bottom:2px}
-  .pick b{font-size:1.02rem}
-  .pick em{font-style:normal;color:var(--pine);font-weight:700}
-  @media (prefers-color-scheme: dark){.pick em{color:var(--ok)}}
-  @media (max-width:760px){.picks{grid-template-columns:1fr 1fr}}
-
-  /* ---------- controls ---------- */
-  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 14px}
-  .controls .label{color:var(--muted);font-size:.88rem;margin-right:2px}
-  .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);
-    border-radius:999px;padding:8px 16px;font-weight:500}
-  .chip[aria-pressed="true"]{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}
-  .controls .spacer{flex:1}
-  select{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:999px;
-    background:var(--surface);color:var(--ink);padding:8px 14px}
-
-  /* ---------- cards ---------- */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  @media (max-width:980px){.grid{grid-template-columns:1fr 1fr}}
-  @media (max-width:640px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;
-    padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
-  .card[hidden]{display:none}
-  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-  .place{font-family:"Noto Serif TC",serif;font-size:1.55rem;font-weight:900;line-height:1.2}
-  .tag{flex:none;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;
-    background:var(--surface2);color:var(--muted)}
-  .hotel{color:var(--muted);font-size:.92rem;margin-top:-6px}
-  .hotel .rating{color:var(--gold);font-weight:900}
-  .price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .price{font-size:1.9rem;font-weight:900;letter-spacing:-.01em}
-  .price small{font-size:.85rem;font-weight:500;color:var(--muted)}
-  .delta{font-size:.82rem;font-weight:700;border-radius:999px;padding:2px 9px}
-  .delta.up{background:var(--red-bg);color:var(--red)}
-  .delta.down{background:var(--ok-bg);color:var(--ok)}
-  .bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
-  .bar i{display:block;height:100%;background:var(--bar);border-radius:99px;transition:width .35s ease}
-  .breakdown{font-size:.9rem;color:var(--muted);margin:0}
-  .breakdown b{color:var(--ink);font-weight:700}
-  .price.range{font-size:1.5rem}
-  .transport{background:var(--surface2);border-radius:12px;padding:11px 13px;font-size:.88rem}
-  .transport-head{font-weight:900;margin-bottom:6px}
-  .t-row{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;padding:3px 0}
-  .t-row span:first-child{color:var(--muted)}
-  .t-row .t-time{color:var(--muted)}
-  .t-total{border-top:1px dashed var(--line);margin-top:6px;padding-top:7px;
-    display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between}
-  .t-total b{color:var(--pine);font-size:1rem}
-  @media (prefers-color-scheme: dark){.t-total b{color:var(--ok)}}
-  .transport .t-warn{color:var(--red);font-weight:700;margin:5px 0 0}
-  dl{margin:2px 0 0;display:grid;gap:8px}
-  .row{display:grid;grid-template-columns:86px 1fr;gap:10px;font-size:.92rem;
-    border-top:1px dashed var(--line);padding-top:8px}
-  dt{color:var(--muted);font-weight:500}
-  dd{margin:0}
-  .ok{color:var(--ok);font-weight:700}
-  .warn{color:var(--red);font-weight:700}
   .note{font-size:.88rem;border-radius:10px;padding:9px 12px;margin-top:auto}
-  .note.red{background:var(--red-bg);color:var(--red)}
   .note.gold{background:var(--gold-bg);color:var(--gold)}
   .note.plain{background:var(--surface2);color:var(--muted)}
   .must{display:inline-block;background:var(--red-bg);color:var(--red);border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:700;margin-left:6px;vertical-align:middle}
@@ -121,30 +53,11 @@
   .food:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
   .food span{font-size:.9rem;color:var(--muted)}
   .food small{font-size:.8rem;color:var(--muted)}
-  #transport h3{margin:22px 0 8px;font-size:1.05rem}
-  #transport ul.list{margin:0;padding-left:1.2em;line-height:1.7}
-  #transport ul.list b{color:var(--ink)}
-  .toggle{display:flex;background:var(--surface2);border-radius:999px;padding:3px;gap:3px}
-  .toggle button{flex:1;border:0;background:transparent;color:var(--muted);
-    border-radius:999px;padding:7px 6px;font-size:.88rem;font-weight:700;min-height:38px}
-  .toggle button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.15)}
-
-  /* ---------- checklist ---------- */
   section.block{margin-top:34px}
   h2{font-family:"Noto Serif TC",serif;font-size:1.35rem;font-weight:900;margin:0 0 4px}
   .block .hint{color:var(--muted);margin:0 0 14px;font-size:.93rem}
-  .check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media (max-width:700px){.check{grid-template-columns:1fr}}
-  .check li{background:var(--surface);border:1px solid var(--line);border-radius:14px;
-    padding:13px 15px 13px 44px;position:relative;font-size:.94rem}
-  .check li::before{content:"";position:absolute;left:15px;top:16px;width:16px;height:16px;
-    border:2px solid var(--pine);border-radius:5px}
-  @media (prefers-color-scheme: dark){.check li::before{border-color:var(--ok)}}
-  .check b{display:block;margin-bottom:2px}
-  .check span{color:var(--muted);font-size:.88rem}
   footer{margin-top:32px;color:var(--muted);font-size:.87rem;border-top:1px solid var(--line);padding-top:14px}
   footer p{margin:0 0 6px}
-  @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 
   /* ---------- interactive additions ---------- */
   html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -155,70 +68,13 @@
   .topnav a{flex:none;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);
     border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:700;min-height:38px;display:inline-flex;align-items:center}
   .topnav a:hover{border-color:var(--pine)}
-  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .snow i{position:absolute;top:-10px;color:#ffffff;opacity:.75;font-style:normal;text-shadow:0 0 4px rgba(23,92,58,.35);
-    animation:fall linear infinite}
-  @keyframes fall{to{transform:translateY(105vh) rotate(200deg)}}
-  @media (prefers-reduced-motion:reduce){.snow{display:none}}
   .wrap{position:relative;z-index:1}
   h1 .tree{display:inline-block;animation:wiggle 2.8s ease-in-out infinite}
   @keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
   @media (prefers-reduced-motion:reduce){h1 .tree{animation:none}}
-  a.pick{display:block;text-decoration:none;color:inherit;transition:transform .15s ease,border-color .15s}
-  a.pick:hover{transform:translateY(-2px);border-color:var(--pine)}
-  .emoji{margin-right:4px}
-  .fav{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;
-    width:40px;height:40px;min-height:40px;padding:0;font-size:1.1rem;line-height:1}
-  .fav[aria-pressed="true"]{background:var(--red-bg);border-color:var(--red);color:var(--red)}
-  .head-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-  .card.flash{animation:flash 1.4s ease}
   @keyframes flash{0%,100%{box-shadow:var(--shadow)}30%{box-shadow:0 0 0 4px var(--gold),var(--shadow)}}
-  .more{border:1px dashed var(--line);background:transparent;color:var(--pine);border-radius:12px;
-    font-weight:700;font-size:.9rem;padding:8px 12px;text-align:left}
-  @media (prefers-color-scheme: dark){.more{color:var(--ok)}}
-  .details{display:flex;flex-direction:column;gap:10px}
-  .details[hidden]{display:none}
-  .links{display:flex;flex-wrap:wrap;gap:6px}
-  .links a{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-size:.85rem;font-weight:700;
-    border-radius:999px;padding:7px 12px;min-height:36px;background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
-  .links a:hover{border-color:var(--pine)}
-  .links a.main{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}
-  .links-title{font-size:.8rem;color:var(--muted);font-weight:700;margin:0 0 -4px}
   .back{font-size:.85rem;color:var(--muted);text-decoration:none;align-self:flex-start}
   .back:hover{color:var(--ink)}
-  .empty{grid-column:1/-1;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);
-    border-radius:18px;padding:24px}
-  .empty[hidden]{display:none}
-  /* compare table */
-  .tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-  table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
-  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-  th{color:var(--muted);font-weight:700;font-size:.82rem;background:var(--surface2)}
-  tbody tr{cursor:pointer}
-  tbody tr:hover{background:var(--surface2)}
-  tbody tr:last-child td{border-bottom:0}
-  td a{color:inherit;font-weight:700}
-  td.num{font-variant-numeric:tabular-nums}
-  /* tickable checklist */
-  .check li{cursor:pointer;user-select:none;transition:background .15s,opacity .15s}
-  .check li:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  .check li[aria-checked="true"]{background:var(--ok-bg);border-color:var(--ok)}
-  .check li[aria-checked="true"]::before{background:var(--pine);content:"✓";color:#fff;font-size:12px;font-weight:900;
-    display:flex;align-items:center;justify-content:center}
-  .check li[aria-checked="true"] b{text-decoration:line-through;text-decoration-thickness:2px}
-  .progress{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
-  .progress .bar{flex:1;min-width:140px}
-  .progress small{color:var(--muted);font-weight:700}
-  .linkbtn{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:.85rem;min-height:32px;padding:0 4px}
-  .sites{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  @media (max-width:760px){.sites{grid-template-columns:1fr}}
-  .site{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
-  .site b{display:block;margin-bottom:6px}
-  .tag.pickme{background:var(--red-bg);color:var(--red)}
-  .tag.nope{background:var(--gold-bg);color:var(--gold)}
-  td.best{background:var(--ok-bg);color:var(--ok);font-weight:900}
-  td small{font-weight:500;color:var(--muted)}
-  #old .hint{margin-bottom:0}
   .ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
   .ptab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700}
   .ptab[aria-selected="true"]{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}
@@ -241,35 +97,19 @@
   .go a{display:inline-flex;align-items:center;min-height:36px;padding:5px 12px;border-radius:999px;font-size:.84rem;font-weight:700;
     text-decoration:none;background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
   .go a.nav{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}
-  .links a.plan{background:var(--red-bg);color:var(--red);border-color:var(--red)}
 </style>
 </head>
 <body>
-<div class="snow" aria-hidden="true" id="snow"></div>
 <nav class="topnav" aria-label="頁面導覽"><div class="in">
   <a href="#home">🏠 總覽</a>
   <a class="t3d-only" href="#map3d">🔮 3D 路線</a>
-  <a href="#drive">🚗 12/25 開車</a>
-  <a href="#price3">💰 三站比價</a>
-  <a href="#transport">🚆 火車 vs 開車</a>
   <a href="#food-hl">🍜 花蓮美食</a>
   <a href="#plans">📅 行程</a>
-  <a href="#options">🎁 原六案</a>
-  <a href="#compare">📊 比較表</a>
-  <a href="#sites">🔗 交通網站</a>
-  <a href="#check-h">✅ 檢查清單</a>
 </div></nav>
 <div class="wrap d3" id="home">
 
-  <div class="status" role="status">
-    <span class="dot" aria-hidden="true"></span>
-    <strong>12/25 開車兩人方案 · 花蓮福容大飯店已訂房成功</strong>
-    <span>2026-12-25 入住、12-27 退房，訂單在 Trip.com。 <a href="https://tw.trip.com/passport/ordersearch/?locale=zh-TW&amp;curr=TWD" target="_blank" rel="noopener noreferrer">📄 查看 Trip.com 訂單（登入或用 Email 查） ↗</a></span>
-  </div>
-
-  <h1><span class="tree" aria-hidden="true">🎄</span> 聖誕開車小旅行</h1>
-  <p class="sub"><b>2026-12-25（五）至 12-27（日）</b> · 預設 2 晚 · 2 位大人 · 1 間房 · 從台中自己開車</p>
-  <p class="sub">價格是 <b>2026-12-12 約 15:30–15:45</b> 在 Agoda、Trip.com、Booking.com 查的每晚房價（未含稅，另有 2 晚含稅總價就一起標）；花蓮住宿已於 <b>2026-12-12 傍晚</b>選定福容大飯店並更新。房價隨時會變，點連結看到的是網站當下價格。</p>
+  <h1><span class="tree" aria-hidden="true">🌊</span> 花蓮開車小旅行</h1>
+  <p class="sub">3D 路線、美食清單、三天行程參考</p>
 
   <section class="block t3d-only" id="map3d" aria-labelledby="map3d-h">
     <h2 id="map3d-h">🔮 花蓮路線 3D 水晶球</h2>
@@ -278,143 +118,21 @@
     <div class="t3d-slot" id="slot3d" data-day=""></div>
   </section>
 
-  <section class="block" id="drive" aria-labelledby="drive-h">
-    <h2 id="drive-h">🚗 12/25 開車兩人方案（12/25–12/27 兩晚）</h2>
-    <p class="hint">海外三案要搭飛機，不符合開車方案，已移到下面的舊看板。日月潭原本的 The Crystal 這兩晚已客滿，換成同在伊達邵的英涵渡假飯店。</p>
-    <div class="grid dgrid">
-
-      <article class="card dcard" id="d-hl">
-        <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🌊</span>花蓮</div><div class="head-right"><span class="tag pickme">✅ 已訂房成功</span></div></div>
-        <div class="hotel">福容大飯店花蓮（Fullon Hotel Hualien） · <span class="rating">★ 8.6</span></div>
-        <div class="price-row"><span class="price">已訂房 <small>2026-12-25 入住、12-27 退房（Trip.com）</small></span></div>
-        <dl>
-          <div class="row"><dt>房型</dt><dd>市景雙床間 Twin Room City View，2 張單人床，<span class="ok">含 2 人早餐</span>；2026-12-25 入住、12-27 退房，2 位大人 1 間房</dd></div>
-          <div class="row"><dt>開車</dt><dd>約 5 小時以上（國道 3／5 接蘇花改；中橫目前沒有全線通車）。12/25 起連假，車可能更多。</dd></div>
-          <div class="row"><dt>停車</dt><dd><span class="ok">飯店免費停車</span></dd></div>
-          <div class="row"><dt>訂單</dt><dd><b>已訂房成功</b>，在 Trip.com；付款和取消規則請看 Trip.com 訂單</dd></div>
-          <div class="row"><dt>比較方案</dt><dd>承億商旅（康橋）花蓮站前館 2 晚含稅 12,400 元、大床含早餐宵夜，<span class="warn">未選</span>，保留作比較</dd></div>
-        </dl>
-        <p class="links-title">🔗 訂房頁</p>
-        <div class="links"><a class="plan" href="#plan-hl">📅 看兩天兩夜行程</a><a class="plan" href="#transport">🚆 火車 vs 開車</a><a class="plan" href="#food-hl">🍜 美食清單</a><a class="main" href="https://tw.trip.com/passport/ordersearch/?locale=zh-TW&amp;curr=TWD" target="_blank" rel="noopener noreferrer">📄 我的 Trip.com 訂單（登入或用 Email 查） ↗</a><a href="https://www.agoda.com/fullon-hotel-hualien/hotel/hualien-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda 福容訂房頁 ↗</a></div>
-        <p class="note gold">已選定福容：比承億（康橋）12,400 元省約 4,500 元，含早又免費停車，代價是雙床不是大床，單程要開 5 小時以上。</p>
-      </article>
-
-      <article class="card dcard" id="d-sm">
-        <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🏞️</span>日月潭</div><div class="head-right"><span class="tag">離台中最近</span></div></div>
-        <div class="hotel">英涵渡假飯店（Einhan Resort，伊達邵） · <span class="rating">★ 8.4</span></div>
-        <div class="price-row"><span class="price">6,933 <small>元 / 晚（未稅）</small></span></div>
-        <dl>
-          <div class="row"><dt>房型</dt><dd>蜜月雙人房，約 29 ㎡，<span class="ok">含 2 人早餐</span>，有頂樓泳池。<span class="warn">Agoda 只剩最後一間</span></dd></div>
-          <div class="row"><dt>開車</dt><dd>約 1.5 小時（國道 6）</dd></div>
-          <div class="row"><dt>停車</dt><dd><span class="ok">飯店免費停車</span></dd></div>
-          <div class="row"><dt>取消</dt><dd>Agoda 12/24 前可免費取消</dd></div>
-          <div class="row"><dt>原本那間</dt><dd>The Crystal 日月潭 12/25–12/27 <span class="warn">已客滿</span></dd></div>
-        </dl>
-        <p class="links-title">🔗 三站訂房頁</p>
-        <div class="links"><a class="plan" href="#plan-sm">📅 看兩天兩夜行程</a><a class="main" href="https://www.agoda.com/einhan-resort/hotel/nantou-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda（唯一有房） ↗</a><a href="https://www.trip.com/hotels/list?checkin=2026-12-25&amp;checkout=2026-12-27&amp;adult=2&amp;crn=1&amp;children=0&amp;curr=TWD&amp;optionId=1068958&amp;optionType=Hotel" target="_blank" rel="noopener noreferrer">Trip.com（無房） ↗</a><a href="https://www.booking.com/hotel/tw/einhan-resort.html?checkin=2026-12-25&amp;checkout=2026-12-27&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=TWD" target="_blank" rel="noopener noreferrer">Booking.com（無房） ↗</a></div>
-        <p class="note plain">開車最輕鬆，房間大又有泳池，但最貴，而且只有 Agoda 還有房。</p>
-      </article>
-
-      <article class="card dcard" id="d-tn">
-        <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🏯</span>台南</div><div class="head-right"><span class="tag">最便宜</span></div></div>
-        <div class="hotel">泊川飯店（Bo Chuan Hotel，台南車站旁） · <span class="rating">★ 8.7</span></div>
-        <div class="price-row"><span class="price">5,060 <small>元起 / 晚（未稅）</small></span></div>
-        <dl>
-          <div class="row"><dt>房型</dt><dd>雙人房 1 大床，約 13 ㎡，房間小、淋浴沒有隔間，<span class="warn">不含早餐</span>。兩站都只剩最後一間</dd></div>
-          <div class="row"><dt>開車</dt><dd>約 2 小時（國道 1 或國道 3）</dd></div>
-          <div class="row"><dt>停車</dt><dd><span class="warn">要先問飯店</span>：Trip.com 只寫「停車」沒寫細節，Agoda 沒列。車站周邊有收費停車場，熱區每小時可能破百。</dd></div>
-          <div class="row"><dt>取消</dt><dd>可免費取消（Agoda 到 12/20 前）</dd></div>
-        </dl>
-        <p class="links-title">🔗 三站訂房頁</p>
-        <div class="links"><a class="plan" href="#plan-tn">📅 看兩天兩夜行程</a><a class="main" href="https://www.trip.com/hotels/list?checkin=2026-12-25&amp;checkout=2026-12-27&amp;adult=2&amp;crn=1&amp;children=0&amp;curr=TWD&amp;optionId=132613092&amp;optionType=Hotel" target="_blank" rel="noopener noreferrer">Trip.com 最便宜 ↗</a><a href="https://www.agoda.com/en-nz/h21790081/hotel/chiayi-tw.html?checkIn=2026-12-25&amp;los=2&amp;adults=2&amp;rooms=1&amp;children=0&amp;currencyCode=TWD" target="_blank" rel="noopener noreferrer">Agoda ↗</a></div>
-        <p class="note plain">Booking.com 上找不到這間。位置方便、價格最低，但房間很小。</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="block" id="price3" aria-labelledby="price3-h">
-    <h2 id="price3-h">💰 三站比價（每晚，未含稅）</h2>
-    <p class="hint">2026-12-12 約 15:30–15:45 查，12/25–12/27、2 大人、1 間房。<b>綠底</b>是該飯店最便宜的網站；點飯店名跳到卡片。</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>飯店</th><th>Agoda</th><th>Trip.com</th><th>Booking.com</th><th>早餐／取消</th></tr></thead>
-        <tbody>
-          <tr data-go="d-hl"><td><a href="#d-hl">🌊 花蓮 福容（已選定）</a></td><td class="num best">已訂</td><td>—</td><td>—</td><td>已在 Trip.com 訂房；含早餐和停車</td></tr>
-          <tr data-go="d-hl"><td><a href="#d-hl">🌊 花蓮 承億（未選）</a></td><td class="num">5,407</td><td class="num best">5,368<br><small>2 晚含稅 12,400</small></td><td class="num">5,368<br><small>2 晚 11,863＋5% 稅 ≈ 12,456</small></td><td>三站都含早、可免費取消；Booking 到店付款</td></tr>
-          <tr data-go="d-sm"><td><a href="#d-sm">🏞️ 日月潭 英涵</a></td><td class="num best">6,933</td><td>無房</td><td>無房</td><td>Agoda 含早，12/24 前免費取消</td></tr>
-          <tr data-go="d-tn"><td><a href="#d-tn">🏯 台南 泊川</a></td><td class="num">5,420<br><small>到店付 6,314</small></td><td class="num best">5,060<br><small>2 晚含稅 11,687</small></td><td>找不到</td><td>兩站都不含早、可免費取消</td></tr>
-          <tr><td>🏞️ 日月潭 The Crystal</td><td>客滿</td><td>—</td><td>—</td><td>原本的選項，已換成英涵</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="block" id="transport" aria-labelledby="transport-h">
-    <h2 id="transport-h">🚆 去花蓮：開車還是坐火車？</h2>
-    <p class="hint">2 人、12/25 去 12/27 回。火車時刻和票價是 2026-12-12 晚上在台鐵官網查的；高鐵、油錢和過路費是估的；租車是中租官網 12/13 的牌價。</p>
-    <p class="note gold"><b>✅ 已決定：自己開車去。</b>12/25 早上 7 點從台中出發，走國道 3 → 國道 5 → 蘇花改，中途停關西服務區、台泥DAKA園區，車停福容免費。<a href="#plan-hl-1">看 Day 1 導航</a></p>
-    <p class="note plain">原本的建議：搶得到普悠瑪的票，就<b>坐火車＋到花蓮站租車</b>，多花約 5,500 元，但兩個人都不用開 10 小時的車；搶不到票再開車，最便宜也最自由。</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>方式</th><th>單程時間</th><th>2 人來回</th><th>要注意</th></tr></thead>
-        <tbody>
-          <tr><td>🚗 自己開車</td><td>5 小時以上</td><td class="num best">約 2,000<br><small>油錢約 1,500＋過路費約 440（估）</small></td><td>最便宜、車停福容免費；連假蘇花改會塞，一個人開很累</td></tr>
-          <tr><td>🚆 台鐵直達＋租車</td><td>約 4 小時 20 分</td><td class="num">約 7,500<br><small>車票 3,864＋中租 YARIS 2 天牌價 3,640</small></td><td>車上可以睡；票要靠搶，租車要先訂</td></tr>
-          <tr><td>🚄 高鐵到台北＋台鐵</td><td>約 3.5–4 小時（含轉車）</td><td class="num">約 8,800<br><small>車票約 5,132＋租車 3,640</small></td><td>直達車搶不到時的備案；要先到高鐵台中站</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>🚆 台鐵直達（台中 ↔ 花蓮，全票 966 元）</h3>
-    <ul class="list">
-      <li><b>12/25 去：</b>普悠瑪 5280 06:51 → 11:12（4 小時 21 分）；自強 280 07:46 → 12:11；自強 472 06:31 → 11:07</li>
-      <li><b>12/27 回：</b>普悠瑪 273 14:18 → 18:24（4 小時 6 分）；自強 477 16:05 → 20:53；普悠瑪 5281 17:08 → 21:35</li>
-      <li><b>2 人來回：</b>966 × 4 = 3,864 元</li>
-    </ul>
-
-    <h3>🚄 高鐵＋台鐵（經台北）</h3>
-    <ul class="list">
-      <li><b>高鐵 台中 → 台北：</b>標準車廂對號座 700 元、自由座 675 元，約 50 分鐘</li>
-      <li><b>台鐵 台北 → 花蓮：</b>583 元，約 2 小時 10 分；例如普悠瑪 22 07:05 → 09:13、自強 408 07:20 → 09:35</li>
-      <li><b>小提醒：</b>普悠瑪 5280 從台中出發後也會經過台北（08:47），所以只有趕上 07:05 或 07:20 那班才比直達早到，約 9 點多就到花蓮</li>
-    </ul>
-
-    <h3>🎫 票好不好買</h3>
-    <ul class="list">
-      <li>台鐵 12/24–12/28 連假車票 11/24 就開賣了，東部幹線連假通常很快賣完，現在要直接上台鐵 e 訂通看還有沒有位子</li>
-      <li>12/24、12/25、12/27 加開的東部實名制列車只給花東設籍的人和家人，你們不能買</li>
-      <li>12/27 是週日、連假倒數第二天，回程應該比 12/28 好買一點</li>
-      <li>高鐵連假票 11/26 開賣，有加開班次，通常比台鐵好買</li>
-      <li>台鐵官網要輸入身分證字號、進到訂票流程才看得到剩幾個位子，這一步要你自己用台鐵e訂通查</li>
-    </ul>
-
-    <h3>🚙 花蓮站附近租車（走路約 5 分鐘，在國聯一路）</h3>
-    <ul class="list">
-      <li><b>和運租車 花蓮站：</b>每天 08:30–19:30</li>
-      <li><b>格上租車 花蓮站：</b>每天 08:30–20:30</li>
-      <li><b>中租租車 花蓮：</b>每天 08:30–20:30</li>
-      <li><b>價格（中租官網，12/13 查）：</b>YARIS、VIOS 牌價 1,820 元一天，2 天 3,640 元，不限里程。官網的「平日 58 折」只限週一到週四、不含連假，12/25–12/27 用不到</li><li><b>其他家：</b>和運、格上的官網沒有公開這三天的價格，要用它們的訂車頁查；Klook 的優惠價常比牌價低</li>
-      <li>11:12 到站，三家都開著；12/27 搭 14:18 回程，中午前還車就好</li>
-    </ul>
-    <p class="note plain">行程第 2 天的鯉魚潭、第 3 天的清水斷崖都要車，所以坐火車也建議租車；只在市區的話可以改搭計程車。</p>
-    <a class="back" href="#home">↑ 回總覽</a>
-  </section>
-
   <section class="block" id="food-hl" aria-labelledby="food-hl-h">
     <h2 id="food-hl-h">🍜 花蓮美食清單（20 家）</h2>
-    <p class="hint">來自你的 Google 地圖清單「花蓮」。營業時間是 2026-12-17 在 Google 地圖查的（兩間扁食、臭豆腐、花崗山剝皮辣椒 12/20 再查過），連假可能調整，出發前再點進去看一下。</p>
-    <div class="foodnav"><a href="#food-hl-0">🍳 早餐</a><a href="#food-hl-1">🍜 午餐小吃</a><a href="#food-hl-2">🥞 下午點心</a><a href="#food-hl-3">🌙 晚餐＋東大門夜市</a><a href="#food-hl-4">🎁 伴手禮</a><a href="#food-hl-5">🏞️ 清單裡的景點</a></div>
+    <p class="hint">營業時間僅供參考，假日可能調整，出發前再點進去看一下。</p>
+    <div class="foodnav"><a href="#food-hl-0">🍳 早餐</a><a href="#food-hl-1">🍜 午餐小吃</a><a href="#food-hl-2">🥞 下午點心</a><a href="#food-hl-3">🌙 晚餐＋東大門夜市</a><a href="#food-hl-4">🎁 伴手禮</a><a href="#food-hl-5">🏞️ 順路景點</a></div>
     <h3 id="food-hl-0">🍳 早餐 <small>早上先吃這個</small></h3>
     <div class="foodgrid">
-      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%BE%8E%E5%B4%99%E7%B4%85%E8%8C%B6&amp;query_place_id=ChIJUcmcTbSfaDQRAcKokgOLw38" target="_blank" rel="noopener noreferrer"><b>美崙紅茶 ↗</b><span>蛋餅、蘿蔔糕配紅茶豆漿</span><small>🕒 週五 6:00–11:00、週六日到 11:30（週三四休）</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%BE%8E%E5%B4%99%E7%B4%85%E8%8C%B6&amp;query_place_id=ChIJUcmcTbSfaDQRAcKokgOLw38" target="_blank" rel="noopener noreferrer"><b>美崙紅茶 ↗</b><span>蛋餅、蘿蔔糕配紅茶豆漿</span><small>🕒 約 6:00–11:00，週末到 11:30（週三四休）</small></a>
       <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E5%85%AC%E6%AD%A3%E5%8C%85%E5%AD%90%E5%BA%97&amp;query_place_id=ChIJFYmlucGfaDQRLdMuqxc6mJA" target="_blank" rel="noopener noreferrer"><b>花蓮公正包子店 ↗</b><span>小籠包、蒸餃，便宜排隊快</span><small>🕒 每天 9:20–21:20</small></a>
     </div>
     <h3 id="food-hl-1">🍜 午餐小吃 <small>米粉湯、扁食</small></h3>
     <div class="foodgrid">
       <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%96%AE%E4%B8%80%E7%B4%94%E8%B3%A3%20%E9%9B%9E%E6%B9%AF%20%E5%B0%8F%E5%8D%B7%E7%B1%B3%E7%B2%89&amp;query_place_id=ChIJ5T17N9GfaDQRmvStivGM5wQ" target="_blank" rel="noopener noreferrer"><b>單一純賣 雞湯 小卷米粉 ↗</b><span>只賣一種，說幾碗就好</span><small>🕒 每天 11:00–14:00、17:00–20:00</small></a>
       <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AD%90%E6%A1%91%E7%B1%B3%E7%B2%89%E6%B9%AF&amp;query_place_id=ChIJ6xThNc6faDQR3nkb7sPF5ZU" target="_blank" rel="noopener noreferrer"><b>歐桑米粉湯 ↗</b><span>小卷米粉湯、金沙蝦炒飯</span><small>🕒 每天 11:00–22:30</small></a>
-      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B6%B2%E9%A6%99%E6%89%81%E9%A3%9F&amp;query_place_id=ChIJsUKgr8CfaDQR-A_KezwH7sw" target="_blank" rel="noopener noreferrer"><b>液香扁食 ↗<span class="must">必吃</span></b><span>只賣扁食湯的老店，排在 Day 2 午餐</span><small>🕒 週一到六 9:30–13:30，<b>12/27 週日沒開</b></small></a>
-      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E9%A6%99%E6%89%81%E9%A3%9F&amp;query_place_id=ChIJ0WUwsMCfaDQRUv6USZWMO2k" target="_blank" rel="noopener noreferrer"><b>花蓮香扁食 ↗<span class="must">必吃</span></b><span>扁食湯、紅油抄手、肉燥飯，排在 Day 3 回家前</span><small>🕒 週四到一 10:30–15:00、16:00–19:30（週二三休），12/20 再查過</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B6%B2%E9%A6%99%E6%89%81%E9%A3%9F&amp;query_place_id=ChIJsUKgr8CfaDQR-A_KezwH7sw" target="_blank" rel="noopener noreferrer"><b>液香扁食 ↗<span class="must">必吃</span></b><span>只賣扁食湯的老店，排在 Day 2 午餐</span><small>🕒 9:30–13:30（<b>週日休</b>）</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E9%A6%99%E6%89%81%E9%A3%9F&amp;query_place_id=ChIJ0WUwsMCfaDQRUv6USZWMO2k" target="_blank" rel="noopener noreferrer"><b>花蓮香扁食 ↗<span class="must">必吃</span></b><span>扁食湯、紅油抄手、肉燥飯，排在 Day 3</span><small>🕒 週四到一 10:30–15:00、16:00–19:30（週二三休）</small></a>
     </div>
     <h3 id="food-hl-2">🥞 下午點心 <small>炸蛋蔥油餅兩家可以比一比</small></h3>
     <div class="foodgrid">
@@ -426,18 +144,18 @@
     <div class="foodgrid">
       <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AB%98%E5%A4%A7%E4%BF%A0%E6%B5%B7%E9%AE%AE%E7%87%92%E7%83%A4Bar&amp;query_place_id=ChIJ61l4R-ufaDQRFSs8OfUmfFc" target="_blank" rel="noopener noreferrer"><b>高大俠海鮮燒烤Bar ↗</b><span>烤生蠔、蛤蜊配啤酒，可以訂位</span><small>🕒 每天 17:30–23:00</small></a>
       <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%94%A3%E5%AE%B6%E5%AE%98%E8%B2%A1%E6%9D%BF%E6%9D%B1%E5%A4%A7%E9%96%80%E5%A4%9C%E5%B8%82%E5%BA%97&amp;query_place_id=ChIJKc4k9-ufaDQRRVEoGCAGDDU" target="_blank" rel="noopener noreferrer"><b>蔣家官財板東大門夜市店 ↗</b><span>剝皮辣椒豬肉棺材板</span><small>🕒 週二到日 17:00–23:00</small></a>
-      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BC%B7%E8%9B%8B%E9%A4%85&amp;query_place_id=ChIJvXet5eufaDQRF0Lm9JGkWe4" target="_blank" rel="noopener noreferrer"><b>強蛋餅 ↗</b><span>鮮蚵起司蛋餅、皮蛋蛋餅</span><small>🕒 週五日 18:30、週六 18:00 開到 22:00</small></a>
-      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E9%BA%A5%E5%B1%80%20%E7%83%A4%E7%8E%89%E7%B1%B3%EF%BC%88%E8%8A%B1%E8%93%AE%E7%B8%BD%E5%BA%97%EF%BC%89&amp;query_place_id=ChIJiQAZg-mfaDQRTwPY_mWGCzg" target="_blank" rel="noopener noreferrer"><b>東麥局 烤玉米（花蓮總店） ↗</b><span>炭烤白玉米，排很久</span><small>🕒 週五到日 16:00–23:00</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BC%B7%E8%9B%8B%E9%A4%85&amp;query_place_id=ChIJvXet5eufaDQRF0Lm9JGkWe4" target="_blank" rel="noopener noreferrer"><b>強蛋餅 ↗</b><span>鮮蚵起司蛋餅、皮蛋蛋餅</span><small>🕒 約 18:00–18:30 開到 22:00（營業日出發前確認）</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E9%BA%A5%E5%B1%80%20%E7%83%A4%E7%8E%89%E7%B1%B3%EF%BC%88%E8%8A%B1%E8%93%AE%E7%B8%BD%E5%BA%97%EF%BC%89&amp;query_place_id=ChIJiQAZg-mfaDQRTwPY_mWGCzg" target="_blank" rel="noopener noreferrer"><b>東麥局 烤玉米（花蓮總店） ↗</b><span>炭烤白玉米，排很久</span><small>🕒 16:00–23:00（營業日出發前確認）</small></a>
       <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%9C%E5%B8%82%E7%8E%8B%E7%A6%8F%E7%94%BA%E6%9C%AC%E8%88%96%E6%AA%B8%E6%AA%AC%E6%B1%81&amp;query_place_id=ChIJH0XhgumfaDQRu5cmkO3e9Bk" target="_blank" rel="noopener noreferrer"><b>夜市王福町本舖檸檬汁 ↗</b><span>連皮現榨檸檬汁</span><small>🕒 每天 16:30–23:00</small></a>
       <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A6%99%E4%B8%8D%E5%8F%AF%E8%A8%80%E7%8F%BE%E6%89%93%E6%9E%9C%E6%B1%81%EF%BC%88%E8%87%AA%E5%BC%B7%E5%A4%9C%E5%B8%821%E5%8D%80D32%EF%BC%89&amp;query_place_id=ChIJAQAAAKOfaDQRC13rknPBWTo" target="_blank" rel="noopener noreferrer"><b>妙不可言現打果汁（自強夜市1區D32） ↗</b><span>酪梨牛奶、芭芒柳</span><small>🕒 17:30–22:30（週三休）</small></a>
     </div>
-    <h3 id="food-hl-4">🎁 伴手禮 <small>剝皮辣椒必買，Day 3 回家前順路</small></h3>
+    <h3 id="food-hl-4">🎁 伴手禮 <small>剝皮辣椒必買，Day 3 順路</small></h3>
     <div class="foodgrid">
-      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E5%B4%97%E5%B1%B1%E5%89%9D%E7%9A%AE%E8%BE%A3%E6%A4%92&amp;query_place_id=ChIJD4kSYcKfaDQRrrFIn6kfJok" target="_blank" rel="noopener noreferrer"><b>花崗山剝皮辣椒 ↗<span class="must">必買</span></b><span>剝皮辣椒，煮雞湯很搭；排在 Day 3 回家前，可試吃、可宅配</span><small>🕒 每天 10:00–20:00</small></a>
+      <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E5%B4%97%E5%B1%B1%E5%89%9D%E7%9A%AE%E8%BE%A3%E6%A4%92&amp;query_place_id=ChIJD4kSYcKfaDQRrrFIn6kfJok" target="_blank" rel="noopener noreferrer"><b>花崗山剝皮辣椒 ↗<span class="must">必買</span></b><span>剝皮辣椒，煮雞湯很搭；排在 Day 3，可試吃、可宅配</span><small>🕒 每天 10:00–20:00</small></a>
       <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%88%E5%AC%A4%E5%AC%A4%E5%89%9D%E7%9A%AE%E8%BE%A3%E6%A4%92&amp;query_place_id=ChIJ_1LvDMufaDQR5Mp_6Mx5pZg" target="_blank" rel="noopener noreferrer"><b>沈嬤嬤剝皮辣椒 ↗</b><span>在新城鄉嘉里，市區往北一點</span><small>🕒 10:00–18:00（週三休）</small></a>
       <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%9C%E5%80%AB%E5%85%88%E7%94%9F&amp;query_place_id=ChIJZbNXw8GfaDQRgrPCrmn-5Xk" target="_blank" rel="noopener noreferrer"><b>杜倫先生 ↗</b><span>麻糬甜點、杜倫燒，可刷卡</span><small>🕒 每天 9:00–21:00</small></a>
     </div>
-    <h3 id="food-hl-5">🏞️ 清單裡的景點 <small>不是吃的，但順路</small></h3>
+    <h3 id="food-hl-5">🏞️ 順路景點 <small>不是吃的，但順路</small></h3>
     <div class="foodgrid">
       <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E6%B3%A5DAKA%E5%9C%92%E5%8D%80&amp;query_place_id=ChIJ-7jcuiXTZzQR-bZWHoWF8IQ" target="_blank" rel="noopener noreferrer"><b>台泥DAKA園區 ↗</b><span>蘇花改路上的休息站，開車去時停一下</span><small>🕒 24 小時</small></a>
       <a class="food" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E9%9B%B2%E5%B1%B1%E6%B0%B4%E5%A4%A2%E5%B9%BB%E6%B9%96&amp;query_place_id=ChIJjUh15b2laDQRVjXq04Hj33k" target="_blank" rel="noopener noreferrer"><b>花蓮雲山水夢幻湖 ↗</b><span>在壽豐，門票含飲料抵用</span><small>🕒 每天 8:00–17:00</small></a>
@@ -446,436 +164,19 @@
   </section>
 
 <section class="block" id="plans" aria-labelledby="plans-h">
-    <h2 id="plans-h">📅 三地兩天兩夜行程（12/25–12/27）</h2>
-    <p class="hint">點上面的地方切換，再點 Day 1／2／3 跳到那一天。營業時間是 12/12 查的一般時間，連假可能調整，出發前再看一次。</p>
+    <h2 id="plans-h">📅 三地三天行程</h2>
+    <p class="hint">點上面的地方切換，再點 Day 1／2／3 跳到那一天。營業時間僅供參考，假日可能調整，出發前再看一次。</p>
     <div class="ptabs" role="tablist" aria-label="選地方"><button class="ptab" role="tab" id="tab-hl" aria-controls="plan-hl" aria-selected="true" data-plan="hl">🌊 花蓮</button><button class="ptab" role="tab" id="tab-sm" aria-controls="plan-sm" aria-selected="false" data-plan="sm">🏞️ 日月潭</button><button class="ptab" role="tab" id="tab-tn" aria-controls="plan-tn" aria-selected="false" data-plan="tn">🏯 台南</button></div>
-    <div class="ppanel" role="tabpanel" id="plan-hl" aria-labelledby="tab-hl"><p class="hint">住 <b>福容大飯店花蓮</b>（<a href="#d-hl">看飯店與價格</a>）。跳到：<span class="daynav"><a href="#plan-hl-1">Day 1</a><a href="#plan-hl-2">Day 2</a><a href="#plan-hl-3">Day 3</a></span></p><div class="days"><article class="day" id="plan-hl-1"><div class="day-head"><span class="dnum">Day 1</span><b>12/25（五）</b><span>開車過去、市區看海</span></div><ol class="tl"><li><span class="tp">07:00</span><div><b>台中出發</b><small>國道 3 → 國道 5 → 蘇花改；不含休息約 5 小時以上，連假會更久</small><span class="go"><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;origin=%E5%8F%B0%E4%B8%AD%E5%B8%82&amp;destination=%E8%8A%B1%E8%93%AE%E5%85%AC%E6%AD%A3%E5%8C%85%E5%AD%90%E5%BA%97&amp;destination_place_id=ChIJFYmlucGfaDQRLdMuqxc6mJA&amp;waypoints=%E9%97%9C%E8%A5%BF%E6%9C%8D%E5%8B%99%E5%8D%80%20%E5%9C%8B%E9%81%933%E8%99%9F%7C%E5%8F%B0%E6%B3%A5DAKA%E5%9C%92%E5%8D%80&amp;waypoint_place_ids=ChIJAQAAAEA5aDQRE8JuCTjMqOY%7CChIJ-7jcuiXTZzQR-bZWHoWF8IQ" target="_blank" rel="noopener noreferrer">🗺️ 去程全路線（含兩個休息站）</a></span></div></li><li><span class="tp">約 08:15</span><div><b>休息站 ① 關西服務區</b><small>國道 3 號 76K，轉國道 5 號前停 20 分鐘；24 小時，有廁所、便利商店、小吃、加油站</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%97%9C%E8%A5%BF%E6%9C%8D%E5%8B%99%E5%8D%80%20%E5%9C%8B%E9%81%933%E8%99%9F&amp;query_place_id=ChIJAQAAAEA5aDQRE8JuCTjMqOY" target="_blank" rel="noopener noreferrer" aria-label="關西服務區 國道3號 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E9%97%9C%E8%A5%BF%E6%9C%8D%E5%8B%99%E5%8D%80%20%E5%9C%8B%E9%81%933%E8%99%9F&amp;destination_place_id=ChIJAQAAAEA5aDQRE8JuCTjMqOY&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 關西服務區 國道3號">🧭 導航</a></span></div></li><li><span class="tp">約 11:30</span><div><b>休息站 ② 台泥DAKA園區</b><small>蘇花改和平段，停 30 分鐘；有星巴克、7-11、DAKA 市集。國 5 塞車就會更晚到</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E6%B3%A5DAKA%E5%9C%92%E5%8D%80&amp;query_place_id=ChIJ-7jcuiXTZzQR-bZWHoWF8IQ" target="_blank" rel="noopener noreferrer" aria-label="台泥DAKA園區 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E5%8F%B0%E6%B3%A5DAKA%E5%9C%92%E5%8D%80&amp;destination_place_id=ChIJ-7jcuiXTZzQR-bZWHoWF8IQ&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 台泥DAKA園區">🧭 導航</a></span></div></li><li><span class="tp">約 13:00</span><div><b>公正包子 午餐</b><small>小籠包、蒸餃，現金；9:20–21:20</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E5%85%AC%E6%AD%A3%E5%8C%85%E5%AD%90%E5%BA%97&amp;query_place_id=ChIJFYmlucGfaDQRLdMuqxc6mJA" target="_blank" rel="noopener noreferrer" aria-label="花蓮公正包子店 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%8A%B1%E8%93%AE%E5%85%AC%E6%AD%A3%E5%8C%85%E5%AD%90%E5%BA%97&amp;destination_place_id=ChIJFYmlucGfaDQRLdMuqxc6mJA&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 花蓮公正包子店">🧭 導航</a></span></div></li><li><span class="tp">約 14:00</span><div><b>福容大飯店 放行李</b><small>免費停車，車停好就不用再找位子</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%AE%B9%E5%A4%A7%E9%A3%AF%E5%BA%97%20%E8%8A%B1%E8%93%AE&amp;query_place_id=ChIJn-ffNoEgZjQRfvK_PvhfnRE" target="_blank" rel="noopener noreferrer" aria-label="福容大飯店 花蓮 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E7%A6%8F%E5%AE%B9%E5%A4%A7%E9%A3%AF%E5%BA%97%20%E8%8A%B1%E8%93%AE&amp;destination_place_id=ChIJn-ffNoEgZjQRfvK_PvhfnRE&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 福容大飯店 花蓮">🧭 導航</a></span></div></li><li><span class="tp">約 14:45</span><div><b>松園別館</b><small>百年松樹下散步、二樓看海；9:00–18:00，要門票</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E5%9C%92%E5%88%A5%E9%A4%A8%20%E8%8A%B1%E8%93%AE" target="_blank" rel="noopener noreferrer" aria-label="松園別館 花蓮 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E6%9D%BE%E5%9C%92%E5%88%A5%E9%A4%A8%20%E8%8A%B1%E8%93%AE&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 松園別館 花蓮">🧭 導航</a></span></div></li><li><span class="tp">16:00</span><div><b>七星潭</b><small>石頭海灘吹海風，等天色變暗</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%83%E6%98%9F%E6%BD%AD%20%E8%8A%B1%E8%93%AE" target="_blank" rel="noopener noreferrer" aria-label="七星潭 花蓮 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E4%B8%83%E6%98%9F%E6%BD%AD%20%E8%8A%B1%E8%93%AE&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 七星潭 花蓮">🧭 導航</a></span></div></li><li><span class="tp">約 17:30</span><div><b>玉里橋頭臭豆腐 花蓮店 <span class="must">必吃</span></b><small>你清單裡的臭豆腐，酥脆配泡菜、九層塔；和平路 55 號，每天 11:00–18:30，晚了會打烊。吃完走過去就是夜市</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E9%87%8C%E6%A9%8B%E9%A0%AD%E8%87%AD%E8%B1%86%E8%85%90-%E8%8A%B1%E8%93%AE%E5%BA%97&amp;query_place_id=ChIJaZKHNbyhaDQRh6_N1baLX6Q" target="_blank" rel="noopener noreferrer" aria-label="玉里橋頭臭豆腐 花蓮店 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E7%8E%89%E9%87%8C%E6%A9%8B%E9%A0%AD%E8%87%AD%E8%B1%86%E8%85%90-%E8%8A%B1%E8%93%AE%E5%BA%97&amp;destination_place_id=ChIJaZKHNbyhaDQRh6_N1baLX6Q&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 玉里橋頭臭豆腐 花蓮店">🧭 導航</a></span></div></li><li><span class="tp">18:30</span><div><b>東大門夜市 晚餐</b><small>邊走邊吃，多帶現金</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E5%A4%A7%E9%96%80%E5%A4%9C%E5%B8%82%20%E8%8A%B1%E8%93%AE" target="_blank" rel="noopener noreferrer" aria-label="東大門夜市 花蓮 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E6%9D%B1%E5%A4%A7%E9%96%80%E5%A4%9C%E5%B8%82%20%E8%8A%B1%E8%93%AE&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 東大門夜市 花蓮">🧭 導航</a></span></div></li></ol><p class="note gold">⚠️ <b>12/25 別停石碇服務區：</b>當天 0–12 時石碇南向入口封閉（改大客車專用），服務區和交流道共用動線，小客車停進去可能開不回國道 5 號往宜蘭。臨時想上廁所，先停國道 3 號北上 25K 的木柵休息站（只有廁所和約 10 個車位）；過了雪隧就停國道 5 號終點的蘇澳服務區。</p><div class="links"><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E6%9C%A8%E6%9F%B5%E4%BC%91%E6%81%AF%E7%AB%99%20%E5%9C%8B%E9%81%933%E8%99%9F%E5%8C%97%E4%B8%8A&amp;destination_place_id=ChIJPTMhbdoBaDQRRfquVUdxC64&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer">🚻 木柵休息站 導航 ↗</a><a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%98%87%E6%BE%B3%E6%9C%8D%E5%8B%99%E5%8D%80%20%E5%9C%8B%E9%81%935%E8%99%9F&amp;destination_place_id=ChIJsfCXo5_pZzQRVmw_iBUqVC4&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer">🛟 蘇澳服務區 導航 ↗</a></div><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-hl-2"><div class="day-head"><span class="dnum">Day 2</span><b>12/26（六）</b><span>鯉魚潭、星巴克、液香扁食、瑞穗泡湯</span></div><ol class="tl"><li><span class="tp">08:00</span><div><b>飯店早餐</b><small>含 2 人早餐</small></div></li><li><span class="tp">09:30</span><div><b>鯉魚潭</b><small>開車約 30 分鐘；環湖散步或踩天鵝船</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AF%89%E9%AD%9A%E6%BD%AD%20%E8%8A%B1%E8%93%AE%E5%A3%BD%E8%B1%90&amp;query_place_id=ChIJ3eVHa7SjaDQR1K-MKuWZ5S4" target="_blank" rel="noopener noreferrer" aria-label="鯉魚潭 花蓮壽豐 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E9%AF%89%E9%AD%9A%E6%BD%AD%20%E8%8A%B1%E8%93%AE%E5%A3%BD%E8%B1%90&amp;destination_place_id=ChIJ3eVHa7SjaDQR1K-MKuWZ5S4&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 鯉魚潭 花蓮壽豐">🧭 導航</a></span></div></li><li><span class="tp">約 11:20</span><div><b>貨櫃屋星巴克（洄瀾門市）</b><small>貨櫃疊起來的造型店，拍照喝咖啡；吉安鄉南濱路一段 505 號，每天 8:30–19:30</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%98%9F%E5%B7%B4%E5%85%8B%20%E6%B4%84%E7%80%BE%E9%96%80%E5%B8%82&amp;query_place_id=ChIJhwLjy1-haDQR8eRjHJiqUM0" target="_blank" rel="noopener noreferrer" aria-label="貨櫃屋星巴克 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E6%98%9F%E5%B7%B4%E5%85%8B%20%E6%B4%84%E7%80%BE%E9%96%80%E5%B8%82&amp;destination_place_id=ChIJhwLjy1-haDQR8eRjHJiqUM0&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 貨櫃屋星巴克">🧭 導航</a></span></div></li><li><span class="tp">約 12:00</span><div><b>液香扁食 午餐 <span class="must">必吃</span></b><small>只賣扁食湯的 70 年老店；信義街 42 號，週一到六 9:30–13:30，週日休，所以排今天。常排隊，遊覽車團多，早點到</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B6%B2%E9%A6%99%E6%89%81%E9%A3%9F&amp;query_place_id=ChIJsUKgr8CfaDQR-A_KezwH7sw" target="_blank" rel="noopener noreferrer" aria-label="液香扁食 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E6%B6%B2%E9%A6%99%E6%89%81%E9%A3%9F&amp;destination_place_id=ChIJsUKgr8CfaDQR-A_KezwH7sw&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 液香扁食">🧭 導航</a></span></div></li><li><span class="tp">13:00</span><div><b>花蓮文創園區 逛逛</b><small>老酒廠改建，有小店和咖啡，逛 30 分鐘左右；10:00–18:00，週一休</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E5%9C%92%E5%8D%80" target="_blank" rel="noopener noreferrer" aria-label="花蓮文化創意產業園區 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%8A%B1%E8%93%AE%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E5%9C%92%E5%8D%80&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 花蓮文化創意產業園區">🧭 導航</a></span></div></li><li><span class="tp">13:40</span><div><b>老牌炸蛋蔥油餅</b><small>外帶到車上當點心，現金；12:30–18:30，常要排隊</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%80%81%E7%89%8C%E7%82%B8%E8%9B%8B%E8%94%A5%E6%B2%B9%E9%A4%85%20%E8%8A%B1%E8%93%AE&amp;query_place_id=ChIJrdu-XsefaDQRujTQ9PvebSU" target="_blank" rel="noopener noreferrer" aria-label="老牌炸蛋蔥油餅 花蓮 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%80%81%E7%89%8C%E7%82%B8%E8%9B%8B%E8%94%A5%E6%B2%B9%E9%A4%85%20%E8%8A%B1%E8%93%AE&amp;destination_place_id=ChIJrdu-XsefaDQRujTQ9PvebSU&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 老牌炸蛋蔥油餅 花蓮">🧭 導航</a></span></div></li><li><span class="tp">約 14:00</span><div><b>開車往瑞穗</b><small>走台 9 線往南，約 1 小時 15 分（估計）</small></div></li><li><span class="tp">約 15:15</span><div><b>虎爺溫泉 泡湯 ♨️</b><small>瑞穗的碳酸鐵泉，金黃色的湯；有湯屋和大眾 SPA 館。不住宿泡湯的價格和時段官網沒寫，出發前先打 03-887-5505 問、順便預約湯屋</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%99%8E%E7%88%BA%E6%BA%AB%E6%B3%89%E6%B8%A1%E5%81%87%E8%8E%8A%E5%9C%92&amp;query_place_id=ChIJ7-TDEFZPbzQRPMiAPRxjEh4" target="_blank" rel="noopener noreferrer" aria-label="虎爺溫泉渡假莊園 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%99%8E%E7%88%BA%E6%BA%AB%E6%B3%89%E6%B8%A1%E5%81%87%E8%8E%8A%E5%9C%92&amp;destination_place_id=ChIJ7-TDEFZPbzQRPMiAPRxjEh4&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 虎爺溫泉渡假莊園">🧭 導航</a></span></div></li><li><span class="tp">約 17:00</span><div><b>開回花蓮</b><small>約 1 小時 15 分（估計），回福容放東西再出門吃飯</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%AE%B9%E5%A4%A7%E9%A3%AF%E5%BA%97%20%E8%8A%B1%E8%93%AE&amp;query_place_id=ChIJn-ffNoEgZjQRfvK_PvhfnRE" target="_blank" rel="noopener noreferrer" aria-label="福容大飯店 花蓮 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E7%A6%8F%E5%AE%B9%E5%A4%A7%E9%A3%AF%E5%BA%97%20%E8%8A%B1%E8%93%AE&amp;destination_place_id=ChIJn-ffNoEgZjQRfvK_PvhfnRE&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 福容大飯店 花蓮">🧭 導航</a></span></div></li><li><span class="tp">18:30</span><div><b>晚餐自由選</b><small>市區餐廳，或再逛一次夜市</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-hl-3"><div class="day-head"><span class="dnum">Day 3</span><b>12/27（日）</b><span>早點出發：剝皮辣椒、扁食，13 點前過蘇澳</span></div><ol class="tl"><li><span class="tp">08:00</span><div><b>飯店早餐、退房</b></div></li><li><span class="tp">10:00</span><div><b>花崗山剝皮辣椒 伴手禮 <span class="must">必買</span></b><small>一開門就去，可以試吃，買回家冷藏；花崗街 44 巷 3 號，每天 10:00–20:00，也能請店家宅配</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E5%B4%97%E5%B1%B1%E5%89%9D%E7%9A%AE%E8%BE%A3%E6%A4%92&amp;query_place_id=ChIJD4kSYcKfaDQRrrFIn6kfJok" target="_blank" rel="noopener noreferrer" aria-label="花崗山剝皮辣椒 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%8A%B1%E5%B4%97%E5%B1%B1%E5%89%9D%E7%9A%AE%E8%BE%A3%E6%A4%92&amp;destination_place_id=ChIJD4kSYcKfaDQRrrFIn6kfJok&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 花崗山剝皮辣椒">🧭 導航</a></span></div></li><li><span class="tp">10:30</span><div><b>花蓮香扁食 <span class="must">必吃</span></b><small>開門就吃，第二家扁食，點紅油抄手比一比；中山路 347-1 號，週日 10:30–15:00（週二三休）</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E9%A6%99%E6%89%81%E9%A3%9F&amp;query_place_id=ChIJ0WUwsMCfaDQRUv6USZWMO2k" target="_blank" rel="noopener noreferrer" aria-label="花蓮香扁食 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%8A%B1%E8%93%AE%E9%A6%99%E6%89%81%E9%A3%9F&amp;destination_place_id=ChIJ0WUwsMCfaDQRUv6USZWMO2k&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 花蓮香扁食">🧭 導航</a></span></div></li><li><span class="tp">約 11:00</span><div><b>往北出發</b><small>走蘇花改，一定要在 13:00 前過蘇澳的國 5 入口；正常約 1.5–2 小時（估計），連假可能更久，能早就早</small></div></li><li><span class="tp">13:00 前</span><div><b>蘇澳上國 5 北上</b><small>過了 13:00，2 個人的車就不能從蘇澳上國 5</small></div></li><li><span class="tp">傍晚</span><div><b>回到台中</b><small>收假日北上車多，視國 5、國 3 路況</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E4%B8%AD%E5%B8%82" target="_blank" rel="noopener noreferrer" aria-label="台中市 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E5%8F%B0%E4%B8%AD%E5%B8%82&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 台中市">🧭 導航</a></span></div></li></ol><p class="note gold">⚠️ <b>12/27 國 5 北上高乘載：</b>13:00–18:00 國 5 蘇澳、羅東、宜蘭、頭城北向入口只讓 3 人以上（含駕駛）的小客車上。蘇花改開到底接的就是蘇澳入口，所以這天早點走、13:00 前過蘇澳。萬一 11:15 還沒出發，可能趕不上，就改成在花蓮多待一下、18:00 後再上國 5。鹹湯圓和清水斷崖這次先不去。來源：高公局 115/11/25 公告。</p><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article></div><p class="note plain">太魯閣峽谷內的砂卡礑、燕子口 2024 地震後還在重建，所以沒排進去。</p></div><div class="ppanel" role="tabpanel" id="plan-sm" aria-labelledby="tab-sm" hidden><p class="hint">住 <b>英涵渡假飯店</b>（<a href="#d-sm">看飯店與價格</a>）。跳到：<span class="daynav"><a href="#plan-sm-1">Day 1</a><a href="#plan-sm-2">Day 2</a><a href="#plan-sm-3">Day 3</a></span></p><div class="days"><article class="day" id="plan-sm-1"><div class="day-head"><span class="dnum">Day 1</span><b>12/25（五）</b><span>看湖、纜車、九族</span></div><ol class="tl"><li><span class="tp">10:00</span><div><b>台中出發</b><small>國道 6，約 1.5 小時</small></div></li><li><span class="tp">11:30</span><div><b>向山遊客中心</b><small>清水模建築＋看湖拍照；9:00–17:00，免費停車</small></div></li><li><span class="tp">12:30</span><div><b>伊達邵老街 午餐</b><small>小吃一路吃，記得買古早味紅茶冰</small></div></li><li><span class="tp">14:00</span><div><b>日月潭纜車＋九族文化村</b><small>纜車平日 10:30–16:00；九族平日 9:30–17:00</small></div></li><li><span class="tp">17:00</span><div><b>英涵入住</b><small>頂樓泳池泡一下</small></div></li><li><span class="tp">18:30</span><div><b>伊達邵 晚餐</b><small>飯店走路就到老街</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-sm-2"><div class="day-head"><span class="dnum">Day 2</span><b>12/26（六）</b><span>搭船、騎腳踏車、文武廟</span></div><ol class="tl"><li><span class="tp">08:00</span><div><b>飯店早餐</b><small>含 2 人早餐</small></div></li><li><span class="tp">09:00</span><div><b>伊達邵碼頭 搭遊湖船</b><small>坐到水社碼頭</small></div></li><li><span class="tp">10:30</span><div><b>向山自行車道</b><small>從水社騎到向山，沿湖最漂亮的一段</small></div></li><li><span class="tp">12:30</span><div><b>水社 午餐</b><small>碼頭周邊自由選</small></div></li><li><span class="tp">14:30</span><div><b>文武廟</b><small>階梯上去看整片湖；8:00–20:00</small></div></li><li><span class="tp">16:30</span><div><b>回飯店</b><small>泳池、休息</small></div></li><li><span class="tp">18:30</span><div><b>伊達邵 晚餐＋碼頭散步</b></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-sm-3"><div class="day-head"><span class="dnum">Day 3</span><b>12/27（日）</b><span>紅茶、埔里慢慢晃回家</span></div><ol class="tl"><li><span class="tp">08:00</span><div><b>飯店早餐、退房</b></div></li><li><span class="tp">10:00</span><div><b>日月潭紅茶館（廖鄉長紅茶故事館）</b><small>試喝紅茶、買伴手禮；週日 9:00–18:00</small></div></li><li><span class="tp">11:30</span><div><b>埔里 金都餐廳 午餐</b><small>建議先訂位；11:00–14:30，週二休</small></div></li><li><span class="tp">13:30</span><div><b>紙教堂</b><small>週三、週四休；週日 9:30–17:00，現金</small></div></li><li><span class="tp">15:00</span><div><b>埔里酒廠</b><small>紹興香腸、酒冰棒；週日 9:00–17:30</small></div></li><li><span class="tp">16:30</span><div><b>回台中</b><small>約 1 小時</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article></div></div><div class="ppanel" role="tabpanel" id="plan-tn" aria-labelledby="tab-tn" hidden><p class="hint">住 <b>泊川飯店</b>（<a href="#d-tn">看飯店與價格</a>）。跳到：<span class="daynav"><a href="#plan-tn-1">Day 1</a><a href="#plan-tn-2">Day 2</a><a href="#plan-tn-3">Day 3</a></span></p><div class="days"><article class="day" id="plan-tn-1"><div class="day-head"><span class="dnum">Day 1</span><b>12/25（五）</b><span>老城區吃吃逛逛</span></div><ol class="tl"><li><span class="tp">09:00</span><div><b>台中出發</b><small>國道 1 或國道 3，約 2 小時</small></div></li><li><span class="tp">11:30</span><div><b>度小月 中正旗艦店 午餐</b><small>擔仔麵、蝦捲；11:00–14:20，建議訂位</small></div></li><li><span class="tp">13:00</span><div><b>林百貨</b><small>老百貨＋頂樓；11:00–21:00</small></div></li><li><span class="tp">14:30</span><div><b>蜷尾家甘味處 霜淇淋</b><small>每天只有兩種口味，現金</small></div></li><li><span class="tp">15:30</span><div><b>赤崁樓</b><small>8:30–21:00</small></div></li><li><span class="tp">16:30</span><div><b>泊川入住</b><small>16:00 後入住；停車先打電話問飯店</small></div></li><li><span class="tp">18:30</span><div><b>花園夜市</b><small>週四到週日 17:00–24:00，現金</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-tn-2"><div class="day-head"><span class="dnum">Day 2</span><b>12/26（六）</b><span>安平一整天、看夕陽</span></div><ol class="tl"><li><span class="tp">07:30</span><div><b>阿堂鹹粥 早餐</b><small>6:00–13:00，週二休，現金</small></div></li><li><span class="tp">09:30</span><div><b>安平古堡＋安平樹屋</b><small>古堡 8:30–17:10；樹屋 8:30–17:30</small></div></li><li><span class="tp">12:00</span><div><b>周氏蝦捲 午餐＋安平老街</b><small>10:00–21:00</small></div></li><li><span class="tp">14:00</span><div><b>四草綠色隧道</b><small>搭竹筏約 30 分鐘；8:00–16:00，現金</small></div></li><li><span class="tp">16:30</span><div><b>漁光島</b><small>沙灘看夕陽</small></div></li><li><span class="tp">18:30</span><div><b>神農街 晚上散步</b><small>紅燈籠老街，附近找晚餐</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-tn-3"><div class="day-head"><span class="dnum">Day 3</span><b>12/27（日）</b><span>早午餐、奇美博物館</span></div><ol class="tl"><li><span class="tp">09:00</span><div><b>國華街、永樂市場 早午餐</b><small>小吃攤多，看當天哪幾攤有開</small></div></li><li><span class="tp">10:45</span><div><b>退房</b><small>11:00 前</small></div></li><li><span class="tp">11:30</span><div><b>奇美博物館</b><small>建議先買票；9:30–17:30，週三休</small></div></li><li><span class="tp">15:30</span><div><b>回台中</b><small>約 2 小時</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article></div></div>
-  </section>
-
-    <section class="block" id="old" aria-labelledby="old-h">
-    <h2 id="old-h">📦 原本的 12/24 六案（12/24–12/26 舊價格，供參考）</h2>
-    <p class="hint">以下是 12/12 09:03 查的 12/24 出發價格，不是 12/25 的價格；這裡的價格是 2 人 2 晚含稅總價，海外三案另含台中往返桃園機場客運。海外三案要搭飛機，<span class="warn">不符合開車方案</span>。</p>
-  </section>
-
-  <div class="picks" aria-label="快速結論">
-    <a class="pick" href="#sunmoon"><small>最省錢</small><b>日月潭</b> <em>8,993 元</em></a>
-    <a class="pick" href="#hualien"><small>住宿評價最高</small><b>花蓮</b> <em>9.2 分</em></a>
-    <a class="pick" href="#sunmoon"><small>離台中最近</small><b>日月潭</b> <em>開車約 1.5 小時</em></a>
-    <a class="pick" href="#okinawa"><small>海外最低總價（含機場客運）</small><b>沖繩</b> <em>23,769 元起</em></a>
-  </div>
-
-  <div class="controls">
-    <span class="label">篩選</span>
-    <button class="chip" data-filter="all" aria-pressed="true">全部六案</button>
-    <button class="chip" data-filter="domestic" aria-pressed="false">國內</button>
-    <button class="chip" data-filter="overseas" aria-pressed="false">海外</button>
-    <button class="chip" data-filter="freecancel" aria-pressed="false">住宿可免費取消</button>
-    <button class="chip" data-filter="fav" aria-pressed="false">❤️ 我的收藏</button>
-    <span class="spacer"></span>
-    <label class="label" for="budget">預算</label>
-    <select id="budget">
-      <option value="0">不限</option>
-      <option value="10000">1 萬元內</option>
-      <option value="25000">2.5 萬元內</option>
-    </select>
-    <label class="label" for="sort">排序</label>
-    <select id="sort">
-      <option value="default">預設順序</option>
-      <option value="price">總價低 → 高（海外含機場客運）</option>
-      <option value="rating">評價高 → 低</option>
-    </select>
-  </div>
-
-  <div class="grid" id="options">
-    <p class="empty" id="empty" hidden>沒有符合條件的方案，換個篩選看看。</p>
-
-    <!-- 日月潭 -->
-    <article class="card" id="sunmoon" data-kind="domestic" data-freecancel="1" data-price="8993" data-rating="8.3" data-key="sunmoon" data-order="1">
-      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🏞️</span>日月潭</div><div class="head-right"><span class="tag nope">12/25 起客滿</span><button class="fav" data-fav="sunmoon" aria-pressed="false" aria-label="收藏日月潭">♡</button></div></div>
-      <p class="hotel">The Crystal Sun Moon Lake · 評價 <span class="rating">8.3</span></p>
-      <div class="price-row"><span class="price">8,993 <small>元 / 2 人</small></span></div>
-      <div class="bar" aria-hidden="true"><i style="width:30%"></i></div>
-      <p class="breakdown">住宿 2 晚 <b>8,993 元</b>（無機票）</p>
-      <button class="more" aria-expanded="false" aria-controls="d-sunmoon" data-label="▾ 展開交通、取消與早餐細節">▾ 展開交通、取消與早餐細節</button>
-      <div class="details" id="d-sunmoon" hidden>
-      <dl>
-        <div class="row"><dt>台中出發</dt><dd>開車約 <b>1.5 小時</b>，六案中最近</dd></div>
-        <div class="row"><dt>免費取消</dt><dd><span class="ok">可免費取消</span>，截止日於訂房頁確認</dd></div>
-        <div class="row"><dt>早餐</dt><dd>未標示，訂房頁確認</dd></div>
-      </dl>
-      </div>
-      <p class="note plain">不用趕飛機、不用早起，兩天都是完整假期；總價也是六案最低。</p>
-    
-      <p class="links-title">🔗 相關網站</p>
-      <div class="links"><a class="main" href="https://www.agoda.com/the-crystal-resort-sun-moon-lake/hotel/nantou-tw.html" target="_blank" rel="noopener noreferrer">🏨 Agoda 訂房頁 ↗</a></div>
-      <a class="back" href="#home">↑ 回總覽</a>
-    </article>
-
-    <!-- 台南 -->
-    <article class="card" id="tainan" data-kind="domestic" data-freecancel="1" data-price="10285" data-rating="8.4" data-key="tainan" data-order="2">
-      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🏯</span>台南</div><div class="head-right"><span class="tag">國內 · 開車</span><button class="fav" data-fav="tainan" aria-pressed="false" aria-label="收藏台南">♡</button></div></div>
-      <p class="hotel">Bo Chuan Hotel · 評價 <span class="rating">8.4</span></p>
-      <div class="price-row"><span class="price">10,285 <small>元 / 2 人</small></span>
-        <span class="delta up">較 12/11 漲 1,105 元</span></div>
-      <div class="bar" aria-hidden="true"><i style="width:34%"></i></div>
-      <p class="breakdown">住宿 2 晚 <b>10,285 元</b>（12/11 為 9,180 元）</p>
-      <button class="more" aria-expanded="false" aria-controls="d-tainan" data-label="▾ 展開交通、取消與早餐細節">▾ 展開交通、取消與早餐細節</button>
-      <div class="details" id="d-tainan" hidden>
-      <dl>
-        <div class="row"><dt>台中出發</dt><dd>開車約 <b>2 小時</b></dd></div>
-        <div class="row"><dt>免費取消</dt><dd><span class="ok">可免費取消</span>，截止日於訂房頁確認</dd></div>
-        <div class="row"><dt>早餐</dt><dd>未標示，訂房頁確認</dd></div>
-      </dl>
-      </div>
-      <p class="note gold">一天之內漲了 1,105 元，是國內三案中漲幅最明顯的，決定要快。</p>
-    
-      <p class="links-title">🔗 相關網站</p>
-      <div class="links"><a class="main" href="https://www.agoda.com/en-nz/h21790081/hotel/chiayi-tw.html" target="_blank" rel="noopener noreferrer">🏨 Agoda 訂房頁 ↗</a><a href="https://www.trip.com/hotels/tainan-hotel-detail-132613092/bo-chuan-hotel/" target="_blank" rel="noopener noreferrer">🏨 Trip.com 飯店頁 ↗</a></div>
-      <a class="back" href="#home">↑ 回總覽</a>
-    </article>
-
-    <!-- 花蓮 -->
-    <article class="card" id="hualien" data-kind="domestic" data-freecancel="1" data-price="9152" data-rating="9.2" data-key="hualien" data-order="3">
-      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🌊</span>花蓮</div><div class="head-right"><span class="tag">國內 · 開車／火車</span><button class="fav" data-fav="hualien" aria-pressed="false" aria-label="收藏花蓮">♡</button></div></div>
-      <p class="hotel">Kindness Hotel Hualien · 評價 <span class="rating">9.2</span></p>
-      <div class="price-row"><span class="price">9,152 <small>元 / 2 人</small></span></div>
-      <div class="bar" aria-hidden="true"><i style="width:30%"></i></div>
-      <p class="breakdown">住宿 2 晚 <b>9,152 元</b>，<b>含早餐</b></p>
-      <button class="more" aria-expanded="false" aria-controls="d-hualien" data-label="▾ 展開交通、取消與早餐細節">▾ 展開交通、取消與早餐細節</button>
-      <div class="details" id="d-hualien" hidden>
-      <dl>
-        <div class="row"><dt>台中出發</dt><dd>開車約 <b>5 小時以上</b>（中橫未全通）；火車約 <b>4 小時</b></dd></div>
-        <div class="row"><dt>免費取消</dt><dd><span class="ok">可免費取消至 2026-12-22</span></dd></div>
-        <div class="row"><dt>早餐</dt><dd><span class="ok">已包含</span></dd></div>
-      </dl>
-      </div>
-      <p class="note plain">評價六案最高、含早餐、取消期限最明確；代價是移動時間最長，火車可免開長途。</p>
-    
-      <p class="links-title">🔗 相關網站</p>
-      <div class="links"><a class="main" href="https://www.agoda.com/kindness-hotel-hualien/hotel/hualien-tw.html" target="_blank" rel="noopener noreferrer">🏨 Agoda 訂房頁 ↗</a></div>
-      <a class="back" href="#home">↑ 回總覽</a>
-    </article>
-
-    <!-- 沖繩 -->
-    <article class="card" data-kind="overseas" data-freecancel="1" data-price="23769" data-rating="8.8" data-key="okinawa" data-order="4" id="okinawa">
-      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🌺</span>沖繩</div><div class="head-right"><span class="tag nope">不符合開車方案</span><span class="tag">海外 · 虎航</span><button class="fav" data-fav="okinawa" aria-pressed="false" aria-label="收藏沖繩">♡</button></div></div>
-      <p class="hotel">Daiwa Roynet Hotel 那霸國際通 · 評價 <span class="rating">8.8</span></p>
-      <div class="price-row"><span class="price range" id="oki-price">23,769–23,977 <small>元 / 2 人（含機場客運）</small></span>
-        <span class="delta up">機票較 12/11 漲 1,096 元</span></div>
-      <div class="bar" aria-hidden="true"><i id="oki-bar" style="width:76%"></i></div>
-      <p class="breakdown">原總價 <b id="oki-original">22,397 元</b>（機票 <b id="oki-ticket">17,930 元</b> ＋ 住宿 2 晚 <b>4,467 元</b>，禁菸房）</p>
-      
-      <div class="toggle" role="group" aria-label="沖繩回程時間">
-        <button id="oki-early" aria-pressed="true">12/26 09:45 回</button>
-        <button id="oki-late" aria-pressed="false">12/26 19:30 回（+1,523）</button>
-      </div>
-      <button class="more" aria-expanded="false" aria-controls="d-okinawa" data-label="▾ 展開航班、交通與取消細節">▾ 展開航班、交通與取消細節</button>
-      <div class="details" id="d-okinawa" hidden>
-      <div class="transport">
-        <div class="transport-head">機場交通 · 台中往返桃園機場（2 人來回）</div>
-        <div class="t-row"><span>直達客運</span><b>約 1,372–1,580 元</b><span class="t-time">約 2 小時 10 分</span></div>
-        <div class="t-row"><span>高鐵＋機捷</span><b>約 2,220–2,300 元</b><span class="t-time">約 75–90 分鐘</span></div>
-        <div class="t-total"><span>加客運後總價</span><b id="oki-total">約 23,769–23,977 元</b></div>
-      </div>
-      <dl>
-        <div class="row"><dt>航班</dt><dd>12/24 <b>18:20</b> 出發；回程 <b id="oki-return">12/26 09:45</b></dd></div>
-        <div class="row"><dt>台中出發</dt><dd>先到桃園機場（交通見上方），飛行約 <b>1 小時 20 分</b></dd></div>
-        <div class="row"><dt>免費取消</dt><dd>住宿<span class="ok">可免費取消至 2026-12-19</span>；機票取消條件另確認</dd></div>
-      </dl>
-      </div>
-      <p class="note plain" id="oki-note">早回版只有 12/25 是完整一天；改晚回原總價多 1,523 元，換回 12/26 白天。</p>
-    
-      <p class="links-title">🔗 相關網站</p>
-      <div class="links"><a class="main" href="https://www.agoda.com/daiwa-roynet-hotel-naha-kokusai-dori/hotel/okinawa-main-island-jp.html" target="_blank" rel="noopener noreferrer">🏨 Agoda 訂房頁 ↗</a><a href="https://www.daiwaroynet.jp/en/naha-kokusaidori/" target="_blank" rel="noopener noreferrer">🏨 飯店官網 ↗</a><a href="https://www.tigerairtw.com/" target="_blank" rel="noopener noreferrer">✈️ 台灣虎航官網 ↗</a></div>
-      <p class="links-title">🚌 台中 ↔ 桃園機場</p>
-      <div class="links"><a href="https://www.ubus.com.tw/" target="_blank" rel="noopener noreferrer">🚌 統聯客運 ↗</a><a href="https://www.kingbus.com.tw/" target="_blank" rel="noopener noreferrer">🚌 國光客運 ↗</a><a href="https://www.thsrc.com.tw/" target="_blank" rel="noopener noreferrer">🚄 台灣高鐵 ↗</a><a href="https://www.tymetro.com.tw/" target="_blank" rel="noopener noreferrer">🚇 桃園機場捷運 ↗</a></div>
-      <a class="back" href="#home">↑ 回總覽</a>
-    </article>
-
-    <!-- 香港 -->
-    <article class="card" id="hongkong" data-kind="overseas" data-freecancel="0" data-price="24664" data-rating="8.3" data-key="hongkong" data-order="5">
-      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">🌃</span>香港</div><div class="head-right"><span class="tag nope">不符合開車方案</span><span class="tag">海外 · 香港快運</span><button class="fav" data-fav="hongkong" aria-pressed="false" aria-label="收藏香港">♡</button></div></div>
-      <p class="hotel">Regala Skycity Hotel · 評價 <span class="rating">8.3</span></p>
-      <div class="price-row"><span class="price range">24,664–24,872 <small>元 / 2 人（含機場客運）</small></span>
-        <span class="delta down">機票較 12/11 便宜 606 元</span></div>
-      <div class="bar" aria-hidden="true"><i style="width:78%"></i></div>
-      <p class="breakdown">原總價 <b>23,292 元</b>（機票 <b>13,146 元</b>，12/11 為 13,752 元 ＋ 住宿 2 晚 <b>10,146 元</b>）</p>
-      <button class="more" aria-expanded="false" aria-controls="d-hongkong" data-label="▾ 展開航班、交通與取消細節">▾ 展開航班、交通與取消細節</button>
-      <div class="details" id="d-hongkong" hidden>
-      <div class="transport">
-        <div class="transport-head">機場交通 · 台中往返桃園機場（2 人來回）</div>
-        <div class="t-row"><span>直達客運</span><b>約 1,372–1,580 元</b><span class="t-time">約 2 小時 10 分</span></div>
-        <div class="t-row"><span>高鐵＋機捷</span><b>約 2,220–2,300 元</b><span class="t-time">約 75–90 分鐘</span></div>
-        <div class="t-total"><span>加客運後總價</span><b>約 24,664–24,872 元</b></div>
-      </div>
-      <dl>
-        <div class="row"><dt>航班</dt><dd>12/24 <b>17:40</b> 出發；12/26 <b>15:00</b> 回</dd></div>
-        <div class="row"><dt>台中出發</dt><dd>先到桃園機場（交通見上方），飛行約 <b>2 小時 5 分</b></dd></div>
-        <div class="row"><dt>免費取消</dt><dd><span class="warn">住宿不可退款</span>，訂了就不能退</dd></div>
-      </dl>
-      </div>
-      <p class="note red">六案中唯一不可退款的住宿；時間安排最完整，但下訂前要確定能成行。</p>
-    
-      <p class="links-title">🔗 相關網站</p>
-      <div class="links"><a class="main" href="https://www.agoda.com/en-nz/regala-skycity-hotel/hotel/hong-kong-hk.html" target="_blank" rel="noopener noreferrer">🏨 Agoda 訂房頁 ↗</a><a href="https://www.hkexpress.com/" target="_blank" rel="noopener noreferrer">✈️ 香港快運官網 ↗</a></div>
-      <p class="links-title">🚌 台中 ↔ 桃園機場</p>
-      <div class="links"><a href="https://www.ubus.com.tw/" target="_blank" rel="noopener noreferrer">🚌 統聯客運 ↗</a><a href="https://www.kingbus.com.tw/" target="_blank" rel="noopener noreferrer">🚌 國光客運 ↗</a><a href="https://www.thsrc.com.tw/" target="_blank" rel="noopener noreferrer">🚄 台灣高鐵 ↗</a><a href="https://www.tymetro.com.tw/" target="_blank" rel="noopener noreferrer">🚇 桃園機場捷運 ↗</a></div>
-      <a class="back" href="#home">↑ 回總覽</a>
-    </article>
-
-    <!-- 廈門 -->
-    <article class="card" id="xiamen" data-kind="overseas" data-freecancel="1" data-price="31449" data-rating="8.7" data-key="xiamen" data-order="6">
-      <div class="card-head"><div class="place"><span class="emoji" aria-hidden="true">⛵</span>廈門</div><div class="head-right"><span class="tag nope">不符合開車方案</span><span class="tag">海外 · 華信</span><button class="fav" data-fav="xiamen" aria-pressed="false" aria-label="收藏廈門">♡</button></div></div>
-      <p class="hotel">Millennium Harbourview Hotel Xiamen · 評價 <span class="rating">8.7</span></p>
-      <div class="price-row"><span class="price range">31,449–31,657 <small>元 / 2 人（含機場客運）</small></span>
-        <span class="delta up">機票較 12/11 漲 2,496 元</span></div>
-      <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
-      <p class="breakdown">原總價 <b>30,077 元</b>（機票 <b>25,410 元</b>，12/11 為 22,914 元 ＋ 住宿 2 晚 <b>4,667 元</b>）</p>
-      <button class="more" aria-expanded="false" aria-controls="d-xiamen" data-label="▾ 展開航班、交通與取消細節">▾ 展開航班、交通與取消細節</button>
-      <div class="details" id="d-xiamen" hidden>
-      <div class="transport">
-        <div class="transport-head">機場交通 · 台中往返桃園機場（2 人來回）</div>
-        <div class="t-row"><span>直達客運</span><b>約 1,372–1,580 元</b><span class="t-time">約 2 小時 10 分</span></div>
-        <div class="t-row"><span>高鐵＋機捷</span><b>約 2,220–2,300 元</b><span class="t-time">約 75–90 分鐘</span></div>
-        <div class="t-total"><span>加客運後總價</span><b>約 31,449–31,657 元</b></div>
-        <p class="t-warn">12/24 是 08:30 班機，高鐵當天早上來不及銜接，需搭凌晨約 4 點的客運從台中出發。</p>
-      </div>
-      <dl>
-        <div class="row"><dt>航班</dt><dd>12/24 <b>08:30</b> 出發；12/26 <b>11:35</b> 回</dd></div>
-        <div class="row"><dt>台中出發</dt><dd>凌晨約 <b>4 點</b>搭客運去桃園機場，飛行約 <b>1 小時 55 分</b></dd></div>
-        <div class="row"><dt>免費取消</dt><dd>住宿<span class="ok">可免費取消</span>，截止日於訂房頁確認；機票取消條件另確認</dd></div>
-        <div class="row"><dt>證件</dt><dd><span class="warn">需有效台胞證</span></dd></div>
-      </dl>
-      </div>
-      <p class="note red">含機場客運後總價最高、機票漲最多，還要凌晨約 4 點從台中搭客運出發；需先確認台胞證有效。</p>
-    
-      <p class="links-title">🔗 相關網站</p>
-      <div class="links"><a class="main" href="https://www.agoda.com/millennium-harbourview-hotel-xiamen/hotel/xiamen-cn.html" target="_blank" rel="noopener noreferrer">🏨 Agoda 訂房頁 ↗</a><a href="https://millenniumhotels.com/en/xiamen/millennium-harbourview-hotel-xiamen/offers" target="_blank" rel="noopener noreferrer">🏨 飯店官網 ↗</a><a href="https://www.mandarin-airlines.com/" target="_blank" rel="noopener noreferrer">✈️ 華信航空官網 ↗</a></div>
-      <p class="links-title">🚌 台中 ↔ 桃園機場</p>
-      <div class="links"><a href="https://www.ubus.com.tw/" target="_blank" rel="noopener noreferrer">🚌 統聯客運 ↗</a><a href="https://www.kingbus.com.tw/" target="_blank" rel="noopener noreferrer">🚌 國光客運 ↗</a><a href="https://www.thsrc.com.tw/" target="_blank" rel="noopener noreferrer">🚄 台灣高鐵 ↗</a><a href="https://www.tymetro.com.tw/" target="_blank" rel="noopener noreferrer">🚇 桃園機場捷運 ↗</a></div>
-      <a class="back" href="#home">↑ 回總覽</a>
-    </article>
-  </div>
-
-
-  <section class="block" id="compare" aria-labelledby="compare-h">
-    <h2 id="compare-h">📊 六案一眼比較</h2>
-    <p class="hint">點任一列跳到該方案卡片。海外三案為含台中往返桃園機場客運的 2 人總價；沖繩以早回版（12/26 09:45）列出。</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>方案</th><th>2 人總價</th><th>評價</th><th>從台中出發</th><th>住宿取消</th></tr></thead>
-        <tbody>
-          <tr data-go="sunmoon"><td><a href="#sunmoon">🏞️ 日月潭</a></td><td class="num">8,993 元</td><td class="num">8.3</td><td>開車約 1.5 小時</td><td>可免費取消</td></tr>
-          <tr data-go="tainan"><td><a href="#tainan">🏯 台南</a></td><td class="num">10,285 元</td><td class="num">8.4</td><td>開車約 2 小時</td><td>可免費取消</td></tr>
-          <tr data-go="hualien"><td><a href="#hualien">🌊 花蓮</a></td><td class="num">9,152 元</td><td class="num">9.2</td><td>開車約 5 小時以上；火車約 4 小時</td><td>可免費取消至 12-22</td></tr>
-          <tr data-go="okinawa"><td><a href="#okinawa">🌺 沖繩</a></td><td class="num">23,769–23,977 元</td><td class="num">8.8</td><td>客運到桃園＋飛約 1 小時 20 分</td><td>可免費取消至 12-19</td></tr>
-          <tr data-go="hongkong"><td><a href="#hongkong">🌃 香港</a></td><td class="num">24,664–24,872 元</td><td class="num">8.3</td><td>客運到桃園＋飛約 2 小時 5 分</td><td><span class="warn">不可退款</span></td></tr>
-          <tr data-go="xiamen"><td><a href="#xiamen">⛵ 廈門</a></td><td class="num">31,449–31,657 元</td><td class="num">8.7</td><td>凌晨約 4 點客運＋飛約 1 小時 55 分</td><td>可免費取消</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="block" id="sites" aria-labelledby="sites-h">
-    <h2 id="sites-h">🔗 航空與交通官網</h2>
-    <p class="hint">都會在新分頁開啟。班次與票價以官網當下為準。</p>
-    <div class="sites">
-      <div class="site"><b>✈️ 航空公司</b><div class="links"><a href="https://www.tigerairtw.com/" target="_blank" rel="noopener noreferrer">台灣虎航（沖繩） ↗</a><a href="https://www.hkexpress.com/" target="_blank" rel="noopener noreferrer">香港快運（香港） ↗</a><a href="https://www.mandarin-airlines.com/" target="_blank" rel="noopener noreferrer">華信航空（廈門） ↗</a></div></div>
-      <div class="site"><b>🚌 台中 ↔ 桃園機場客運</b><div class="links"><a href="https://www.ubus.com.tw/" target="_blank" rel="noopener noreferrer">統聯客運 ↗</a><a href="https://www.kingbus.com.tw/" target="_blank" rel="noopener noreferrer">國光客運 ↗</a></div></div>
-      <div class="site"><b>🚄 高鐵＋機捷</b><div class="links"><a href="https://www.thsrc.com.tw/" target="_blank" rel="noopener noreferrer">台灣高鐵 ↗</a><a href="https://www.tymetro.com.tw/" target="_blank" rel="noopener noreferrer">桃園機場捷運 ↗</a></div></div>
-    </div>
-  </section>
-
-  <section class="block" aria-labelledby="check-h">
-    <h2 id="check-h">✅ 訂房前檢查清單</h2>
-    <p class="hint">花蓮福容已訂房成功；其餘方案保留作比較。點一下就能打勾，會記在這台裝置的瀏覽器裡。</p>
-    <div class="progress"><div class="bar" aria-hidden="true"><i id="check-bar" style="width:0%"></i></div><small id="check-count">已確認 0 / 6</small><button class="linkbtn" id="check-reset">全部清除</button></div>
-    <ul class="check" id="checklist">
-      <li role="checkbox" aria-checked="false" tabindex="0"><b>護照／台胞證有效期</b><span>沖繩、香港查護照效期；廈門需有效台胞證，過期要先辦，來不及就排除廈門。</span></li>
-      <li role="checkbox" aria-checked="false" tabindex="0"><b>免費取消截止日</b><span>沖繩 Daiwa Roynet 可取消至 2026-12-19、花蓮福容已在 Trip.com 訂房，取消規則看訂單；其餘可免費取消者，下訂前在訂房頁確認確切截止日與時間。香港住宿不可退款。</span></li>
-      <li role="checkbox" aria-checked="false" tabindex="0"><b>早餐是否包含</b><span>花蓮已含早餐；其餘五案未標示，訂房頁確認是否加購。</span></li>
-      <li role="checkbox" aria-checked="false" tabindex="0"><b>停車</b><span>英涵、福容都有免費停車；台南泊川要先打給飯店問有沒有車位，沒有就找車站周邊停車場。</span></li>
-      <li role="checkbox" aria-checked="false" tabindex="0"><b>機票行李</b><span>虎航、香港快運、華信確認票價是否含托運行李，廉航加購行李會再加價。</span></li>
-      <li role="checkbox" aria-checked="false" tabindex="0"><b>台中到桃園機場交通</b><span>海外三案都要先到桃園，卡片主價格已含 2 人來回直達客運約 1,372–1,580 元（約 2 小時 10 分）；改搭高鐵＋機捷約 2,220–2,300 元、約 75–90 分鐘。廈門 12/24 是 08:30 班機，高鐵當天早上來不及銜接，需搭凌晨約 4 點客運從台中出發；沖繩、香港傍晚起飛可下午再走。下訂前確認班次時間。</span></li>
-    </ul>
+    <div class="ppanel" role="tabpanel" id="plan-hl" aria-labelledby="tab-hl"><p class="hint">跳到：<span class="daynav"><a href="#plan-hl-1">Day 1</a><a href="#plan-hl-2">Day 2</a><a href="#plan-hl-3">Day 3</a></span></p><div class="days"><article class="day" id="plan-hl-1"><div class="day-head"><span class="dnum">Day 1</span><b></b><span>開車過去、市區看海</span></div><ol class="tl"><li><span class="tp">上午</span><div><b>休息站：台泥DAKA園區</b><small>蘇花改和平段，停 30 分鐘；有星巴克、7-11、DAKA 市集。國 5 塞車就會更晚到</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E6%B3%A5DAKA%E5%9C%92%E5%8D%80&amp;query_place_id=ChIJ-7jcuiXTZzQR-bZWHoWF8IQ" target="_blank" rel="noopener noreferrer" aria-label="台泥DAKA園區 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E5%8F%B0%E6%B3%A5DAKA%E5%9C%92%E5%8D%80&amp;destination_place_id=ChIJ-7jcuiXTZzQR-bZWHoWF8IQ&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 台泥DAKA園區">🧭 導航</a></span></div></li><li><span class="tp">中午</span><div><b>公正包子 午餐</b><small>小籠包、蒸餃，現金；9:20–21:20</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E5%85%AC%E6%AD%A3%E5%8C%85%E5%AD%90%E5%BA%97&amp;query_place_id=ChIJFYmlucGfaDQRLdMuqxc6mJA" target="_blank" rel="noopener noreferrer" aria-label="花蓮公正包子店 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%8A%B1%E8%93%AE%E5%85%AC%E6%AD%A3%E5%8C%85%E5%AD%90%E5%BA%97&amp;destination_place_id=ChIJFYmlucGfaDQRLdMuqxc6mJA&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 花蓮公正包子店">🧭 導航</a></span></div></li><li><span class="tp">下午</span><div><b>飯店放行李</b></div></li><li><span class="tp">下午</span><div><b>松園別館</b><small>百年松樹下散步、二樓看海；9:00–18:00，要門票</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E5%9C%92%E5%88%A5%E9%A4%A8%20%E8%8A%B1%E8%93%AE" target="_blank" rel="noopener noreferrer" aria-label="松園別館 花蓮 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E6%9D%BE%E5%9C%92%E5%88%A5%E9%A4%A8%20%E8%8A%B1%E8%93%AE&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 松園別館 花蓮">🧭 導航</a></span></div></li><li><span class="tp">下午</span><div><b>七星潭</b><small>石頭海灘吹海風，等天色變暗</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%83%E6%98%9F%E6%BD%AD%20%E8%8A%B1%E8%93%AE" target="_blank" rel="noopener noreferrer" aria-label="七星潭 花蓮 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E4%B8%83%E6%98%9F%E6%BD%AD%20%E8%8A%B1%E8%93%AE&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 七星潭 花蓮">🧭 導航</a></span></div></li><li><span class="tp">傍晚</span><div><b>玉里橋頭臭豆腐 花蓮店 <span class="must">必吃</span></b><small>酥脆配泡菜、九層塔；和平路 55 號，11:00–18:30，晚了會打烊。吃完走過去就是夜市</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E9%87%8C%E6%A9%8B%E9%A0%AD%E8%87%AD%E8%B1%86%E8%85%90-%E8%8A%B1%E8%93%AE%E5%BA%97&amp;query_place_id=ChIJaZKHNbyhaDQRh6_N1baLX6Q" target="_blank" rel="noopener noreferrer" aria-label="玉里橋頭臭豆腐 花蓮店 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E7%8E%89%E9%87%8C%E6%A9%8B%E9%A0%AD%E8%87%AD%E8%B1%86%E8%85%90-%E8%8A%B1%E8%93%AE%E5%BA%97&amp;destination_place_id=ChIJaZKHNbyhaDQRh6_N1baLX6Q&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 玉里橋頭臭豆腐 花蓮店">🧭 導航</a></span></div></li><li><span class="tp">晚上</span><div><b>東大門夜市 晚餐</b><small>邊走邊吃，多帶現金</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E5%A4%A7%E9%96%80%E5%A4%9C%E5%B8%82%20%E8%8A%B1%E8%93%AE" target="_blank" rel="noopener noreferrer" aria-label="東大門夜市 花蓮 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E6%9D%B1%E5%A4%A7%E9%96%80%E5%A4%9C%E5%B8%82%20%E8%8A%B1%E8%93%AE&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 東大門夜市 花蓮">🧭 導航</a></span></div></li></ol><p class="note gold">⚠️ 假日前先查高公局的管制公告。</p><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-hl-2"><div class="day-head"><span class="dnum">Day 2</span><b></b><span>鯉魚潭、星巴克、液香扁食、瑞穗泡湯</span></div><ol class="tl"><li><span class="tp">上午</span><div><b>飯店早餐</b></div></li><li><span class="tp">上午</span><div><b>鯉魚潭</b><small>開車約 30 分鐘；環湖散步或踩天鵝船</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AF%89%E9%AD%9A%E6%BD%AD%20%E8%8A%B1%E8%93%AE%E5%A3%BD%E8%B1%90&amp;query_place_id=ChIJ3eVHa7SjaDQR1K-MKuWZ5S4" target="_blank" rel="noopener noreferrer" aria-label="鯉魚潭 花蓮壽豐 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E9%AF%89%E9%AD%9A%E6%BD%AD%20%E8%8A%B1%E8%93%AE%E5%A3%BD%E8%B1%90&amp;destination_place_id=ChIJ3eVHa7SjaDQR1K-MKuWZ5S4&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 鯉魚潭 花蓮壽豐">🧭 導航</a></span></div></li><li><span class="tp">上午</span><div><b>貨櫃屋星巴克（洄瀾門市）</b><small>貨櫃疊起來的造型店，拍照喝咖啡；吉安鄉南濱路一段 505 號，8:30–19:30</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%98%9F%E5%B7%B4%E5%85%8B%20%E6%B4%84%E7%80%BE%E9%96%80%E5%B8%82&amp;query_place_id=ChIJhwLjy1-haDQR8eRjHJiqUM0" target="_blank" rel="noopener noreferrer" aria-label="貨櫃屋星巴克 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E6%98%9F%E5%B7%B4%E5%85%8B%20%E6%B4%84%E7%80%BE%E9%96%80%E5%B8%82&amp;destination_place_id=ChIJhwLjy1-haDQR8eRjHJiqUM0&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 貨櫃屋星巴克">🧭 導航</a></span></div></li><li><span class="tp">中午</span><div><b>液香扁食 午餐 <span class="must">必吃</span></b><small>只賣扁食湯的 70 年老店；信義街 42 號，9:30–13:30，週日休。常排隊，遊覽車團多，早點到</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B6%B2%E9%A6%99%E6%89%81%E9%A3%9F&amp;query_place_id=ChIJsUKgr8CfaDQR-A_KezwH7sw" target="_blank" rel="noopener noreferrer" aria-label="液香扁食 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E6%B6%B2%E9%A6%99%E6%89%81%E9%A3%9F&amp;destination_place_id=ChIJsUKgr8CfaDQR-A_KezwH7sw&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 液香扁食">🧭 導航</a></span></div></li><li><span class="tp">下午</span><div><b>花蓮文創園區 逛逛</b><small>老酒廠改建，有小店和咖啡，逛 30 分鐘左右；10:00–18:00，週一休</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E5%9C%92%E5%8D%80" target="_blank" rel="noopener noreferrer" aria-label="花蓮文化創意產業園區 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%8A%B1%E8%93%AE%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E5%9C%92%E5%8D%80&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 花蓮文化創意產業園區">🧭 導航</a></span></div></li><li><span class="tp">下午</span><div><b>老牌炸蛋蔥油餅</b><small>外帶到車上當點心，現金；12:30–18:30，常要排隊</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%80%81%E7%89%8C%E7%82%B8%E8%9B%8B%E8%94%A5%E6%B2%B9%E9%A4%85%20%E8%8A%B1%E8%93%AE&amp;query_place_id=ChIJrdu-XsefaDQRujTQ9PvebSU" target="_blank" rel="noopener noreferrer" aria-label="老牌炸蛋蔥油餅 花蓮 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%80%81%E7%89%8C%E7%82%B8%E8%9B%8B%E8%94%A5%E6%B2%B9%E9%A4%85%20%E8%8A%B1%E8%93%AE&amp;destination_place_id=ChIJrdu-XsefaDQRujTQ9PvebSU&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 老牌炸蛋蔥油餅 花蓮">🧭 導航</a></span></div></li><li><span class="tp">下午</span><div><b>開車往瑞穗</b><small>走台 9 線往南，約 1 小時 15 分（估計）</small></div></li><li><span class="tp">下午</span><div><b>虎爺溫泉 泡湯 ♨️</b><small>瑞穗的碳酸鐵泉，金黃色的湯；有湯屋和大眾 SPA 館。不住宿泡湯的價格和時段官網沒寫，出發前先打 03-887-5505 問、順便預約湯屋</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%99%8E%E7%88%BA%E6%BA%AB%E6%B3%89%E6%B8%A1%E5%81%87%E8%8E%8A%E5%9C%92&amp;query_place_id=ChIJ7-TDEFZPbzQRPMiAPRxjEh4" target="_blank" rel="noopener noreferrer" aria-label="虎爺溫泉渡假莊園 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%99%8E%E7%88%BA%E6%BA%AB%E6%B3%89%E6%B8%A1%E5%81%87%E8%8E%8A%E5%9C%92&amp;destination_place_id=ChIJ7-TDEFZPbzQRPMiAPRxjEh4&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 虎爺溫泉渡假莊園">🧭 導航</a></span></div></li><li><span class="tp">傍晚</span><div><b>開回花蓮</b><small>約 1 小時 15 分（估計），回飯店放東西再出門吃飯</small></div></li><li><span class="tp">晚上</span><div><b>晚餐自由選</b><small>市區餐廳，或再逛一次夜市</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-hl-3"><div class="day-head"><span class="dnum">Day 3</span><b></b><span>剝皮辣椒、扁食，早點往北</span></div><ol class="tl"><li><span class="tp">上午</span><div><b>飯店早餐</b></div></li><li><span class="tp">上午</span><div><b>花崗山剝皮辣椒 伴手禮 <span class="must">必買</span></b><small>可以試吃，買回家冷藏；花崗街 44 巷 3 號，10:00–20:00，也能請店家宅配</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E5%B4%97%E5%B1%B1%E5%89%9D%E7%9A%AE%E8%BE%A3%E6%A4%92&amp;query_place_id=ChIJD4kSYcKfaDQRrrFIn6kfJok" target="_blank" rel="noopener noreferrer" aria-label="花崗山剝皮辣椒 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%8A%B1%E5%B4%97%E5%B1%B1%E5%89%9D%E7%9A%AE%E8%BE%A3%E6%A4%92&amp;destination_place_id=ChIJD4kSYcKfaDQRrrFIn6kfJok&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 花崗山剝皮辣椒">🧭 導航</a></span></div></li><li><span class="tp">上午</span><div><b>花蓮香扁食 <span class="must">必吃</span></b><small>第二家扁食，點紅油抄手比一比；中山路 347-1 號，10:30–15:00（週二三休）</small><span class="go"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E8%93%AE%E9%A6%99%E6%89%81%E9%A3%9F&amp;query_place_id=ChIJ0WUwsMCfaDQRUv6USZWMO2k" target="_blank" rel="noopener noreferrer" aria-label="花蓮香扁食 地圖">📍 地圖</a><a class="nav" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=driving&amp;destination=%E8%8A%B1%E8%93%AE%E9%A6%99%E6%89%81%E9%A3%9F&amp;destination_place_id=ChIJ0WUwsMCfaDQRUv6USZWMO2k&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="導航到 花蓮香扁食">🧭 導航</a></span></div></li><li><span class="tp">中午</span><div><b>往北到蘇澳</b><small>走蘇花改，約 1.5–2 小時（估計），假日可能更久，能早就早</small></div></li></ol><p class="note gold">⚠️ 假日前先查高公局的管制公告。</p><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article></div><p class="note plain">太魯閣峽谷內的砂卡礑、燕子口 2024 地震後還在重建，所以沒排進去。</p></div><div class="ppanel" role="tabpanel" id="plan-sm" aria-labelledby="tab-sm" hidden><p class="hint">跳到：<span class="daynav"><a href="#plan-sm-1">Day 1</a><a href="#plan-sm-2">Day 2</a><a href="#plan-sm-3">Day 3</a></span></p><div class="days"><article class="day" id="plan-sm-1"><div class="day-head"><span class="dnum">Day 1</span><b></b><span>看湖、纜車、九族</span></div><ol class="tl"><li><span class="tp">上午</span><div><b>向山遊客中心</b><small>清水模建築＋看湖拍照；9:00–17:00，免費停車</small></div></li><li><span class="tp">中午</span><div><b>伊達邵老街 午餐</b><small>小吃一路吃，記得買古早味紅茶冰</small></div></li><li><span class="tp">下午</span><div><b>日月潭纜車＋九族文化村</b><small>纜車約 10:30–16:00；九族約 9:30–17:00（依官網為準）</small></div></li><li><span class="tp">晚上</span><div><b>伊達邵 晚餐</b></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-sm-2"><div class="day-head"><span class="dnum">Day 2</span><b></b><span>搭船、騎腳踏車、文武廟</span></div><ol class="tl"><li><span class="tp">上午</span><div><b>飯店早餐</b></div></li><li><span class="tp">上午</span><div><b>伊達邵碼頭 搭遊湖船</b><small>坐到水社碼頭</small></div></li><li><span class="tp">上午</span><div><b>向山自行車道</b><small>從水社騎到向山，沿湖最漂亮的一段</small></div></li><li><span class="tp">中午</span><div><b>水社 午餐</b><small>碼頭周邊自由選</small></div></li><li><span class="tp">下午</span><div><b>文武廟</b><small>階梯上去看整片湖；8:00–20:00</small></div></li><li><span class="tp">下午</span><div><b>回飯店休息</b></div></li><li><span class="tp">晚上</span><div><b>伊達邵 晚餐＋碼頭散步</b></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-sm-3"><div class="day-head"><span class="dnum">Day 3</span><b></b><span>紅茶、埔里慢慢晃</span></div><ol class="tl"><li><span class="tp">上午</span><div><b>飯店早餐</b></div></li><li><span class="tp">上午</span><div><b>日月潭紅茶館（廖鄉長紅茶故事館）</b><small>試喝紅茶、買伴手禮；9:00–18:00</small></div></li><li><span class="tp">中午</span><div><b>埔里 金都餐廳 午餐</b><small>建議先訂位；11:00–14:30，週二休</small></div></li><li><span class="tp">下午</span><div><b>紙教堂</b><small>9:30–17:00（週三、週四休），現金</small></div></li><li><span class="tp">下午</span><div><b>埔里酒廠</b><small>紹興香腸、酒冰棒；9:00–17:30</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article></div></div><div class="ppanel" role="tabpanel" id="plan-tn" aria-labelledby="tab-tn" hidden><p class="hint">跳到：<span class="daynav"><a href="#plan-tn-1">Day 1</a><a href="#plan-tn-2">Day 2</a><a href="#plan-tn-3">Day 3</a></span></p><div class="days"><article class="day" id="plan-tn-1"><div class="day-head"><span class="dnum">Day 1</span><b></b><span>老城區吃吃逛逛</span></div><ol class="tl"><li><span class="tp">中午</span><div><b>度小月 中正旗艦店 午餐</b><small>擔仔麵、蝦捲；11:00–14:20，建議訂位</small></div></li><li><span class="tp">下午</span><div><b>林百貨</b><small>老百貨＋頂樓；11:00–21:00</small></div></li><li><span class="tp">下午</span><div><b>蜷尾家甘味處 霜淇淋</b><small>口味不固定，現金</small></div></li><li><span class="tp">下午</span><div><b>赤崁樓</b><small>8:30–21:00</small></div></li><li><span class="tp">晚上</span><div><b>花園夜市</b><small>週四到週日 17:00–24:00，現金</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-tn-2"><div class="day-head"><span class="dnum">Day 2</span><b></b><span>安平一整天、看夕陽</span></div><ol class="tl"><li><span class="tp">上午</span><div><b>阿堂鹹粥 早餐</b><small>6:00–13:00，週二休，現金</small></div></li><li><span class="tp">上午</span><div><b>安平古堡＋安平樹屋</b><small>古堡 8:30–17:10；樹屋 8:30–17:30</small></div></li><li><span class="tp">中午</span><div><b>周氏蝦捲 午餐＋安平老街</b><small>10:00–21:00</small></div></li><li><span class="tp">下午</span><div><b>四草綠色隧道</b><small>搭竹筏約 30 分鐘；8:00–16:00，現金</small></div></li><li><span class="tp">傍晚</span><div><b>漁光島</b><small>沙灘看夕陽</small></div></li><li><span class="tp">晚上</span><div><b>神農街 晚上散步</b><small>紅燈籠老街，附近找晚餐</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article><article class="day" id="plan-tn-3"><div class="day-head"><span class="dnum">Day 3</span><b></b><span>早午餐、奇美博物館</span></div><ol class="tl"><li><span class="tp">上午</span><div><b>國華街、永樂市場 早午餐</b><small>小吃攤多，看當天哪幾攤有開</small></div></li><li><span class="tp">中午</span><div><b>奇美博物館</b><small>建議先買票；9:30–17:30，週三休</small></div></li></ol><a class="back" href="#plans">↑ 回行程目錄</a> <a class="back" href="#home">🏠 回總覽</a></article></div></div>
   </section>
 
   <footer>
-    <p>兩天兩夜行程的營業時間是 2026-12-12 查的一般時間，連假可能調整。12/25 開車方案的價格是 2026-12-12 約 15:30–15:45 在 Agoda、Trip.com、Booking.com 查的，花蓮福容住宿已在 Trip.com 訂房，付款和取消規則以訂單為準；開車時間是一般路況的估計，沒有查即時路況。</p>
-    <p>價格為 2026-12-12 09:03 於 Agoda 重查的含稅 2 人總價，與 12/11 相比的變動已標在各卡片上；海外三案另加上台中往返桃園機場客運約 1,372–1,580 元（2 人來回），原機票＋住宿總價仍標在卡片內。機票與房價隨時可能再變，選定後下訂前會再確認一次。</p>
-    <p>各飯店、航空與客運連結於 2026-12-12 確認是官方或 Agoda 頁面；點進去看到的價格是網站當下的價格，可能和上面不同。</p>
-    <p>目的地保持開放，直到你明確選定為止。 <a href="#home">↑ 回到最上面</a></p>
+    <p>營業時間僅供參考，出發前請再確認；車程是一般路況的估計。 <a href="#home">↑ 回到最上面</a></p>
   </footer>
 </div>
 
 <script>
 (function(){
-  var grid = document.getElementById('options');
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
-  var sortSel = document.getElementById('sort');
-
-  var budgetSel = document.getElementById('budget');
-  var emptyEl = document.getElementById('empty');
-  var store = {
-    get:function(k,d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
-    set:function(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-  };
-  var favs = store.get('xmas-favs', {});
-  var currentFilter = 'all';
-
-  function applyFilter(){
-    var max = +budgetSel.value;
-    var shown = 0;
-    cards.forEach(function(card){
-      var f = currentFilter;
-      var show = f === 'all'
-        || card.getAttribute('data-kind') === f
-        || (f === 'freecancel' && card.getAttribute('data-freecancel') === '1')
-        || (f === 'fav' && favs[card.dataset.key]);
-      if(max && +card.dataset.price > max) show = false;
-      card.hidden = !show;
-      if(show) shown++;
-    });
-    emptyEl.hidden = shown > 0;
-  }
-
-  chips.forEach(function(chip){
-    chip.addEventListener('click', function(){
-      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
-      chip.setAttribute('aria-pressed','true');
-      currentFilter = chip.getAttribute('data-filter');
-      applyFilter();
-    });
-  });
-  budgetSel.addEventListener('change', applyFilter);
-
-  // 收藏
-  Array.prototype.slice.call(document.querySelectorAll('.fav')).forEach(function(btn){
-    var k = btn.dataset.fav;
-    function paint(){ var on = !!favs[k]; btn.setAttribute('aria-pressed', String(on)); btn.textContent = on ? '♥' : '♡'; }
-    paint();
-    btn.addEventListener('click', function(){
-      if(favs[k]) delete favs[k]; else favs[k] = 1;
-      store.set('xmas-favs', favs); paint(); applyFilter();
-    });
-  });
-
-  // 展開細節
-  Array.prototype.slice.call(document.querySelectorAll('.more')).forEach(function(btn){
-    var box = document.getElementById(btn.getAttribute('aria-controls'));
-    btn.addEventListener('click', function(){
-      var open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', String(open));
-      box.hidden = !open;
-      btn.textContent = open ? '▴ 收起細節' : btn.dataset.label;
-    });
-  });
-
-  // 跳到卡片：確保看得到、展開並閃一下
-  function focusCard(key){
-    var card = document.getElementById(key);
-    if(!card || !card.classList.contains('card')) return;
-    if(card.hidden){
-      chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.dataset.filter === 'all')); });
-      currentFilter = 'all'; budgetSel.value = '0'; applyFilter();
-    }
-    var btn = card.querySelector('.more');
-    if(btn && btn.getAttribute('aria-expanded') !== 'true') btn.click();
-    card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
-  }
-  window.addEventListener('hashchange', function(){ focusCard(location.hash.slice(1)); });
-  if(location.hash) focusCard(location.hash.slice(1));
-  Array.prototype.slice.call(document.querySelectorAll('tr[data-go]')).forEach(function(tr){
-    tr.addEventListener('click', function(e){
-      if(e.target.closest('a')) return;
-      location.hash = tr.dataset.go;
-    });
-  });
-
-  // 檢查清單
-  var items = Array.prototype.slice.call(document.querySelectorAll('#checklist li'));
-  var done = store.get('xmas-check', {});
-  var cbar = document.getElementById('check-bar');
-  var ccount = document.getElementById('check-count');
-  function paintCheck(){
-    var n = 0;
-    items.forEach(function(li, i){ var on = !!done[i]; li.setAttribute('aria-checked', String(on)); if(on) n++; });
-    cbar.style.width = (n / items.length * 100) + '%';
-    ccount.textContent = '已確認 ' + n + ' / ' + items.length + (n === items.length ? ' 🎉' : '');
-  }
-  items.forEach(function(li, i){
-    function toggle(){ if(done[i]) delete done[i]; else done[i] = 1; store.set('xmas-check', done); paintCheck(); }
-    li.addEventListener('click', toggle);
-    li.addEventListener('keydown', function(e){ if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggle(); } });
-  });
-  document.getElementById('check-reset').addEventListener('click', function(){ done = {}; store.set('xmas-check', done); paintCheck(); });
-  paintCheck();
-
-  // 下雪
-  var snow = document.getElementById('snow');
-  if(!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
-    for(var i = 0; i < 18; i++){
-      var f = document.createElement('i');
-      f.textContent = i % 3 ? '❄' : '•';
-      f.style.left = (Math.random() * 100) + 'vw';
-      f.style.fontSize = (8 + Math.random() * 10) + 'px';
-      f.style.animationDuration = (9 + Math.random() * 10) + 's';
-      f.style.animationDelay = (-Math.random() * 18) + 's';
-      snow.appendChild(f);
-    }
-  }
-
-  sortSel.addEventListener('change', function(){
-    var mode = sortSel.value;
-    var sorted = cards.slice().sort(function(a,b){
-      if(mode === 'price')  return (+a.dataset.price)  - (+b.dataset.price);
-      if(mode === 'rating') return (+b.dataset.rating) - (+a.dataset.rating);
-      return (+a.dataset.order) - (+b.dataset.order);
-    });
-    sorted.forEach(function(card){ grid.appendChild(card); });
-    grid.insertBefore(emptyEl, grid.firstChild);
-  });
-
-  // 沖繩早回 / 晚回切換
-  var oki = document.getElementById('okinawa');
-  var earlyBtn = document.getElementById('oki-early');
-  var lateBtn  = document.getElementById('oki-late');
-  var priceEl  = document.getElementById('oki-price');
-  var originalEl = document.getElementById('oki-original');
-  var totalEl  = document.getElementById('oki-total');
-  var ticketEl = document.getElementById('oki-ticket');
-  var returnEl = document.getElementById('oki-return');
-  var barEl    = document.getElementById('oki-bar');
-  var noteEl   = document.getElementById('oki-note');
-
-  function setOkinawa(late){
-    earlyBtn.setAttribute('aria-pressed', String(!late));
-    lateBtn.setAttribute('aria-pressed', String(late));
-    if(late){
-      priceEl.innerHTML = '25,292–25,500 <small>元 / 2 人（含機場客運）</small>';
-      originalEl.textContent = '23,920 元';
-      totalEl.textContent = '約 25,292–25,500 元';
-      ticketEl.textContent = '19,453 元';
-      returnEl.textContent = '12/26 19:30';
-      barEl.style.width = '80%';
-      oki.dataset.price = '25292';
-      noteEl.textContent = '晚回版原總價多 1,523 元，12/26 白天還能玩，晚上再飛回來。';
-    } else {
-      priceEl.innerHTML = '23,769–23,977 <small>元 / 2 人（含機場客運）</small>';
-      originalEl.textContent = '22,397 元';
-      totalEl.textContent = '約 23,769–23,977 元';
-      ticketEl.textContent = '17,930 元';
-      returnEl.textContent = '12/26 09:45';
-      barEl.style.width = '76%';
-      oki.dataset.price = '23769';
-      noteEl.textContent = '早回版只有 12/25 是完整一天；改晚回原總價多 1,523 元，換回 12/26 白天。';
-    }
-    if(sortSel.value === 'price') sortSel.dispatchEvent(new Event('change'));
-    applyFilter();
-  }
-  earlyBtn.addEventListener('click', function(){ setOkinawa(false); });
-  lateBtn.addEventListener('click', function(){ setOkinawa(true); });
   // plan tabs
   var ptabs = Array.prototype.slice.call(document.querySelectorAll('.ptab'));
   function showPlan(k){
@@ -910,6 +211,6 @@
     row: function(j){ showPlan('hl'); return lis[+document.getElementById('slot3d').dataset.day][j]; } };
 })();
 </script>
-<script type="module" src="3d/main.js?v=2" onerror="document.documentElement.classList.add('no3d')"></script>
+<script type="module" src="3d/main.js?v=3" onerror="document.documentElement.classList.add('no3d')"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // 曼谷：昭披耶河＋BTS。8 公里內照比例，水上市場和機場拉近放在地圖邊緣。地標位置為示意。
-import * as THREE from './three.min.js?v=2';
-import { Batch, P, base, lineDist, noise, projector } from './kit.js?v=2';
-import { roads, vehicle } from './engine.js?v=2';
+import * as THREE from './three.min.js?v=3';
+import { Batch, P, base, lineDist, noise, projector } from './kit.js?v=3';
+import { roads, vehicle } from './engine.js?v=3';
 
 export default function build(B) {
   const R = 11.3, project = projector({ lat: 13.738, lng: 100.537, km: 1, squeeze: { r: 7.4, a: 3, s: 22 } }), at = (la, ln) => project(la, ln);
@@ -69,17 +69,17 @@ export default function build(B) {
   const RC = new THREE.CatmullRomCurve3(river.slice(4, 24).map(p => new THREE.Vector3(p[0], .02, p[1]))), CC = new THREE.CatmullRomCurve3(canal.map(p => new THREE.Vector3(p[0], .01, p[1]))), A = new THREE.Vector3(), D = new THREE.Vector3();
   const ride = (o, c, u, flip) => { u = Math.min(.9999, Math.max(.0001, u)); c.getPointAt(u, A); c.getTangentAt(u, D); o.position.copy(A); o.rotation.y = Math.atan2(D.x, D.z) + (flip ? Math.PI : 0); };
 
-  const way = roads(project, { ht: [13.7170, 100.5835], ek: [13.7205, 100.5838], pp: [13.7312, 100.5687], as: [13.7362, 100.5617], pl: [13.7423, 100.5487], rp: [13.7440, 100.5405], sm: [13.7452, 100.5330], sy: [13.7325, 100.5300], ch: [13.7385, 100.5265], yw: [13.7412, 100.5085], sw: [13.7385, 100.5055], gp: [13.7455, 100.4940], rr: [13.7490, 100.4912], mb: [13.7385, 100.4990], wb: [13.7330, 100.4920], wa: [13.7400, 100.4870], rm4: [13.7270, 100.5400], sl: [13.7280, 100.5335], kt: [13.7200, 100.5600], vm: [13.7640, 100.5385], ar: [13.7797, 100.5430], jj: [13.7990, 100.5475], on: [13.7050, 100.5990], bn: [13.6750, 100.6080], bnt: [13.6650, 100.68], ap: [13.6900, 100.7480], tk: [13.7080, 100.4780], r2: [13.68, 100.44], r2b: [13.60, 100.28], mkr: [13.42, 100.01], dmr: [13.505, 99.965] },
-    ['ht ek pp as pl rp sm ch yw sw', 'yw gp rr', 'sw mb wb wa', 'sm sy sl rm4', 'ch sy', 'rm4 kt ht', 'as kt', 'sm vm ar jj', 'ek on bn bnt ap', 'wb tk r2 r2b mkr dmr']);
+  const way = roads(project, { ek: [13.7205, 100.5838], pp: [13.7312, 100.5687], as: [13.7362, 100.5617], pl: [13.7423, 100.5487], rp: [13.7440, 100.5405], sm: [13.7452, 100.5330], sy: [13.7325, 100.5300], ch: [13.7385, 100.5265], yw: [13.7412, 100.5085], sw: [13.7385, 100.5055], gp: [13.7455, 100.4940], rr: [13.7490, 100.4912], mb: [13.7385, 100.4990], wb: [13.7330, 100.4920], wa: [13.7400, 100.4870], rm4: [13.7270, 100.5400], sl: [13.7280, 100.5335], kt: [13.7200, 100.5600], vm: [13.7640, 100.5385], ar: [13.7797, 100.5430], jj: [13.7990, 100.5475], on: [13.7050, 100.5990], bn: [13.6750, 100.6080], bnt: [13.6650, 100.68], ap: [13.6900, 100.7480], tk: [13.7080, 100.4780], r2: [13.68, 100.44], r2b: [13.60, 100.28], mkr: [13.42, 100.01], dmr: [13.505, 99.965] },
+    ['ek pp as pl rp sm ch yw sw', 'yw gp rr', 'sw mb wb wa', 'sm sy sl rm4', 'ch sy', 'rm4 kt', 'as kt', 'sm vm ar jj', 'ek on bn bnt ap', 'wb tk r2 r2b mkr dmr']);
   const V = { van: vehicle(q => P.van(q, '#8fd0c0', '#ffffff')), tuk: vehicle(q => P.tuktuk(q)) };
   return {
     raw, glow: '#cfe3ea', label: '曼谷 3D 地圖', R, group, ground, project, way, view: { a: .1, p: .8 }, near: 4.4, far: 42, tour: 8.5, min: 7, speed: .8, direct: .5, dash: .17, rideK: .95,
     ride: [V.van, V.tuk, V.van, V.van, V.van, V.van],
-    homeAt: [[13.7395, 100.524], [13.7437, 100.4888], [13.5, 99.965], [13.7999, 100.5505], [13.7285, 100.5400], [13.69, 100.7501]], homeFrame: [[-9.7, 1.4], [9.7, 1.4], [0, -7.6], [0, 8.4]], homeOpt: { p: .72 }, homeTip: '👆 點 DAY 進當天・左右滑轉地圖', freeTip: '🌴 自由日還沒排，先轉轉地圖',
+    homeAt: [[13.7395, 100.524], [13.7437, 100.4888], [13.5, 99.965], [13.7812, 100.5425], [13.7285, 100.5400], [13.69, 100.7501]], homeFrame: [[-9.7, 1.4], [9.7, 1.4], [0, -7.6], [0, 8.4]], homeOpt: { p: .72 }, homeTip: '👆 點 DAY 進當天・左右滑轉地圖', freeTip: '🌴 自由日還沒排，先轉轉地圖',
     places: [
-      [/桃園|Taoyuan|空檔/, null], [/Suvarnabhumi|蘇凡納布/, 13.6905, 100.7480], [/Phed Mark/, 13.7203, 100.5862], [/Terminal 21/, 13.7377, 100.5604], [/EmSphere/, 13.7318, 100.5660], [/Chula Market|夜市/, 13.7393, 100.5232], [/Chulalongkorn/, 13.7384, 100.5290],
+      [/Suvarnabhumi|蘇凡納布/, 13.6905, 100.7480], [/Phed Mark/, 13.7203, 100.5862], [/Terminal 21/, 13.7377, 100.5604], [/EmSphere/, 13.7318, 100.5660], [/Chula Market|夜市/, 13.7393, 100.5232], [/Chulalongkorn/, 13.7384, 100.5290],
       [/Vision Thai/, 13.7425, 100.4872], [/Nai Ek|陳億/, 13.7400, 100.5108], [/Song Wat/, 13.7375, 100.5078], [/Rongros/, 13.7452, 100.4925], [/AETHER/, 13.7280, 100.5375], [/水上市場|岸上市場|Damnoen/, 13.5200, 99.9590], [/Daeng|แดงอาหารทะเล/, 13.3850, 100.0350], [/美功|Maeklong/, 13.4075, 99.9995], [/Big C/, 13.7480, 100.5412], [/CentralWorld|Roast/, 13.7462, 100.5390], [/Vesper/, 13.7270, 100.5338],
-      [/Chatuchak|洽圖洽/, 13.7985, 100.5500], [/FRAN/, 13.7812, 100.5425], [/Ari 附近/, 13.7790, 100.5455], [/Wyndham|回飯店|退房|搭車出發/, 13.7155, 100.5835]
+      [/Chatuchak|洽圖洽/, 13.7985, 100.5500], [/FRAN/, 13.7812, 100.5425], [/Ari 附近/, 13.7790, 100.5455]
     ],
     update(t) {
       const L = C1.getLength(), u = .5 - .5 * Math.cos(t * .11); cars.forEach((o, i) => { const c = Math.min(.999, Math.max(.001, .02 + u * .95 + (i - 1) * .39 / L)); C1.getPointAt(c, A); C1.getTangentAt(c, D); o.position.set(A.x, .505, A.z); o.rotation.y = Math.atan2(D.x, D.z); });
