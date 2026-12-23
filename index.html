@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>TysonRexLin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f5648'/%3E%3Cpath d='M7 8h8v7H7zM18 8h7v7h-7zM7 19h8v7H7z' fill='%23ffd98a'/%3E%3Cpath d='M18 19h7v7h-7z' fill='%23c23a2a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+TC&display=swap" rel="stylesheet">
+<style>
+/* 色票沿用 teamwork/style.css，下半段是街景自己的顏色。 */
+:root {
+  --sky-top: #a9c6d6; --sky-low: #f3d9c0; --sky-ink: #16303a;
+  --tile: #4f7f74; --grout: #43706a; --tile-edge: #2f544d; --tile-lit: #86b3a6;
+  --sign: #c23a2a; --plate: #0f5648;
+  --steel: #c3cdd1; --steel-dark: #5f7178; --tank: #eef1ee;
+  --paper: #f6faf9; --ink: #17292f; --line: #ccd8d7; --link: #0f5e7a;
+  --sun: #ffe4a8; --halo: #ffd9a0;
+  --hill-far: #9fb3c2; --hill-near: #7f9ca6;
+  --far: #b59f9f; --far-lit: #cbb4ab;
+  --house-a: #d9b294; --house-a-side: #a98171; --house-b: #c4c9bd; --house-b-side: #8d958f;
+  --pane-off: #5d7480; --leaf: #4d7650; --leaf-lit: #7fa463; --trunk: #6a4c3b;
+  --pole: #4b4a4c; --wire: #3f4448; --walk: #b4aaa0; --street: #59666b;
+  --glow: #ffd27a; --shade: #e9a95c;
+  --sign-font: "WDXL Lubrifont TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky-top: #17213a; --sky-low: #5a4460; --sky-ink: #f4eee6;
+    --tile: #335049; --grout: #2b453f; --tile-edge: #1d332e; --tile-lit: #557d73;
+    --sign: #c9422f; --plate: #0c4438;
+    --steel: #7c8b92; --steel-dark: #3d494e; --tank: #7c8b92;
+    --paper: #1b2730; --ink: #e9f0ef; --line: #364750; --link: #8ccbe4;
+    --sun: #eef0ff; --halo: #8f8fc0;
+    --hill-far: #39395a; --hill-near: #272c46;
+    --far: #2f2d47; --far-lit: #403b57;
+    --house-a: #51404a; --house-a-side: #352b37; --house-b: #404a56; --house-b-side: #2a323e;
+    --pane-off: #1c2634; --leaf: #1f3b33; --leaf-lit: #33584a; --trunk: #33262a;
+    --pole: #15181f; --wire: #10131a; --walk: #4a4751; --street: #252c34;
+    --glow: #ffcb6b; --shade: #d9913f;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font: 16px/1.7 system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+.hero { background: linear-gradient(var(--sky-top), var(--sky-low) 75%); color: var(--sky-ink); overflow: hidden; }
+.hero header { padding: 24px 18px 0; text-align: center; }
+h1 { margin: 0; font: 400 clamp(2.5rem, 10vw, 4.5rem)/1.15 var(--sign-font); }
+.hero p { margin: 4px 0 0; font-size: 1.0625rem; }
+.scene { display: block; width: 100%; height: max(400px, 47vw, min(100vh - 190px, 780px)); height: max(400px, 47vw, min(100svh - 190px, 780px)); margin-top: 8px; } /* 47vw：再矮就會裁到水塔和天線 */
+
+main { max-width: 40em; margin: 0 auto; padding: 36px 18px 40px; }
+h2 { margin: 0 0 10px; font: 400 2rem/1.3 var(--sign-font); }
+main p { margin: 0 0 20px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 44px; }
+.actions .go { background: var(--plate); color: #fff; padding: 0 26px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.actions .go:hover { filter: brightness(1.2); }
+
+/* ---------- 大樓連結 ---------- */
+.door { cursor: pointer; outline: none; }
+.door .halo { opacity: .25; }
+.door .ring { fill: none; stroke: none; }
+.door:hover, .door:focus-visible { --glow: #fff0b8; --shade: #ffcf80; }
+.door:hover .halo, .door:focus-visible .halo { opacity: .75; }
+.door:focus-visible .ring { stroke: var(--sky-ink); stroke-width: 5; stroke-dasharray: 14 8; }
+@media (prefers-reduced-motion: no-preference) {
+  .halo { transition: opacity .25s; }
+  .type { animation: type .5s steps(2) infinite; }
+  .type.b { animation-delay: .25s; }
+  .nod { animation: type 2.6s ease-in-out infinite; }
+  .blink { animation: blink 2.4s steps(2) infinite; }
+}
+@keyframes type { 50% { transform: translateY(-3px); } }
+@keyframes blink { 50% { opacity: .2; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <header>
+    <h1>TysonRexLin</h1>
+    <p>我在這裡放自己做的網頁。</p>
+  </header>
+
+  <svg class="scene" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice">
+    <defs aria-hidden="true">
+      <pattern id="tiles" width="24" height="11" patternUnits="userSpaceOnUse">
+        <rect width="24" height="11" fill="var(--tile)"/>
+        <path d="M0 .5h24M.5 0v11" stroke="var(--grout)" stroke-width="1.5" fill="none"/>
+      </pattern>
+      <radialGradient id="glowfade">
+        <stop offset="0" stop-color="var(--halo)" stop-opacity=".95"/>
+        <stop offset="1" stop-color="var(--halo)" stop-opacity="0"/>
+      </radialGradient>
+      <!-- 鋼窗：暖光、窗內的人、窗框 -->
+      <g id="frame">
+        <path d="M0 0h104v86H0zM52 0v86M0 26h104" fill="none" stroke="var(--steel)" stroke-width="5"/>
+        <path d="M-6 86h116v9H-6z" fill="var(--steel)"/>
+        <path d="M-6 95h116v5H-6z" fill="var(--tile-edge)"/>
+      </g>
+      <g id="room">
+        <path d="M0 0h104v86H0z" fill="var(--glow)"/>
+        <path d="M70 0h34v86H70z" fill="var(--shade)"/>
+      </g>
+    </defs>
+
+    <g aria-hidden="true">
+      <!-- 光源：左邊的夕陽（夜裡是月亮），所有東西左亮右暗 -->
+      <circle cx="470" cy="250" r="170" fill="url(#glowfade)"/>
+      <circle cx="470" cy="250" r="46" fill="var(--sun)"/>
+
+      <path fill="var(--hill-far)" d="M0 450C90 390 150 340 250 372S390 300 500 362s170 40 260-12 190-80 300-6 230-20 380 36V640H0Z"/>
+      <path fill="var(--hill-near)" d="M0 500c110-70 210-40 300-70s170 40 290 10 200-70 330-20 190-50 300-30 150 40 220 20v230H0Z"/>
+
+      <!-- 遠樓 -->
+      <path fill="var(--far)" d="M0 640V470h70v-30h60v50h50v-75h85v60h70v-35h55V640zm390 0V430h80v45h60v-70h75V640zm460 0V410h70v55h55v-30h90V640zm250 0V455h60v-60h80v80h60v-40h90v55h50V640z"/>
+      <path fill="var(--far-lit)" d="M180 415h14v225h-14zM390 430h14v210h-14zM530 405h14v235h-14zM850 410h14v230h-14zM1160 395h14v245h-14z"/>
+
+      <!-- 左右鄰居 -->
+      <g>
+        <path fill="var(--house-b)" d="M40 640V420h150v220z"/><path fill="var(--house-b-side)" d="M190 420l34 16v204h-34z"/>
+        <path fill="var(--house-a)" d="M236 640V350h130v290z"/><path fill="var(--house-a-side)" d="M366 350l36 18v272h-36z"/>
+        <path fill="var(--house-b)" d="M410 640V500h115v140z"/><path fill="var(--house-b-side)" d="M525 500l24 12v128h-24z"/>
+        <path fill="var(--house-a)" d="M915 640V465h125v175z"/><path fill="var(--house-a-side)" d="M1040 465l32 16v159h-32z"/>
+        <path fill="var(--house-b)" d="M1085 640V330h145v310z"/><path fill="var(--house-b-side)" d="M1230 330l40 20v290h-40z"/>
+        <path fill="var(--house-a)" d="M1285 640V450h155v190z"/>
+        <path fill="var(--sign)" d="M230 338h142v14H230zM408 488h119v14H408zM1280 438h160v14h-160z"/>
+        <path fill="var(--steel)" d="M62 392q0-14 26-14t26 14v28H62zM1100 300q0-14 28-14t28 14v30h-56z"/>
+        <path fill="var(--steel-dark)" d="M95 379q19 3 19 13v28H95zM1134 287q22 3 22 13v30h-22z"/>
+        <path fill="var(--pane-off)" d="M62 448h44v36H62zm62 0h44v36h-44zM62 510h44v36H62zM258 380h36v42h-36zm54 0h36v42h-36zM258 450h36v42h-36zm54 66h36v42h-36zM430 526h32v32h-32zM936 492h34v36h-34zm52 64h34v36h-34zM1108 360h38v44h-38zm58 0h38v44h-38zm-58 70h38v44h-38zm58 140h38v44h-38zM1310 480h42v38h-42zm64 0h42v38h-42z"/>
+        <path fill="var(--glow)" d="M124 510h44v36h-44zM312 450h36v42h-36zM258 516h36v42h-36zM474 526h32v32h-32zM988 492h34v36h-34zM936 556h34v36h-34zM1166 430h38v44h-38zM1108 500h38v44h-38zM1374 540h42v38h-42z"/>
+      </g>
+    </g>
+
+    <g aria-hidden="true">
+      <!-- 電線桿與電線 -->
+      <path d="M-20 252Q240 330 500 232T1010 262T1460 230M-20 282Q250 356 500 262T1010 292T1460 268M500 246Q530 300 572 290" stroke="var(--wire)" stroke-width="2.5" fill="none"/>
+      <path d="M498 668l4-454h10l8 454zM1002 668l5-424h9l6 424z" fill="var(--pole)"/>
+      <path d="M476 232h62M480 262h54M982 262h58M986 292h50" stroke="var(--pole)" stroke-width="7"/>
+      <path d="M513 340h13v42h-13z" fill="var(--steel-dark)"/>
+    </g>
+
+    <!-- 主角大樓，整棟可點 -->
+    <a class="door" href="teamwork/" aria-label="點大樓進入 AI 工作室">
+      <g aria-hidden="true">
+        <ellipse class="halo" cx="725" cy="400" rx="290" ry="320" fill="url(#glowfade)"/>
+        <!-- 水塔與天線 -->
+        <path d="M625 170v-36M685 170v-36M622 154l66-18M622 136l66 18" stroke="var(--steel-dark)" stroke-width="6" fill="none"/>
+        <path d="M614 80q0-18 41-18t41 18v58h-82z" fill="var(--tank)"/>
+        <path d="M670 64q26 4 26 16v58h-26z" fill="var(--steel-dark)"/>
+        <path d="M614 96h82M614 118h82" stroke="var(--steel-dark)" stroke-width="3"/>
+        <path d="M805 170V66M785 84h40M790 104h30M795 124h20" stroke="var(--pole)" stroke-width="4" fill="none"/>
+        <circle class="blink" cx="805" cy="64" r="6" fill="var(--sign)"/>
+        <!-- 樓體：正面受光、側面背光 -->
+        <path d="M572 170h288v480H572z" fill="url(#tiles)"/>
+        <path d="M860 170l46 24v456h-46z" fill="var(--tile-edge)"/>
+        <path d="M572 170h11v480h-11z" fill="var(--tile-lit)"/>
+        <path d="M560 156h302l52 30v12l-54-22H560z" fill="var(--tile-edge)"/>
+        <path d="M560 156h302v20H560z" fill="var(--tile-lit)"/>
+        <path d="M872 240l22 10v60l-22-6zM872 370l22 8v60l-22-4zM872 500l22 5v60l-22-2z" fill="var(--pane-off)"/>
+
+        <!-- 三層鋼窗 -->
+        <g transform="translate(620 202)">
+          <use href="#room"/>
+          <g class="nod"><circle cx="28" cy="44" r="12" fill="var(--plate)"/><path d="M10 86q0-30 18-30t18 30z" fill="var(--plate)"/></g>
+          <path d="M56 46h34v24H56zM69 70h8v8h-8zM44 76h60v10H44z" fill="#22323a"/>
+          <use href="#frame"/>
+        </g>
+        <g transform="translate(740 202)">
+          <use href="#room"/>
+          <path d="M14 46h34v24H14zM27 70h8v8h-8zM0 76h60v10H0z" fill="#22323a"/>
+          <g class="type"><circle cx="76" cy="44" r="12" fill="#7a3b33"/><path d="M58 86q0-30 18-30t18 30z" fill="#7a3b33"/></g>
+          <use href="#frame"/>
+        </g>
+        <g transform="translate(620 320)">
+          <use href="#room"/>
+          <path d="M14 34h30v22H14z" fill="var(--paper)"/><path d="M19 40h18M19 47h13" stroke="#5f7178" stroke-width="3"/>
+          <g class="nod"><circle cx="68" cy="35" r="12" fill="#34456b"/><path d="M50 86V62q4-14 18-14t18 14v24z" fill="#34456b"/><path d="M54 62L40 50" stroke="#34456b" stroke-width="8" stroke-linecap="round"/></g>
+          <use href="#frame"/>
+        </g>
+        <g transform="translate(740 320)">
+          <use href="#room"/>
+          <g class="type b"><circle cx="30" cy="46" r="12" fill="#22323a"/><path d="M12 86q0-28 18-28t18 28z" fill="#22323a"/></g>
+          <path d="M48 56h38l-6 22H54zM40 77h64v9H40z" fill="var(--plate)"/>
+          <use href="#frame"/>
+        </g>
+        <g transform="translate(620 438)">
+          <use href="#room"/>
+          <path d="M12 76h80v10H12z" fill="#22323a"/>
+          <g class="type b"><circle cx="54" cy="46" r="12" fill="#6b4a86"/><path d="M35 77q0-20 19-20t19 20z" fill="#6b4a86"/></g>
+          <path d="M16 62h12v14H16zM78 52q14 4 8 24h-8z" fill="var(--leaf)"/>
+          <use href="#frame"/>
+        </g>
+        <g transform="translate(740 438)">
+          <use href="#room"/>
+          <path d="M22 30h54v34H22zM45 64h9v12h-9zM8 76h88v10H8z" fill="#22323a"/>
+          <path class="blink" d="M29 39h26M29 47h38M29 55h18" stroke="#8ee0bd" stroke-width="3"/>
+          <use href="#frame"/>
+        </g>
+
+        <!-- 一樓：雨遮、玻璃門 -->
+        <path d="M640 566h164v84H640z" fill="var(--steel)"/>
+        <path d="M648 574h70v76h-70zM726 574h70v76h-70z" fill="var(--glow)"/>
+        <path d="M710 604v22M734 604v22" stroke="var(--steel-dark)" stroke-width="5"/>
+        <path d="M606 540h232l14 30H592z" fill="var(--sign)"/>
+        <path d="M642 540h36l-4 30h-40zM722 540h36l6 30h-40zM802 540h36l14 30h-36z" fill="#f4e6d2"/>
+
+        <!-- 直式招牌 -->
+        <path d="M562 214h24M562 468h24" stroke="var(--steel-dark)" stroke-width="7"/>
+        <path d="M526 196h62v296h-62z" fill="var(--sign)"/>
+        <path d="M588 196l10 8v296l-10-8z" fill="#7d231a"/>
+        <path d="M532 202h50v284h-50z" fill="none" stroke="#ffe3b0" stroke-width="3"/>
+        <g fill="#fff" font-size="40" text-anchor="middle" style="font-family: var(--sign-font)">
+          <text x="557" y="248">A</text><text x="557" y="300">I</text><text x="557" y="352">工</text><text x="557" y="407">作</text><text x="557" y="462">室</text>
+        </g>
+        <rect class="ring" x="514" y="54" width="412" height="604" rx="12"/>
+      </g>
+    </a>
+
+    <!-- 街道與前景，不擋點擊 -->
+    <g aria-hidden="true" pointer-events="none">
+      <path d="M0 640h1440v26H0z" fill="var(--walk)"/>
+      <path d="M0 666h1440v54H0z" fill="var(--street)"/>
+      <path d="M20 694h90m70 0h90m70 0h90m70 0h90m70 0h90m70 0h90m70 0h90m70 0h90m70 0h90" stroke="var(--walk)" stroke-width="6" fill="none"/>
+
+      <!-- 路樹 -->
+      <g>
+        <path d="M955 660l6-92h14l7 92z" fill="var(--trunk)"/>
+        <path d="M968 468c38-4 62 24 54 52 26 22 8 66-30 62-18 20-60 14-66-10-30-6-34-48-8-62-4-24 22-46 50-42z" fill="var(--leaf)"/>
+        <path d="M962 478c-28 0-44 20-38 40-22 10-20 36-2 44-4-22 8-32 24-34-6-24 2-40 16-50z" fill="var(--leaf-lit)"/>
+        <path d="M313 660l5-70h12l6 70z" fill="var(--trunk)"/>
+        <circle cx="324" cy="566" r="46" fill="var(--leaf)"/><circle cx="308" cy="552" r="24" fill="var(--leaf-lit)"/>
+      </g>
+
+      <!-- 街燈 -->
+      <path d="M1180 668V420q0-30-42-30" stroke="var(--pole)" stroke-width="8" fill="none"/>
+      <circle cx="1132" cy="402" r="50" fill="url(#glowfade)"/>
+      <path d="M1116 390q16-18 36 0l-2 8h-32z" fill="var(--pole)"/><path d="M1122 398h24l-6 10h-12z" fill="var(--glow)"/>
+
+      <!-- 機車 -->
+      <g transform="translate(526 626)">
+        <ellipse cx="50" cy="46" rx="58" ry="6" fill="#000" opacity=".2"/>
+        <circle cx="16" cy="32" r="14" fill="#1d2327"/><circle cx="84" cy="32" r="14" fill="#1d2327"/>
+        <circle cx="16" cy="32" r="5" fill="var(--steel)"/><circle cx="84" cy="32" r="5" fill="var(--steel)"/>
+        <path d="M2 24Q4 0 32 2h20l8 26h10l6-34h10l8 36q-10-10-20 2l-8 8H36Q28 18 2 24z" fill="var(--sign)"/>
+        <path d="M8 4q4-9 18-8h26l2 8z" fill="#22323a"/>
+        <path d="M78-6L72-22H60" stroke="#22323a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="86" cy="-4" r="6" fill="var(--sun)"/>
+      </g>
+      <g transform="translate(852 634) scale(-.88 .88) translate(-60 0)">
+        <circle cx="16" cy="32" r="14" fill="#1d2327"/><circle cx="84" cy="32" r="14" fill="#1d2327"/>
+        <circle cx="16" cy="32" r="5" fill="var(--steel)"/><circle cx="84" cy="32" r="5" fill="var(--steel)"/>
+        <path d="M2 24Q4 0 32 2h20l8 26h10l6-34h10l8 36q-10-10-20 2l-8 8H36Q28 18 2 24z" fill="#2f6f8f"/>
+        <path d="M8 4q4-9 18-8h26l2 8z" fill="#22323a"/>
+        <path d="M78-6L72-22H60" stroke="#22323a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<main>
+  <h2>AI 工作室</h2>
+  <p>把 AI agent 畫成一棟辦公大樓，看誰在做事、誰在等你、誰在偷懶。網站上這一版播放的是示範資料。</p>
+  <div class="actions">
+    <a class="go" href="teamwork/">走進辦公室</a>
+    <a href="teamwork/#team">組隊</a>
+    <a href="teamwork/#connect">接上真的 agent</a>
+  </div>
+</main>
+
+</body>
+</html>
