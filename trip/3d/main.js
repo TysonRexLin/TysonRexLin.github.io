@@ -4,8 +4,8 @@ const cfg = window.TRIP3D || {}, root = document.documentElement;
 const ok = () => { try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch (e) { return false; } };
 async function start() {
   if (!ok()) throw new Error('no webgl2');
-  const bin = 'DecompressionStream' in window && !cfg.fresh ? import('./kit.js?v=4').then(k => k.load(new URL(`./${cfg.world}.bin?v=4`, import.meta.url))).catch(() => null) : null; // 讀不到就現場產生
-  const [{ Stage, dayOf, rowHtml }, { default: build }, baked] = await Promise.all([import('./engine.js?v=4'), import(`./${cfg.world}.js?v=4`), bin]); await new Promise(r => setTimeout(r)); const w = build(baked), stage = new Stage(w); let shown = null;
+  const bin = 'DecompressionStream' in window && !cfg.fresh ? import('./kit.js?v=5').then(k => k.load(new URL(`./${cfg.world}.bin?v=5`, import.meta.url))).catch(() => null) : null; // 讀不到就現場產生
+  const [{ Stage, dayOf, rowHtml }, { default: build }, baked] = await Promise.all([import('./engine.js?v=5'), import(`./${cfg.world}.js?v=5`), bin]); await new Promise(r => setTimeout(r)); const w = build(baked), stage = new Stage(w); let shown = null;
   const seeRow = j => { const el = cfg.row ? cfg.row(j) : document.getElementById('c' + j)?.closest('.item'); if (!el) return; el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.classList.remove('t3d-flash'); void el.offsetWidth; el.classList.add('t3d-flash'); };
   const query = r => { try { return decodeURIComponent((r.map || '').split('query=')[1] || ''); } catch (e) { return ''; } };
   function view(day) {

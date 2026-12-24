@@ -1,8 +1,8 @@
 // 花蓮：水晶球裡的北台灣，紅車走蘇花改。地標位置為示意。
-import * as THREE from './three.min.js?v=4';
-import { P, base, lineDist, noise, polyDist, projector, rng, smooth } from './kit.js?v=4';
-import { roads, vehicle } from './engine.js?v=4';
-import { TAIWAN } from './coast.js?v=4';
+import * as THREE from './three.min.js?v=5';
+import { P, base, lineDist, noise, polyDist, projector, rng, smooth } from './kit.js?v=5';
+import { roads, vehicle } from './engine.js?v=5';
+import { TAIWAN } from './coast.js?v=5';
 
 export default function build(B) {
   const R = 10.9, project = projector({ lat: 24.36, lng: 121.27, km: 10, fish: [{ lat: 23.9765, lng: 121.6125, a: 14, s: 3, l: 30 }] }), at = (la, ln) => project(la, ln);
@@ -71,7 +71,7 @@ export default function build(B) {
     ride: [car, car, car], homeAt: [[24.306, 121.752], [23.497, 121.372], [24.596, 121.845]], homeFrame: [[-R - .9, 0], [R + .9, 0], [0, 0]], homeOpt: { m: [40, 40, 6], pad: .1, y: .55, p: .92 }, homeTip: '👆 點 Day 看當天路線', dayOpt: [{ a: .62 }, { a: .5 }, { a: .62 }],
     places: [
       [/DAKA/, 24.309, 121.752, '☕'], [/公正包子/, 23.9752, 121.6075, '🥟'], [/松園/, 23.9875, 121.6130, '🌲'], [/七星潭/, 24.0290, 121.6270, '🌊'], [/臭豆腐/, 23.9730, 121.6040, '🍢'], [/東大門/, 23.9715, 121.6135, '🏮'],
-      [/鯉魚潭/, 23.9340, 121.5180, '🦢'], [/星巴克/, 23.9500, 121.6090, '☕'], [/液香/, 23.9745, 121.6105, '🥣'], [/文創園區/, 23.9765, 121.6050, '🎨'], [/炸蛋/, 23.9800, 121.6125, '🍳'], [/虎爺|瑞穗泡湯/, 23.500, 121.378, '♨️'], [/剝皮辣椒/, 23.9762, 121.6150, '🌶️'], [/香扁食/, 23.9805, 121.6035, '🥟'], [/蘇澳/, 24.596, 121.838, '🚧']
+      [/鯉魚潭/, 23.9340, 121.5180, '🦢'], [/星巴克/, 23.9500, 121.6090, '☕'], [/液香/, 23.9745, 121.6105, '🥣'], [/文創園區/, 23.9765, 121.6050, '🎨'], [/炸蛋/, 23.9800, 121.6125, '🍳'], [/虎爺|瑞穗泡湯/, 23.500, 121.378, '♨️'], [/剝皮辣椒/, 23.9762, 121.6150, '🌶️'], [/香扁食/, 23.9805, 121.6035, '🥟'], [/蘇澳服務區/, 24.6213, 121.8153, '🅿️'], [/蘇澳/, 24.596, 121.838, '🚧']
     ],
     update(t, dt, v) {
       glass.uniforms.k.value = smooth(17, 27, v.d); dome.visible = v.d > 17; mills.forEach((o, i) => { o.rotation.z = -t * (1.1 + i * .2); });

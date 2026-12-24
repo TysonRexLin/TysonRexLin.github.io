@@ -1,7 +1,7 @@
 // 曼谷：昭披耶河＋BTS。8 公里內照比例，水上市場和機場拉近放在地圖邊緣。地標位置為示意。
-import * as THREE from './three.min.js?v=4';
-import { Batch, P, base, lineDist, noise, projector } from './kit.js?v=4';
-import { roads, vehicle } from './engine.js?v=4';
+import * as THREE from './three.min.js?v=5';
+import { Batch, P, base, lineDist, noise, projector } from './kit.js?v=5';
+import { roads, vehicle } from './engine.js?v=5';
 
 export default function build(B) {
   const R = 11.3, project = projector({ lat: 13.738, lng: 100.537, km: 1, squeeze: { r: 7.4, a: 3, s: 22 } }), at = (la, ln) => project(la, ln);
